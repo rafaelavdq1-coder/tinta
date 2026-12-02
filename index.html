@@ -704,7 +704,7 @@ const EN = {
   "Tinta nace para eso: para parar una vez al año y escribirles a quienes hicieron mejor tu año.": "That's why Tinta exists: to pause once a year and write to the people who made your year better.",
   "mamá": "Mum", "Así se ve": "This is how it looks", "Un ejemplo del PDF horizontal que descargas para cada persona.": "An example of the landscape PDF you download for each person.",
   "Paso a paso": "Step by step", "Hoy la escribes. En Navidad, llega.": "Write it today. It arrives at Christmas.",
-  "Cuenta el año": "Tell the year", "Lo que vivió la familia y un párrafo para cada uno.": "What the family lived through, and a paragraph for each person.",
+  "Cuenta el año": "Tell the year", "Tu año, el de los dos o el de toda la familia: tú eliges.": "Your year, the two of you, or the whole family: you choose.",
   "Elige cómo llega": "Choose how it arrives", "Una postal con sello o una carta en sobre lacrado.": "A stamped postcard or a letter in a sealed envelope.",
   "Para cada persona": "For each person", "Su nombre en el sobre y, si quieres, una nota solo para ella.": "Their name on the envelope and, if you like, a note just for them.",
   "Descárgala": "Download it", "En PDF o como imágenes, lista para compartir.": "As a PDF or images, ready to share.",
@@ -872,8 +872,57 @@ const SAMPLE = {
   tema: "borgona", letra: "clasica",
   dest: [{ n: "Carmen y Luis", nota: "" }, { n: "tía Rosa", nota: "Tía, te extrañamos en la cena de este año." }]
 };
-const vacia = () => ({ formato: "postal", portada: "bolas", portadaTxt: "", postalTxt: "", titulo: "", lugar: "", saludo: LANG === "en" ? "Dear friends" : "Queridos amigos", conNombre: false, intro: "", bloques: [{ t: "", x: "" }], cierre: "", firma: "", firmaImg: "", contacto: "", fotos: [], stickers: [], lacrado: false, tema: "borgona", letra: "clasica", dest: [{ n: "", nota: "" }] });
-const curSample = () => structuredClone(LANG === "en" ? SAMPLE_EN : SAMPLE);
+const L = (es, en) => LANG === "en" ? en : es;
+const Q = d => (d && ["yo", "dos", "familia", "amigos"].includes(d.quien)) ? d.quien : "familia";
+const SAMPLES = {
+  yo: {
+    es: { titulo: "Navidad 2026", lugar: "Madrid, diciembre del 2026", saludo: "Queridos amigos",
+      intro: "¡FELIZ NAVIDAD! Este año pasó volando y no quería que se fuera sin escribirles.\n\nFue un año de cambios: algunos los busqué y otros me encontraron. Hoy, mirando atrás, lo que más siento es gratitud por las personas que estuvieron cerca, aunque fuera a la distancia.",
+      bloques: [{ t: "Trabajo", x: "Empecé un proyecto nuevo que me daba nervios y terminó siendo lo que más disfruté del año. Aprendí a pedir ayuda, que no es poco." }, { t: "Un viaje", x: "En septiembre viajé por mi cuenta a Lisboa. Caminé muchísimo, me perdí un poco y volví con ganas de repetir." }, { t: "Lo que viene", x: "Quiero leer más, cocinar más para los demás y verlos más seguido. Esta carta es el primer paso." }],
+      cierre: "Gracias por ser parte de mi año, de cerca o de lejos. Ojalá el próximo nos encuentre más seguido.\n\n¡FELIZ NAVIDAD!", firma: "ANA",
+      postalTxt: "Este año pasó volando. Gracias por estar cerca, aunque fuera a la distancia. Ojalá el 2027 nos encuentre más seguido." },
+    en: { titulo: "Christmas 2026", lugar: "London, December 2026", saludo: "Dear friends",
+      intro: "MERRY CHRISTMAS! This year flew by and I didn't want it to end without writing to you.\n\nIt was a year of changes: some I went looking for, others found me. Looking back today, what I feel most is gratitude for the people who stayed close, even from far away.",
+      bloques: [{ t: "Work", x: "I started a new project that made me nervous, and it turned out to be what I enjoyed most this year. I learned to ask for help, which is no small thing." }, { t: "A trip", x: "In September I travelled to Lisbon on my own. I walked a lot, got a little lost and came back wanting to do it again." }, { t: "What's next", x: "I want to read more, cook more for other people and see you more often. This letter is the first step." }],
+      cierre: "Thank you for being part of my year, near or far. I hope next year brings us together more often.\n\nMERRY CHRISTMAS!", firma: "ANNE",
+      postalTxt: "This year flew by. Thank you for staying close, even from far away. I hope 2027 brings us together more often." }
+  },
+  dos: {
+    es: { titulo: "Navidad 2026", lugar: "Lima, diciembre del 2026", saludo: "Queridos amigos",
+      intro: "¡FELIZ NAVIDAD! Este fue el año de la casa nueva: cajas, pintura, muchas cenas en el suelo y, por fin, un lugar que se siente nuestro.\n\nTambién fue un año de aprender a hacer las cosas juntos, a nuestro ritmo.",
+      bloques: [{ t: "Ana", x: "Cambió de trabajo en marzo y, después de unos meses intensos, está feliz. Se volvió experta en plantas: ya tenemos catorce." }, { t: "Tomás", x: "Terminó su primera media maratón y ahora nadie lo para. Los domingos cocina para todos y nunca repite receta." }],
+      cierre: "Gracias por acompañarnos este año. La casa nueva tiene la puerta abierta: los esperamos.\n\n¡FELIZ NAVIDAD!", firma: "ANA Y TOMÁS",
+      postalTxt: "Este fue el año de la casa nueva. Gracias por estar cerca. ¡Los esperamos en el 2027!" },
+    en: { titulo: "Christmas 2026", lugar: "London, December 2026", saludo: "Dear friends",
+      intro: "MERRY CHRISTMAS! This was the year of the new home: boxes, paint, lots of dinners on the floor and, finally, a place that feels like ours.\n\nIt was also a year of learning to do things together, at our own pace.",
+      bloques: [{ t: "Anne", x: "She changed jobs in March and, after a few intense months, she's happy. She has become a plant expert: we now have fourteen." }, { t: "Tom", x: "He finished his first half marathon and now there's no stopping him. On Sundays he cooks for everyone and never repeats a recipe." }],
+      cierre: "Thank you for being with us this year. The new home's door is open: come and see us.\n\nMERRY CHRISTMAS!", firma: "ANNE AND TOM",
+      postalTxt: "This was the year of the new home. Thank you for staying close. Come and see us in 2027!" }
+  },
+  amigos: {
+    es: { titulo: "Navidad 2026", lugar: "Diciembre del 2026", saludo: "Queridos todos",
+      intro: "¡FELIZ NAVIDAD! Otro año más siendo amigos, aunque cada uno en una ciudad distinta.\n\nEste año logramos lo imposible: coincidir todos en la misma mesa, aunque fuera una sola noche. Queríamos contarles cómo nos fue.",
+      bloques: [{ t: "Marta", x: "Se mudó a Bogotá por trabajo y ya habla como local. Nos manda fotos de sus desayunos para darnos envidia." }, { t: "Pablo", x: "Por fin abrió su taller de cerámica. Todos tenemos una taza un poco torcida que no cambiaríamos por nada." }, { t: "Inés", x: "Volvió a estudiar y está feliz. Es la que siempre organiza las videollamadas, y sin ella no existiría esta carta." }],
+      cierre: "Gracias por querernos así, a la distancia y en grupo.\n\n¡FELIZ NAVIDAD!", firma: "MARTA, PABLO E INÉS",
+      postalTxt: "Otro año más siendo amigos, cada uno en una ciudad distinta. ¡Feliz Navidad desde todos!" },
+    en: { titulo: "Christmas 2026", lugar: "December 2026", saludo: "Dear all",
+      intro: "MERRY CHRISTMAS! Another year of being friends, even if each of us lives in a different city.\n\nThis year we pulled off the impossible: all of us around one table, even if only for one night. We wanted to tell you how it went.",
+      bloques: [{ t: "Martha", x: "She moved to Bogotá for work and already talks like a local. She sends us photos of her breakfasts to make us jealous." }, { t: "Paul", x: "He finally opened his ceramics studio. We all own a slightly crooked mug we wouldn't swap for anything." }, { t: "Agnes", x: "She went back to studying and she's happy. She's the one who always organises the video calls; without her this letter wouldn't exist." }],
+      cierre: "Thank you for loving us like this, from a distance and as a group.\n\nMERRY CHRISTMAS!", firma: "MARTHA, PAUL AND AGNES",
+      postalTxt: "Another year of being friends, each in a different city. Merry Christmas from all of us!" }
+  }
+};
+const MODOS = {
+  yo: { n: ["Solo yo", "Just me"], intro: ["Lo que fue este año para ti", "What this year was like for you"], lead: ["Empieza por lo que fue tu año. No hace falta que sea perfecto: escribe como hablas.", "Start with what your year was like. It doesn't need to be perfect: write the way you talk."],
+    p: [["Lo mejor de este año fue…", "The best thing this year was…"], ["Este año aprendí que…", "This year I learned that…"], ["Me costó…, pero…", "It was hard to…, but…"], ["Este año me sorprendió…", "This year I was surprised by…"]] },
+  dos: { n: ["Nosotros dos", "The two of us"], intro: ["Lo que fue este año para ustedes dos", "What this year was like for the two of you"], lead: ["Empieza por lo que vivieron juntos. No hace falta que sea perfecto: escribe como hablas.", "Start with what you lived through together. It doesn't need to be perfect: write the way you talk."] },
+  familia: { n: ["Mi familia", "My family"], intro: ["Lo que fue este año para la familia", "What this year was like for the family"], lead: ["Empieza por lo que vivió la familia. No hace falta que sea perfecto: escribe como hablas.", "Start with what the family lived through. It doesn't need to be perfect: write the way you talk."] },
+  amigos: { n: ["Mis amigos", "My friends"], intro: ["Lo que fue este año para el grupo", "What this year was like for the group"], lead: ["Empieza por lo que vivieron como grupo. No hace falta que sea perfecto: escribe como hablas.", "Start with what you lived through as a group. It doesn't need to be perfect: write the way you talk."] }
+};
+const ML = (d, k) => { const v = MODOS[Q(d)][k]; return v ? L(v[0], v[1]) : null; };
+const SEP = d => Q(d) === "yo" ? ". " : ".- ";
+const vacia = (q) => ({ quien: Q({ quien: q }), formato: "postal", portada: "bolas", portadaTxt: "", postalTxt: "", titulo: "", lugar: "", saludo: LANG === "en" ? "Dear friends" : "Queridos amigos", conNombre: false, intro: "", bloques: [{ t: "", x: "" }], cierre: "", firma: "", firmaImg: "", contacto: "", fotos: [], stickers: [], lacrado: false, tema: "borgona", letra: "clasica", dest: [{ n: "", nota: "" }] });
+const curSample = (q) => { const base = structuredClone(LANG === "en" ? SAMPLE_EN : SAMPLE); const m = SAMPLES[Q({ quien: q })]; return m ? { ...base, ...structuredClone(m[LANG === "en" ? "en" : "es"]), quien: Q({ quien: q }) } : { ...base, quien: "familia" }; };
 const norm = d => { d = { ...curSample(), ...d }; if (!TEMAS[d.tema]) d.tema = "borgona"; if (d.letra === "Kalam") d.letra = "Caveat"; if (d.letra === "Lora") d.letra = "clasica"; if (!LETRAS[d.letra]) d.letra = "clasica"; if (d.portada === "guirnalda") d.portada = "bolas"; if (d.portada === "pino") d.portada = "acebo"; if (!PORTADAS[d.portada]) d.portada = "bolas"; d.formato = "postal"; d.fotos = (d.fotos || []).map(fx).filter(f => f && okSrc(f.src)); if (d.firmaImg && !okSrc(d.firmaImg)) d.firmaImg = ""; d.stickers = Array.isArray(d.stickers) ? d.stickers.filter(t => t && typeof t.k === "string" && ["front", "carta"].includes(t.on) && [t.x, t.y, t.s, t.r].every(Number.isFinite)).slice(0, 40) : []; return d; };
 let S; try { S = JSON.parse(localStorage.getItem("tinta-v2")) || null } catch { S = null }
 S = S && S.bloques ? norm(S) : vacia();
@@ -928,7 +977,7 @@ function carta(d, r) {
   c.append(el("h2", { class: "ttl " + gh("titulo"), text: d.titulo || "" }), el("p", { class: "lug " + gh("lugar"), text: d.lugar || "" }));
   c.append(el("p", { text: d.conNombre === false ? `${d.saludo || trL(d, "Queridos amigos")}:` : `${d.saludo || "Querida/o"} ${r?.n || "…"}:` }));
   if (d.intro) c.append(el("p", { class: gh("intro"), text: d.intro }));
-  for (const b of usaBloques(d) ? d.bloques || [] : []) { if (!b.t && !b.x) continue; c.append(el("p", { class: gh("bloques") }, b.t ? el("strong", { text: b.t + ".- " }) : null, b.x || "")); }
+  for (const b of usaBloques(d) ? d.bloques || [] : []) { if (!b.t && !b.x) continue; c.append(el("p", { class: gh("bloques") }, b.t ? el("strong", { text: b.t + SEP(d) }) : null, b.x || "")); }
   if (d.cierre) c.append(el("p", { class: gh("cierre"), text: d.cierre }));
   if (r?.nota) c.append(el("p", { class: "pd", text: r.nota }));
   c.append(el("p", { class: "firma " + gh("firma"), text: d.firma || "" }));
@@ -1017,6 +1066,7 @@ function volar(from) {
 /* —— editor por pasos —— */
 const PASOS = ["El año", "Cada uno", "Fotos", "Despedida", "Diseño", "Para quién", "Lacrar", "Enviar"];
 const PIO = ["¡Hola! Soy el petirrojo de Tinta. Empecemos por el año: escribe como hablas.", "¿Uno por uno o todos juntos? Tú decides.", "Las fotos siempre hacen sonreír.", "Una firma a mano siempre se nota.", "¡La parte divertida! Prueba los stickers: arrástralos a la postal o a la carta.", "¿A quién le llevo esta carta?", "Presiona el sello. ¡Con fuerza!", "¡Lista para volar! Yo me encargo."];
+const pasoN = i => i === 1 && Q(S) === "yo" ? L("Capítulos", "Chapters") : tr(PASOS[i]);
 let paso = 0; try { paso = Math.min(+localStorage.getItem("tinta-v2-paso") || 0, PASOS.length - 1) } catch {}
 const PROMPTS = {
   intro: ["Lo mejor de este año fue…", "Este año aprendimos que…", "Nos costó…, pero…", "Este año nos sorprendió…"],
@@ -1024,7 +1074,7 @@ const PROMPTS = {
   cierre: ["Gracias por…", "Que el próximo año…", "¡Feliz Navidad!"]
 };
 function ghost(d) {
-  const s = curSample(), g = new Set(), o = { ...d };
+  const s = curSample(Q(d)), g = new Set(), o = { ...d };
   for (const k of ["titulo", "lugar", "intro", "cierre", "firma", "postalTxt"]) if (!String(d[k] || "").trim()) { o[k] = s[k]; g.add(k); }
   if (usaBloques(d) && !(d.bloques || []).some(b => b.t || b.x)) { o.bloques = s.bloques; g.add("bloques"); }
   o._g = g; return o;
@@ -1034,7 +1084,7 @@ function editor() {
   const ed = el("div", { class: "ed", "data-tab": tab });
   const tabs = el("div", { class: "tabs" }, ...[["escribir", tr("Escribir")], ["ver", tr("Ver cómo llega")]].map(([t, n]) => el("button", { "aria-pressed": String(tab === t), "data-t": t, text: n, onclick: () => { tab = t; ed.dataset.tab = t; tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); } })));
   const f = el("div", { class: "form wiz" });
-  const samp = curSample();
+  const samp = curSample(Q(S));
   const field = (k, lab, multi, ph) => { const i = el(multi ? "textarea" : "input", multi ? { id: "f-" + k } : { type: "text", id: "f-" + k }); i.placeholder = ph ? tr(ph) : String(samp[k] || "").slice(0, 140); i.value = S[k] || ""; i.addEventListener("input", () => { S[k] = i.value; if (!window.__stl) { window.__stl = 1; tt("start_letter", { first_field: k }); } upd(); }); return el("label", { for: "f-" + k, text: tr(lab) }, i); };
   const chips = (list, target) => el("div", { class: "chips" }, el("span", { text: tr("Ideas para empezar:") }), ...list.map(t => el("button", { type: "button", text: tr(t), onclick: () => { const ta = target(); const add = tr(t).replace(/…$/, " "); ta.value = ta.value.trim() ? ta.value.trimEnd() + "\n\n" + add : add; ta.dispatchEvent(new Event("input")); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } })));
   const choose = (cls, obj, key, render) => { const w = el("div", { class: cls }); const draw = () => w.replaceChildren(...Object.entries(obj).map(([k, n]) => render(k, n, S[key] === k, () => { S[key] = k; tt("design_choice", { design_field: key, design_value: k }); draw(); upd(); }))); draw(); return w; };
@@ -1045,21 +1095,28 @@ function editor() {
 
   const pages = [
     () => { // 0 · el año
-      const intro = field("intro", "Lo que fue este año para la familia", true);
-      return [el("h2", { class: "sth", text: tr("Cuenta el año") }), el("p", { class: "lead", text: tr("Empieza por lo que vivió la familia. No hace falta que sea perfecto: escribe como hablas.") }),
+      const intro = field("intro", ML(S, "intro"), true);
+      const quien = el("div", { class: "pills l", role: "group", "aria-label": L("¿De quién es esta carta?", "Whose letter is this?") }, ...Object.entries(MODOS).map(([k, m]) => el("button", { type: "button", "aria-pressed": String(Q(S) === k), onclick: () => { if (Q(S) === k) return; const ex = JSON.stringify(S) === JSON.stringify(curSample(Q(S))), em = JSON.stringify(S) === JSON.stringify(vacia(Q(S))); if (ex) S = curSample(k); else if (em) S = vacia(k); else { S.quien = k; if (k === "yo" && S.porPersona == null) S.porPersona = false; } tt("letter_owner", { owner: k }); persist(); editor(); }, text: L(m.n[0], m.n[1]) })));
+      return [el("h2", { class: "sth", text: tr("Cuenta el año") }), el("span", { class: "sub", text: L("¿De quién es esta carta?", "Whose letter is this?") }), quien, el("p", { class: "lead", text: ML(S, "lead") }),
         field("titulo", "Título"), field("lugar", "Lugar y fecha"),
         (() => { const s = el("select", { id: "f-saludo" }, ...[...new Set([...(LANG === "en" ? ["Dear friends", "Dear friends and family", "Dear family", "Dear", "Hi"] : ["Queridos amigos", "Queridos amigos y familia", "Querida familia", "Querida/o", "Querido", "Querida", "Hola"]), S.saludo].filter(Boolean))].map(o => el("option", { text: o }))); s.value = S.saludo; s.addEventListener("change", () => { S.saludo = s.value; upd(); }); return el("label", { for: "f-saludo", text: tr("Saludo") }, s); })(),
         (() => { const k = el("input", { type: "checkbox", id: "f-nom" }); k.checked = S.conNombre !== false; k.addEventListener("change", () => { S.conNombre = k.checked; upd(); }); return el("label", { class: "chk", for: "f-nom" }, k, tr("Añadir el nombre de cada persona al saludo")); })(),
-        intro, chips(PROMPTS.intro, () => intro.querySelector("textarea"))];
+        intro, chips(MODOS[Q(S)].p ? MODOS[Q(S)].p.map(x => L(x[0], x[1])) : PROMPTS.intro, () => intro.querySelector("textarea"))];
     },
     () => { // 1 · cada uno
+      const yo = Q(S) === "yo", q = Q(S);
       const bw = el("div", { class: "form", style: "gap:12px" });
-      const drawB = () => bw.replaceChildren(...S.bloques.map((b, i) => { const t = el("input", { type: "text", "aria-label": tr("Nombre"), placeholder: samp.bloques[i % samp.bloques.length].t }); t.value = b.t; t.addEventListener("input", () => { b.t = t.value; upd(); }); const x = el("textarea", { "aria-label": tr("Su año"), placeholder: samp.bloques[i % samp.bloques.length].x }); x.value = b.x; x.addEventListener("input", () => { b.x = x.value; upd(); }); return el("div", { class: "row" }, el("div", { class: "top" }, t, el("button", { class: "x", "aria-label": tr("Quitar"), text: "×", onclick: () => { S.bloques.splice(i, 1); if (!S.bloques.length) S.bloques.push({ t: "", x: "" }); drawB(); upd(); } })), x, chips(PROMPTS.bloque, () => x)); }));
+      const drawB = () => bw.replaceChildren(...S.bloques.map((b, i) => { const t = el("input", { type: "text", "aria-label": yo ? L("Título del capítulo", "Chapter title") : tr("Nombre"), placeholder: samp.bloques[i % samp.bloques.length].t }); t.value = b.t; t.addEventListener("input", () => { b.t = t.value; upd(); }); const x = el("textarea", { "aria-label": yo ? L("El capítulo", "The chapter") : tr("Su año"), placeholder: samp.bloques[i % samp.bloques.length].x }); x.value = b.x; x.addEventListener("input", () => { b.x = x.value; upd(); }); return el("div", { class: "row" }, el("div", { class: "top" }, t, el("button", { class: "x", "aria-label": tr("Quitar"), text: "×", onclick: () => { S.bloques.splice(i, 1); if (!S.bloques.length) S.bloques.push({ t: "", x: "" }); drawB(); upd(); } })), x, chips(yo ? [["Este año…", "This year…"], ["Lo que más disfruté fue…", "What I enjoyed most was…"], ["Me costó…, pero…", "It was hard to…, but…"], ["Aprendí que…", "I learned that…"]].map(y => L(y[0], y[1])) : PROMPTS.bloque, () => x)); }));
       drawB();
       const on = usaBloques(S);
-      const pick = el("div", { class: "opts two" }, ...[[true, "Un párrafo por persona", "Como en la carta de 2012: el año de cada hijo o de cada persona de la familia."], [false, "Una carta general", "Sin apartados individuales: todo lo cuentas en «El año»."]].map(([v, t, x]) => el("button", { class: "opt txt", "aria-pressed": String(on === v), onclick: () => { S.porPersona = v; tt("letter_mode", { mode: v ? "per_person" : "general" }); upd(); draw(); } }, el("b", { text: tr(t) }), el("span", { text: tr(x) }))));
-      const out = [el("h2", { class: "sth", text: tr("El año de cada uno") }), el("p", { class: "lead", text: tr("¿Quieres contar el año de cada persona, o prefieres una carta general?") }), pick];
-      if (on) out.push(el("p", { class: "hint", text: tr("Un párrafo por hijo o por persona de la familia: qué hizo, qué logró, qué le costó, en qué anda.") }), bw, el("button", { class: "add", text: tr("+ Añadir persona"), onclick: () => { S.bloques.push({ t: "", x: "" }); drawB(); upd(); } }));
+      const OPT = yo ? [[true, L("Por capítulos", "In chapters"), L("Un párrafo para cada parte de tu año: el trabajo, un viaje, algo que aprendiste.", "A paragraph for each part of your year: work, a trip, something you learned.")], [false, L("Una carta seguida", "One flowing letter"), L("Sin apartados: todo lo cuentas en «El año».", "No sections: you tell it all in “The year”.")]]
+        : [[true, tr("Un párrafo por persona"), q === "familia" ? tr("Como en la carta de 2012: el año de cada hijo o de cada persona de la familia.") : q === "dos" ? L("Un párrafo para cada uno de los dos.", "A paragraph for each of you.") : L("Un párrafo para cada persona del grupo.", "A paragraph for each person in the group.")], [false, tr("Una carta general"), tr("Sin apartados individuales: todo lo cuentas en «El año».")]];
+      const pick = el("div", { class: "opts two" }, ...OPT.map(([v, t, x]) => el("button", { class: "opt txt", "aria-pressed": String(on === v), onclick: () => { S.porPersona = v; tt("letter_mode", { mode: v ? (yo ? "chapters" : "per_person") : "general" }); upd(); draw(); } }, el("b", { text: t }), el("span", { text: x }))));
+      const out = [el("h2", { class: "sth", text: yo ? L("Los capítulos de tu año", "The chapters of your year") : tr("El año de cada uno") }), el("p", { class: "lead", text: yo ? L("¿Quieres contar tu año por partes, o prefieres una carta seguida?", "Do you want to tell your year in parts, or as one flowing letter?") : tr("¿Quieres contar el año de cada persona, o prefieres una carta general?") }), pick];
+      const TOP = [["Trabajo", "Work"], ["Un viaje", "A trip"], ["Algo que aprendí", "Something I learned"], ["Algo que dejé ir", "Something I let go of"], ["Lo que viene", "What's next"]];
+      const addTopic = t => { const e = S.bloques.find(b => !b.t && !b.x); if (e) e.t = t; else S.bloques.push({ t, x: "" }); drawB(); upd(); };
+      if (on && yo) out.push(el("p", { class: "hint", text: L("Ponle un título a cada capítulo y cuéntalo en pocas líneas.", "Give each chapter a title and tell it in a few lines.") }), el("div", { class: "chips" }, el("span", { text: L("Ideas de capítulos:", "Chapter ideas:") }), ...TOP.map(([a, b]) => el("button", { type: "button", text: L(a, b), onclick: () => addTopic(L(a, b)) }))), bw, el("button", { class: "add", text: L("+ Añadir capítulo", "+ Add chapter"), onclick: () => { S.bloques.push({ t: "", x: "" }); drawB(); upd(); } }));
+      else if (on) out.push(el("p", { class: "hint", text: q === "familia" ? tr("Un párrafo por hijo o por persona de la familia: qué hizo, qué logró, qué le costó, en qué anda.") : L("Un párrafo por persona: qué hizo, qué logró, qué le costó, en qué anda.", "One paragraph per person: what they did, achieved, found hard, what they're up to.") }), bw, el("button", { class: "add", text: tr("+ Añadir persona"), onclick: () => { S.bloques.push({ t: "", x: "" }); drawB(); upd(); } }));
       else out.push(el("p", { class: "note", text: tr("Tu carta irá sin párrafos individuales. Lo que escribas aquí se guarda por si cambias de idea.") }));
       return out;
     },
@@ -1112,12 +1169,12 @@ function editor() {
   ];
 
   function draw() {
-    steps.replaceChildren(...PASOS.map((n, i) => el("li", {}, el("button", { class: i === paso ? "on" : i < paso ? "done" : "", "aria-current": i === paso ? "step" : null, onclick: () => go(i) }, el("span", { text: String(i + 1) }), tr(n)))));
+    steps.replaceChildren(...PASOS.map((n, i) => el("li", {}, el("button", { class: i === paso ? "on" : i < paso ? "done" : "", "aria-current": i === paso ? "step" : null, onclick: () => go(i) }, el("span", { text: String(i + 1) }), pasoN(i)))));
     steps.querySelectorAll('[aria-current="null"]').forEach(b => b.removeAttribute("aria-current"));
     body.replaceChildren(...pages[paso]());
-    pio.querySelector(".bubble").textContent = tr(PIO[paso]); pio.classList.remove("hop"); void pio.offsetWidth; pio.classList.add("hop");
-    nav.replaceChildren(paso ? el("button", { class: "sec", text: "← " + tr("Anterior"), onclick: () => go(paso - 1) }) : el("button", { class: "sec ghostbtn", text: tr("Ver un ejemplo completo"), onclick: () => { S = curSample(); tt("example_loaded"); persist(); editor(); } }),
-      paso < PASOS.length - 1 ? el("button", { class: "cta", text: tr("Siguiente") + " · " + tr(PASOS[paso + 1]) + " →", onclick: () => go(paso + 1) }) : el("button", { class: "sec", text: tr("Empezar en blanco"), onclick: () => { S = vacia(); tt("start_blank"); persist(); paso = 0; editor(); } }));
+    pio.querySelector(".bubble").textContent = paso === 1 && Q(S) === "yo" ? L("¿Por capítulos o todo seguido? Tú decides.", "In chapters or all in one go? Up to you.") : tr(PIO[paso]); pio.classList.remove("hop"); void pio.offsetWidth; pio.classList.add("hop");
+    nav.replaceChildren(paso ? el("button", { class: "sec", text: "← " + tr("Anterior"), onclick: () => go(paso - 1) }) : el("button", { class: "sec ghostbtn", text: tr("Ver un ejemplo completo"), onclick: () => { S = curSample(Q(S)); tt("example_loaded", { owner: Q(S) }); persist(); editor(); } }),
+      paso < PASOS.length - 1 ? el("button", { class: "cta", text: tr("Siguiente") + " · " + pasoN(paso + 1) + " →", onclick: () => go(paso + 1) }) : el("button", { class: "sec", text: tr("Empezar en blanco"), onclick: () => { S = vacia(Q(S)); tt("start_blank"); persist(); paso = 0; editor(); } }));
   }
   const pio = el("div", { class: "pio" }, robinEl("robin"), el("p", { class: "bubble", "aria-live": "polite" }));
   f.append(steps, pio, body, nav);
@@ -1249,7 +1306,7 @@ function paginas(d, p, H = false) {
     const blocks = [{ text: saludoTxt + ":" }];
     const paras = t => (t || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
     paras(d.intro).forEach(t => blocks.push({ text: t }));
-    (usaBloques(d) ? d.bloques || [] : []).forEach(b => { if (b.t || b.x) blocks.push({ strong: b.t ? b.t + ".- " : "", text: b.x || "" }); });
+    (usaBloques(d) ? d.bloques || [] : []).forEach(b => { if (b.t || b.x) blocks.push({ strong: b.t ? b.t + SEP(d) : "", text: b.x || "" }); });
     paras(d.cierre).forEach(t => blocks.push({ text: t }));
     if (p?.nota) blocks.push({ text: p.nota, cls: "pd" });
     blocks.push({ text: d.firma || "", cls: "firma" });
@@ -1538,7 +1595,7 @@ function inicio() {
   const phone = (n, t, x, ...scr) => el("figure", { class: "paso rv" }, el("div", { class: "phone" }, el("div", { class: "scr" }, ...scr)), el("figcaption", {}, el("span", { class: "nn", text: String(n) }), el("b", { text: t }), el("span", { text: x })));
   const sd = curSample();
   const pasos = el("div", { class: "pasos" },
-    phone(1, tr("Cuenta el año"), tr("Lo que vivió la familia y un párrafo para cada uno."),
+    phone(1, tr("Cuenta el año"), tr("Tu año, el de los dos o el de toda la familia: tú eliges."),
       el("span", { class: "sh", text: tr("La carta") }), el("span", { class: "lb", text: tr("Lo que fue este año para la familia") }), el("div", { class: "fld" }, lines(4)),
       el("span", { class: "sh", text: tr("El año de cada uno") }),
       ...sd.bloques.slice(0, 2).map((b, i) => el("div", { class: "fld" }, el("b", { text: b.t }), lines(i ? 1 : 2), i ? el("i", { class: "caret" }) : null))),
@@ -1596,9 +1653,9 @@ function inicio() {
 
 function setLang(l) {
   if (l === LANG) return;
-  const wasSample = JSON.stringify(S) === JSON.stringify(curSample()), wasEmpty = JSON.stringify(S) === JSON.stringify(vacia());
+  const wasSample = JSON.stringify(S) === JSON.stringify(curSample(Q(S))), wasEmpty = JSON.stringify(S) === JSON.stringify(vacia(Q(S)));
   LANG = l; tt("language_change", { language: l }); try { localStorage.setItem("tinta-lang", l) } catch {}
-  if (wasSample) { S = curSample(); persist(); } else if (wasEmpty) { S = vacia(); persist(); }
+  if (wasSample) { S = curSample(Q(S)); persist(); } else if (wasEmpty) { S = vacia(Q(S)); persist(); }
   route();
 }
 function chrome() {
