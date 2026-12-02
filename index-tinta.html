@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinta - letters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@400;600&family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: tierno y festivo sin ser kitsch — una tradición familiar de veinte años, contada a mano.
+   IDEA: la papelería de Navidad: sobre lacrado, postal con sello y matasellos, papel beige con dibujos a tinta.
+   PICTURE: guirnalda de dibujos a línea que se mece; postal que se da la vuelta; sobre que se abre.
+   COLOUR and TYPE: beige papel, borgoña dominante, verde pino y oro viejo en detalles; Pinyon Script para titular, Figtree para la interfaz.
+   LAYOUT: editor en columna tranquila a la izquierda, la pieza viva a la derecha; en móvil, pestañas. */
+:root{color-scheme:light dark;--bg:light-dark(#f4ecdf,#1d1013);--ink:light-dark(#3b2226,#f1e6d6);--mute:light-dark(#674e4c,#c4b0a8);--card:light-dark(#fbf7f0,#2a181c);--line:light-dark(#e2d4c2,#3e272b);--bur:#7a1f2d;--bur2:#5c1220;--pin:#2f5240;--gol:#c49a3c;--bei:#f3e9d8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gol);outline-offset:2px}
+.dd{display:block;overflow:visible}
+/* —— cabecera —— */
+header{background:#f3e9d8;color:var(--bur);position:relative;overflow:hidden;border-bottom:1px solid #e0d0b8}
+.garland{position:relative;height:96px;max-width:1240px;margin:0 auto}
+.garland svg.str{position:absolute;inset:0 0 auto;width:100%;height:40px}
+.garland svg.str path{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.4s ease-out forwards}
+.hang{position:absolute;top:0;transform-origin:50% 0;animation:sway var(--d,4s) ease-in-out infinite alternate}
+.hang i{display:block;width:1px;margin:0 auto;background:#b9a083}
+.tw{animation:tw 2.6s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes tw{50%{opacity:.35;transform:scale(.8)}}
+.hrow{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 22px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+header h1{font:400 clamp(48px,7vw,72px)/.9 "Pinyon Script",cursive;margin:0}
+header p{margin:6px 0 0;color:#6e4d4a;max-width:46ch}
+nav{display:flex;gap:6px}
+nav a{color:var(--bur);text-decoration:none;padding:10px 16px;border-radius:99px;border:1px solid #7a1f2d55;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+nav a[aria-current]{background:var(--bur);color:#f8efe2}
+/* —— editor —— */
+.tabs{display:none;gap:6px;padding:12px max(5vw,16px) 0}
+.tabs button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--bur);color:#fff;border-color:var(--bur)}
+main{max-width:1240px;margin:0 auto;padding:26px max(5vw,16px) 64px}
+.ed{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.form{display:grid;gap:26px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font:400 30px/1.05 "Instrument Serif",serif;color:light-dark(var(--bur),#e9b9bf);margin-bottom:6px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:500}
+input[type=text],textarea,select{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+textarea{resize:vertical;min-height:110px;line-height:1.5}
+.row{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;background:var(--card)}
+.row .top{display:flex;gap:8px}.row .top input{flex:1}
+.x{width:44px;height:44px;border:1px solid var(--line);background:transparent;border-radius:10px;cursor:pointer;font-size:20px;line-height:1;flex:none}
+.add{min-height:44px;border:1px dashed var(--mute);background:transparent;border-radius:10px;cursor:pointer;color:var(--mute);font-weight:600}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--bur)}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.fotos figure{margin:0;position:relative;display:grid;gap:6px}
+.fotos img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:8px}
+.fotos figure button{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:99px;border:0;background:#000a;color:#fff;cursor:pointer}
+.fotos figure input{font-size:14px!important;padding:8px!important;min-height:40px!important}
+.drop{display:grid;place-items:center;aspect-ratio:1;border:1px dashed var(--mute);border-radius:8px;cursor:pointer;color:var(--mute);font-size:13px;text-align:center;padding:6px}
+.drop input{display:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px;cursor:pointer;display:grid;gap:6px;text-align:center;font-size:14px;font-weight:600;min-height:44px}
+.opt[aria-pressed=true]{border-color:var(--bur);box-shadow:0 0 0 2px var(--bur)}
+.opt .mini{aspect-ratio:1.4;border-radius:6px;overflow:hidden;position:relative;background:#f3e9d8}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:99px;background:var(--card);cursor:pointer}
+.pills button[aria-pressed=true]{border-color:var(--bur);box-shadow:0 0 0 1px var(--bur)}
+.pills i{width:30px;height:30px;border-radius:99px;display:block;border:1px solid #0002}
+.pills.l button{padding:6px 16px}
+.cta{min-height:54px;border:0;border-radius:12px;background:var(--bur);color:#fff;font-weight:600;font-size:17px;cursor:pointer;padding:0 20px;box-shadow:0 8px 20px -10px #7a1f2d}
+.cta[disabled]{opacity:.6}
+.sec{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;padding:0 14px;font-weight:600;color:var(--ink)}
+.prev{position:sticky;top:16px;display:grid;gap:12px}
+.prevbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mute)}
+.prevbar select{width:auto;min-width:160px}
+.desk{border-radius:18px;padding:clamp(16px,3vw,36px);display:grid;gap:22px;justify-items:center;background:var(--bur2) var(--pat);background-size:180px}
+/* —— carta —— */
+.carta{--tinta:#43181f;--acc:#7a1f2d;background:#fbf6ec;color:var(--tinta);border-radius:3px;box-shadow:0 18px 40px -18px #000a;padding:30px clamp(22px,4vw,54px) 40px;font-family:var(--hand),sans-serif;font-size:var(--hs,17px);line-height:1.7;width:min(720px,100%);position:relative}
+.carta[data-t=pino]{--tinta:#22362c;--acc:#2f5240}
+.carta[data-t=nieve]{--tinta:#1f2b45;--acc:#1f3a5f;background-color:#fdfcf9}
+.carta[data-l=Caveat]{line-height:1.45}
+.carta .gar{display:flex;justify-content:center;gap:clamp(10px,3vw,26px);margin-bottom:6px}
+.carta .gar .dd{width:34px;height:34px}
+.carta .ttl{font:400 clamp(40px,7vw,56px)/1.05 "Pinyon Script",cursive;color:var(--acc);text-align:center;margin:0}
+.carta .lug{text-align:center;font:600 12px/1.4 Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8b7466;margin:6px 0 26px}
+.carta p{margin:0 0 1em;white-space:pre-line}
+.carta strong{color:var(--acc)}
+.carta .pd{border-left:2px solid var(--acc);padding-left:14px}
+.carta .firma{font-weight:700;color:var(--acc);letter-spacing:.03em;margin-top:1.4em}
+.carta[data-l=Caveat] .firma{text-align:right;letter-spacing:0}
+.carta .contacto{font:14px/1.5 Figtree,sans-serif;color:#7d6a60;margin-top:14px}
+.carta .pol{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:34px 0 4px}
+.carta .pol figure{margin:0;background:#fff;padding:8px 8px 10px;box-shadow:0 8px 18px -8px #0007;width:clamp(130px,42%,220px)}
+.carta .pol figure:nth-child(odd){transform:rotate(-2.4deg)}.carta .pol figure:nth-child(even){transform:rotate(2deg)}
+.carta .pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.carta .pol figcaption{font:400 22px/1.2 Caveat,cursive;color:#3a2a24;text-align:center;padding-top:6px}
+.carta .pie{display:flex;justify-content:center;gap:14px;margin-top:26px;opacity:.8}.carta .pie .dd{width:22px;height:22px}
+/* —— sello y matasellos —— */
+.stamp{width:var(--sw,92px);aspect-ratio:.82;padding:6px;background:radial-gradient(circle,transparent 3.2px,#fffaf1 3.8px) -5px -5px/10px 10px;filter:drop-shadow(0 2px 3px #0003);flex:none}
+.stamp-in{height:100%;background:var(--bur);color:#f3e9d8;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:4px 3px;font:700 8px/1 Figtree,sans-serif;letter-spacing:.12em;border:1px solid #f3e9d855}
+.stamp-in .dd{width:72%;height:auto;align-self:center}
+.stamp-in b{font:400 15px/1 "Pinyon Script",cursive;letter-spacing:0}
+.pmark{position:absolute;width:var(--pw,120px);pointer-events:none;opacity:.8}
+/* —— postal —— */
+.postal{perspective:1800px;width:min(660px,100%);aspect-ratio:1.48;cursor:pointer;border:0;padding:0;background:none;display:block}
+.pc-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.postal.vuelta .pc-in{transform:rotateY(180deg)}
+.pc-f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;box-shadow:0 22px 40px -20px #000c,0 0 0 1px #0000000d}
+.pc-front{background:#fbf6ec}.pc-front .por{inset:clamp(7px,1.5vw,12px);border-radius:2px}
+.pc-b{transform:rotateY(180deg);background:#fbf6ec;color:#43181f;display:grid;grid-template-columns:1.35fr 1fr;padding:clamp(12px,3vw,26px);gap:clamp(10px,2.4vw,22px);text-align:start}
+.pc-msg{overflow:auto;font-family:var(--hand),sans-serif;font-size:clamp(14px,2.4vw,var(--hs,17px));line-height:1.45;white-space:pre-line;border-right:1px solid #c9b59c;padding-right:clamp(10px,2.4vw,22px);scrollbar-width:thin}
+.pc-msg .s{font:400 clamp(26px,4.4vw,36px)/1 "Pinyon Script",cursive;color:var(--bur);display:block;margin-bottom:6px;white-space:normal}
+.pc-msg .fi{display:block;margin-top:10px;font-weight:700;color:var(--bur)}
+.pc-ad{position:relative;display:grid;align-content:space-between;justify-items:end}
+.pc-ad .lines{width:100%;display:grid;gap:clamp(10px,2.4vw,18px);font:400 clamp(22px,3.8vw,30px)/1 Caveat,cursive;color:#2b2b2b}
+.pc-ad .lines span{border-bottom:1px solid #b9a083;padding:0 2px 3px;min-height:1.1em}
+.pc-ad .pmark{top:clamp(30px,8vw,70px);right:clamp(28px,7vw,74px);--pw:clamp(84px,18vw,130px)}
+.pc-ad .stamp{--sw:clamp(58px,13vw,92px)}
+.pc-ad .ttl2{font:600 9px/1 Figtree,sans-serif;letter-spacing:.2em;color:#9a8270;justify-self:start}
+/* portadas */
+.por{position:absolute;inset:0;display:grid;place-items:center;text-align:center;overflow:hidden}
+.por .txt{position:relative;font:400 clamp(40px,9vw,78px)/.95 "Pinyon Script",cursive;padding:0 8%}
+.por .yr{display:block;font:700 clamp(10px,1.8vw,13px)/1 Figtree,sans-serif;letter-spacing:.3em;margin-top:clamp(8px,2vw,16px)}
+.por .sc{position:absolute;width:var(--s);height:var(--s);left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r))}
+.por-g{background:#f3e9d8;color:var(--bur)}
+.por-a{background:var(--bur);color:#f3e9d8;grid-template-columns:1fr 1fr}
+.por-a .tree{height:86%;justify-self:center}
+.por-a .txt{text-align:start;padding:0 10% 0 0}
+.por-f{background:#f3e9d8}
+.por-f img{position:absolute;inset:6%;width:88%;height:74%;object-fit:cover}
+.por-f .txt{position:absolute;bottom:3%;left:0;right:0;color:var(--bur);font-size:clamp(30px,6vw,52px)}
+.por-e{background:#2f5240;color:#f3e9d8}
+/* —— sobre —— */
+.sobre{width:min(560px,92vw);aspect-ratio:1.55;position:relative;perspective:1400px;cursor:pointer;border:0;padding:0;background:none;filter:drop-shadow(0 24px 30px #0008);display:block}
+.sobre .bk,.sobre .fr,.sobre .sol{position:absolute;inset:0;border-radius:6px}
+.sobre .bk{background:var(--bur2) var(--pat);background-size:110px}
+.sobre .fr{background:#efe2cc;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);display:flex;align-items:end;justify-content:center;padding-bottom:9%}
+.sobre .fr span{font:400 clamp(32px,6vw,48px)/1 "Pinyon Script",cursive;color:var(--bur)}
+.sobre .sol{background:#e6d6bb;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .8s cubic-bezier(.5,0,.2,1);z-index:2}
+.sobre .sello{position:absolute;left:50%;top:58%;translate:-50% -50%;width:clamp(56px,12vw,78px);aspect-ratio:1;border-radius:47% 53% 50% 50%;background:radial-gradient(circle at 35% 30%,#a8394a,#5c1220 72%);color:#f0c9cf;display:grid;place-items:center;font:400 clamp(30px,6vw,42px)/1 "Pinyon Script",cursive;z-index:3;box-shadow:0 3px 8px #0006,inset 0 0 0 5px #0000001a;transition:opacity .3s}
+.sobre .st{position:absolute;top:7%;right:5%;z-index:1;--sw:clamp(52px,11vw,74px)}
+.sobre .pmark{top:9%;right:17%;--pw:clamp(80px,16vw,112px);z-index:1}
+.sobre.abierto .sol{transform:rotateX(180deg);z-index:0}
+.sobre.abierto .sello{opacity:0}
+/* —— destinatario —— */
+.recv{min-height:100vh;background:var(--bur2) var(--pat);background-size:180px;padding:clamp(28px,6vw,70px) max(4vw,14px);display:grid;justify-items:center;align-content:start;gap:24px;position:relative;overflow:hidden}
+.recv>*{position:relative;z-index:1}
+.llega{animation:llega 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes llega{from{opacity:0;transform:translateY(-60px) rotate(-6deg)}to{opacity:1;transform:none}}
+.sube{animation:sube .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sube{from{opacity:0;transform:translateY(40px)}}
+.hint2{color:#f0dfd0;font-size:15px;margin:0;text-align:center}
+.recv .foot{color:#f0dfd0;text-align:center;display:grid;gap:10px;justify-items:center}
+.recv .foot a{color:#fff}
+.snow{position:absolute!important;inset:0;z-index:0!important;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:var(--z);height:var(--z);border-radius:50%;background:#f3e9d8;opacity:.55;animation:cae var(--t) linear var(--w) infinite}
+@keyframes cae{to{transform:translate(var(--dx),105vh)}}
+.res{display:grid;gap:10px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.res h4{margin:0;font:400 32px/1 "Instrument Serif",serif;color:light-dark(var(--bur),#e9b9bf)}
+.dls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.share{display:grid;gap:10px;justify-items:center;text-align:center;color:#f0dfd0;font-size:14px;width:100%}.prev .share{justify-items:start;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.prev .share .dls{justify-content:flex-start}.share p{margin:0}
+.send{grid-template-columns:minmax(0,1fr) auto;align-items:center}.send .dls{justify-content:flex-end}@media(max-width:480px){.send{grid-template-columns:1fr}.send .dls{justify-content:flex-start}}
+.lk{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center}
+.lk input{font-size:13px;min-height:40px}.lk b{grid-column:1/-1}
+.note{font-size:14px;color:var(--mute);margin:0}.err{color:#c03040}
+.lista{display:grid;gap:12px;max-width:760px}
+.overlay{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:20px;z-index:30;overflow:auto}
+
+.overlay>div{display:grid;gap:10px;justify-items:center;color:#fff;text-align:center}
+#offscreen{position:fixed;left:-9999px;top:0;width:720px}
+#offscreen .stack{display:grid;gap:24px;padding:24px;background:#5c1220;width:720px}
+.lang{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:20;display:flex;gap:2px;background:#fbf6ecf0;border:1px solid #7a1f2d40;border-radius:99px;padding:3px;box-shadow:0 6px 16px -8px #0007}
+.lang button{min-width:44px;min-height:40px;border:0;background:none;border-radius:99px;font:700 13px/1 Figtree,sans-serif;letter-spacing:.06em;color:#7a1f2d;cursor:pointer}
+.lang button[aria-pressed=true]{background:#7a1f2d;color:#fff}
+/* —— páginas exportadas —— */
+.pg{width:540px;height:675px;position:relative;overflow:hidden;background:#fbf6ec;color:#43181f;flex:none}
+.pg-cov{background:#fbf6ec}.pg-cov .por{inset:16px;border-radius:2px}
+.pg-cov .por-a{grid-template-columns:1fr;grid-template-rows:1fr auto}.pg-cov .por-a .tree{height:330px;align-self:end}.pg-cov .por-a .txt{text-align:center;padding:0 0 70px}
+.pg-cov .por .txt{font-size:76px}.pg-cov .por-f img{inset:6%;height:70%}.pg-cov .por-f .txt{font-size:54px;bottom:12%}
+.pg-para{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:400 34px/1 "Pinyon Script",cursive}
+.pg-cov .por-f+.pg-para{bottom:30px}
+.pg-env{background:var(--bur2) var(--pat);background-size:150px;display:grid;place-items:center}.envx{position:relative;width:450px;height:290px;box-shadow:0 30px 40px -20px #0009;border-radius:6px}.envx .env-bg{position:absolute;inset:0;width:100%;height:100%}.envx .st{position:absolute;top:18px;right:20px;--sw:70px}.envx .pmark{top:22px;right:76px;--pw:104px}.envx .sello{position:absolute;left:50%;top:168px;translate:-50% -50%;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8394a,#5c1220 72%);color:#f0c9cf;display:grid;place-items:center;font:400 38px/1 "Pinyon Script",cursive;box-shadow:0 3px 8px #0006}.envx .nm{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:400 40px/1 "Pinyon Script",cursive;color:var(--bur)}
+.pg-back{padding:38px 40px 60px;display:grid;grid-template-rows:auto 1fr auto;gap:18px}
+.pg-top{display:flex;justify-content:space-between;align-items:start}.pg-top .ttl2{white-space:nowrap;font:600 10px/1 Figtree,sans-serif;letter-spacing:.2em;color:#9a8270;padding-top:8px}
+.pg-st{position:relative;display:flex;align-items:center}.pg-st .pmark{position:relative;width:120px;margin-right:-8px;margin-top:46px}.pg-st .stamp{--sw:96px}
+.pg-msg{font-family:var(--hand),sans-serif;font-size:calc(var(--ps) * 1.15);line-height:1.5;align-self:center}
+.pg-msg p{margin:0 0 .8em;white-space:pre-line}.pg-msg .s{display:block;font:400 48px/1 "Pinyon Script",cursive;color:var(--bur);margin-bottom:14px}.pg-msg .fi{display:block;font-weight:700;color:var(--bur);margin-top:6px}
+.pg-lines{display:grid;gap:16px;font:400 32px/1 Caveat,cursive;color:#2b2b2b}.pg-lines span{border-bottom:1px solid #b9a083;padding-bottom:4px;min-height:1.1em}
+.pg-letter .pg-in{position:absolute;inset:40px 46px 50px;overflow:hidden;font-family:var(--hand),sans-serif;font-size:var(--ps);line-height:1.55}
+.pg-letter.nieve{background:#fdfcf9}
+.pg-in .gar{display:flex;justify-content:center;gap:22px;margin-bottom:4px}.pg-in .gar .dd{width:30px;height:30px}
+.pg-in .ttl{font:400 52px/1.05 "Pinyon Script",cursive;text-align:center;margin:0}
+.pg-in .lug{text-align:center;font:600 10px/1.4 Figtree,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8b7466;margin:6px 0 22px}
+.pg-in p{margin:0 0 .75em;white-space:pre-line}.pg-in strong{color:var(--acc)}
+.pg-in .pd{border-left:2px solid var(--acc);padding-left:12px}.pg-in .firma{font-weight:700;color:var(--acc);margin-top:1em}.pg-in .contacto{font:13px/1.5 Figtree,sans-serif;color:#7d6a60}
+.pg-photo{background:#f3e9d8;padding:34px 34px 56px;display:flex;gap:26px;justify-content:center;align-items:center}
+.pg-photo figure{margin:0;flex:1;display:grid;gap:12px;justify-items:center;max-width:100%}
+.pg-photo .ph{width:100%;aspect-ratio:4/5;background:#fff;padding:10px;box-shadow:0 18px 30px -16px #0008}
+.pg-photo .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pg-photo figcaption{font:400 34px/1.1 "Pinyon Script",cursive;color:var(--acc);text-align:center}
+.pg-photo .l .ph{transform:rotate(-1.5deg)}.pg-photo .r .ph{transform:rotate(1.5deg)}
+.pg-photo.solo figure{flex:none;width:78%}
+.pg-orn{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:14px;opacity:.85}.pg-orn .dd{width:20px;height:20px}
+.pg.h{width:750px;height:500px}
+.pg.h.pg-cov .por{inset:14px}.pg.h.pg-cov .por .txt{font-size:84px}.pg.h.pg-cov .por-a{grid-template-columns:1fr 1fr;grid-template-rows:none}.pg.h.pg-cov .por-a .tree{height:420px;align-self:center}.pg.h.pg-cov .por-a .txt{text-align:start;padding:0 10% 0 0}.pg.h.pg-cov .por-f .txt{font-size:56px}
+.pg.h .pg-para{bottom:22px;font-size:30px}
+.pg.h.pg-back{padding:34px 36px;grid-template-columns:1.3fr 1fr;grid-template-rows:none;gap:28px}
+.pg.h .pg-msg{border-right:1px solid #c9b59c;padding-right:28px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.pg-addr{display:grid;align-content:space-between}
+.pg.h .pg-lines{gap:22px}
+.pg.h.pg-letter .pg-in{inset:40px auto 40px 44px;width:308px}.pg.h.pg-letter .pg-in.c2{left:auto;right:44px}
+.pg.h.pg-letter::after{content:"";position:absolute;left:50%;top:44px;bottom:44px;border-left:1px dashed #d8c7ae}
+.pg.h .pg-in .ttl{font-size:46px}
+.pg-end{display:flex;gap:18px;justify-content:center;align-items:center;height:100%;opacity:.8}.pg-end .dd{width:40px;height:40px}
+.pg.h.pg-photo{padding:36px 46px 58px;gap:36px}.pg.h.pg-photo .ph{aspect-ratio:1}.pg.h.pg-photo.solo figure{width:46%}.pg.h.pg-photo figcaption{font-size:32px}
+.pg.h.pg-env .envx{transform:scale(1.15)}
+.ovbox{display:grid;gap:12px;justify-items:center;color:#fff;text-align:center;width:min(980px,100%)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:4px 4px 10px}
+.strip img{flex:none;height:min(56vh,520px);width:auto;max-width:none;scroll-snap-align:center;border-radius:4px;box-shadow:0 10px 30px -10px #000}
+#offscreen{width:auto!important;display:flex;flex-direction:column;gap:10px}
+/* —— v2 —— */
+header{background:light-dark(#f4ecdf,#1d1013);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);padding-right:max(140px,5vw);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:light-dark(var(--bur),#f1e6d6)}
+.brand .wm{font:400 44px/1 "Pinyon Script",cursive}
+.seal{width:38px;height:38px;border-radius:47% 53% 50% 50%;background:radial-gradient(circle at 35% 30%,#a8394a,#5c1220 72%);color:#f0c9cf;display:inline-grid;place-items:center;font:400 26px/1 "Pinyon Script",cursive;box-shadow:0 2px 6px #0005,inset 0 0 0 4px #0000001c;flex:none}
+nav a{min-height:44px}
+.lang{position:absolute!important;top:12px!important}
+.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.hbrand{display:flex;align-items:center;gap:14px}.hbrand .seal{width:64px;height:64px;font-size:44px}
+.hill{justify-self:center;width:100%;max-width:620px}
+.desk-ill{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 30px #0005)}
+.desk-ill .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.4s ease-in-out infinite alternate}
+.desk-ill .glow{animation:glow 2.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.desk-ill .write{stroke-dasharray:240;stroke-dashoffset:240;animation:write 5s ease-in-out infinite}
+@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.92,1.06) rotate(2deg)}100%{transform:scale(1.04,.96) rotate(-1deg)}}
+@keyframes glow{to{opacity:.6;transform:scale(1.06)}}
+@keyframes write{0%{stroke-dashoffset:240}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.scan{margin:0;display:grid;gap:12px;justify-items:center}
+.scan .sheet{position:relative;max-width:440px;transform:rotate(-1.8deg);box-shadow:0 2px 0 #0000000d,0 28px 40px -24px #000a}
+.scan .sheet img{display:block;width:100%;height:auto}
+.scan .sheet::before,.scan .sheet::after{content:"";position:absolute;top:-12px;width:96px;height:28px;background:#e8dcc4cc;box-shadow:0 1px 2px #0002}
+.scan .sheet::before{left:18px;transform:rotate(-6deg)}.scan .sheet::after{right:18px;transform:rotate(5deg)}
+.scan figcaption{font:italic 400 15px/1.4 Lora,serif;color:var(--mute);text-align:center;max-width:40ch}
+.scan.zoom .sheet{max-width:520px;transform:rotate(1.4deg)}
+.mark{position:absolute;left:1.4%;width:11.5%;height:6%;background:#c49a3c;opacity:.35;mix-blend-mode:multiply;border-radius:3px;transform:skew(-8deg)}
+.mark.m1{top:26.5%}.mark.m2{top:73.5%}
+.fin .priv{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;margin:4px 0 0}.fin .priv .dd{width:22px;height:22px}
+/* asistente */
+.opts.two{grid-template-columns:1fr 1fr}
+.opt.txt{text-align:start;align-content:start;padding:12px;gap:4px;font-weight:400}.opt.txt b{font-size:15px}.opt.txt span{font-size:13px;color:var(--mute);line-height:1.4}
+@media(max-width:420px){.opts.two{grid-template-columns:1fr}}
+.wiz{gap:18px}
+.stepper{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.stepper li{flex:none}
+.stepper button{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 12px 6px 6px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14px;color:var(--mute);white-space:nowrap}
+.stepper button span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:light-dark(#efe4d4,#3a252a);font-size:13px}
+.stepper button.done span{background:#2f5240;color:#fff}
+.stepper button.on{border-color:var(--bur);color:var(--ink)}.stepper button.on span{background:var(--bur);color:#fff}
+.stepbody{display:grid;gap:12px;scroll-margin-top:20px;min-height:340px;align-content:start}
+.sth{font:400 clamp(32px,3.6vw,42px)/1.05 "Instrument Serif",serif;margin:6px 0 0;color:light-dark(var(--bur),#e9b9bf)}
+.lead{margin:0 0 6px;color:var(--mute);font-size:16px;max-width:52ch}
+.sub{font:600 13px/1 Figtree,sans-serif;letter-spacing:.06em;color:var(--mute);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.chips button{min-height:36px;padding:4px 12px;border-radius:99px;border:1px dashed light-dark(#c9b59c,#5a3d42);background:transparent;cursor:pointer;font-size:13px;color:var(--ink)}
+.chips button:hover{border-style:solid;border-color:var(--bur)}
+.stepnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.stepnav .cta{min-height:50px;font-size:16px}
+.ghostbtn{background:transparent}
+.padw{display:grid;gap:8px;justify-items:start}
+.pad{width:100%;height:150px;background:light-dark(#fffdf8,#2a181c);border:1px dashed var(--mute);border-radius:12px;touch-action:none;cursor:crosshair}
+.gh{opacity:.36}
+.firma-img{display:block;max-height:78px;max-width:240px;margin:-.3em 0 .6em}
+.pc-msg .firma-img{max-height:46px;margin:4px 0 0}
+.pg-in .firma-img,.pg-msg .firma-img{max-height:64px;max-width:200px;margin:-.2em 0 .5em}
+.carta,.pc-b,.pg-letter,.pg-back{background-image:var(--grain)}
+.vprev{max-height:62vh;max-width:100%;border-radius:8px;box-shadow:0 10px 30px -10px #000}
+.send{grid-template-columns:minmax(0,1fr)}.send .dls{justify-content:flex-start}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hill{max-width:440px;order:0}.bar{padding-right:120px}.brand .wm{font-size:38px}}
+/* —— caprichos —— */
+.robin{display:block;overflow:visible}
+.desk-ill .pio-hero .ala{animation:aleteo 3.2s ease-in-out infinite;transform-box:view-box}
+@keyframes aleteo{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-18deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-14deg)}}
+.pio{display:flex;align-items:flex-end;gap:10px;margin:4px 0 -4px}
+.pio .robin{width:64px;height:auto;flex:none;transform-origin:50% 100%}
+.pio.hop .robin{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-14px) rotate(-6deg)}70%{transform:translateY(0) rotate(3deg)}100%{transform:none}}
+.pio .bubble{position:relative;margin:0 0 26px;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px;font:400 19px/1.25 Caveat,cursive;color:var(--ink);max-width:36ch;box-shadow:0 6px 14px -10px #0006}
+.tray{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tray .tt{font-size:13px;color:var(--mute);font-weight:600}
+.tis{display:flex;flex-wrap:wrap;gap:6px}
+.ti{width:48px;height:48px;border-radius:12px;border:1px dashed light-dark(#d7c5ad,#4a3237);background:light-dark(#fffdf8,#2a181c);display:grid;place-items:center;cursor:grab;touch-action:none;padding:5px;transition:transform .15s}
+.ti:hover{transform:rotate(-6deg) scale(1.08)}.ti svg{width:100%;height:100%}
+.tclr{justify-self:start;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;min-height:32px;padding:0}
+.stks{position:absolute;inset:0;pointer-events:none;z-index:3}
+.stk{position:absolute;pointer-events:auto;cursor:grab;touch-action:none;filter:drop-shadow(0 3px 3px #0003)}
+.stk svg,.stk img{width:100%;height:auto;display:block}
+.stk-drag{position:fixed;width:70px;z-index:50;pointer-events:none;translate:-50% -50%;rotate:-8deg;filter:drop-shadow(0 8px 10px #0005)}
+.stk-drag svg{width:100%;height:auto;display:block}
+.por{overflow:hidden}
+.lacre-env{position:relative;margin:10px auto 0;width:min(420px,100%);aspect-ratio:1.55;background:#efe2cc;border-radius:8px;box-shadow:0 22px 34px -20px #0009;overflow:visible}
+.le-flap{position:absolute;inset:0 0 auto;height:62%;background:#e6d6bb;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0}
+.le-name{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:400 clamp(28px,6vw,40px)/1 "Pinyon Script",cursive;color:var(--bur)}
+.le-seal{position:absolute;left:50%;top:62%;translate:-50% -50%;width:84px;height:84px;border-radius:50%;border:2px dashed #7a1f2d88;background:#fff6;cursor:pointer;font:400 46px/1 "Pinyon Script",cursive;color:#f0c9cf;display:grid;place-items:center;animation:pulso 1.6s ease-in-out infinite;z-index:2}
+.le-seal::after{content:attr(aria-label);position:absolute;top:100%;margin-top:8px;font:600 12px/1.2 Figtree,sans-serif;color:var(--bur);white-space:nowrap}
+.le-seal.on{border:0;background:radial-gradient(circle at 35% 30%,#a8394a,#5c1220 72%);box-shadow:0 4px 10px #0007,inset 0 0 0 6px #0000001c;animation:none;border-radius:47% 53% 50% 50%}
+.le-seal.on::after{content:none}
+.le-seal.drop{animation:sella .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes sella{0%{transform:scale(2.4);opacity:0}60%{transform:scale(.9);opacity:1}100%{transform:scale(1)}}
+@keyframes pulso{50%{transform:scale(1.06)}}
+.lacre-env.shake{animation:shake .45s .18s}
+@keyframes shake{20%{transform:translate(-4px,2px) rotate(-1deg)}40%{transform:translate(4px,-2px) rotate(1deg)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+.thunk{position:absolute;left:62%;top:20%;font:700 30px/1 Caveat,cursive;color:var(--bur);transform:rotate(-10deg);animation:thk .9s ease-out forwards;z-index:3}
+@keyframes thk{0%{opacity:0;transform:scale(.4) rotate(-10deg)}25%{opacity:1;transform:scale(1.2) rotate(-10deg)}100%{opacity:0;transform:translateY(-30px) scale(1) rotate(-6deg)}}
+.le-msg{text-align:center;font:400 24px/1.2 Caveat,cursive;color:var(--ink);margin:40px 0 0}
+.burst{position:absolute;left:50%;top:62%;width:0;height:0;pointer-events:none;z-index:4}
+.burst i{position:absolute;width:22px;height:22px;translate:-50% -50%;scale:var(--s);animation:pop 1.2s cubic-bezier(.2,.7,.3,1) var(--d) forwards;opacity:0}
+.burst i svg{width:100%;height:100%}
+@keyframes pop{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 60px)) rotate(200deg)}}
+.vuelo{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:100px}
+.vuelo .robin{width:100px;height:auto;position:relative;z-index:1}
+.vuelo .ala{animation:flap .18s ease-in-out infinite alternate;transform-box:view-box}
+@keyframes flap{from{transform:rotate(10deg)}to{transform:rotate(-40deg)}}
+.mini-env{width:58px;height:38px;background:#efe2cc;border-radius:3px;margin:-14px 0 0 22px;position:relative;box-shadow:0 4px 8px #0004;transform:rotate(8deg)}
+.mini-env::before{content:"";position:absolute;inset:0 0 auto;height:60%;background:#e1cfb0;clip-path:polygon(0 0,100% 0,50% 100%)}
+.mini-env i{position:absolute;left:50%;top:58%;translate:-50% -50%;width:12px;height:12px;border-radius:50%;background:#8e1b2b}
+.trail{position:fixed;width:6px;height:6px;border-radius:50%;background:#c49a3c;z-index:59;pointer-events:none;animation:tr .9s ease-out forwards}
+@keyframes tr{to{opacity:0;transform:scale(.2) translateY(10px)}}
+/* —— portada / historia —— */
+.cov{background:var(--bg)}
+.hero{min-height:min(92vh,880px);background:var(--bur2) var(--pat);background-size:180px;color:#f6ece0;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(40px,7vw,90px) max(5vw,18px)}
+.hero>*{position:relative;z-index:1}
+.hero h1{font:400 clamp(84px,13vw,150px)/.8 "Pinyon Script",cursive;margin:0;color:#f6ece0}
+.hero h2{font:400 clamp(24px,3vw,34px)/1.2 Lora,serif;margin:18px 0 12px;max-width:20ch;text-wrap:balance}
+.hero p{color:#e7cfc6;max-width:44ch;margin:0 0 26px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px}
+.cta.lt{background:#f6ece0;color:var(--bur);box-shadow:none}
+.ghost{min-height:54px;display:inline-flex;align-items:center;padding:0 20px;border-radius:12px;border:1px solid #f6ece066;color:#f6ece0;text-decoration:none;font-weight:600}
+.hero a.cta{display:inline-flex;align-items:center;text-decoration:none}
+.stage{position:relative;aspect-ratio:1.15;width:100%;max-width:600px;justify-self:center}
+.stage .c1{position:absolute;left:0;top:6%;width:78%;aspect-ratio:1.48;transform:rotate(-7deg)}
+.stage .c1 .pc-f{position:absolute;inset:0}
+.stage .c2{position:absolute;right:0;bottom:2%;width:70%;transform:rotate(6deg)}
+.stage .c2 .sobre{width:100%;cursor:default}
+.stage .stamp{position:absolute;right:6%;top:0;--sw:clamp(56px,9vw,84px);transform:rotate(9deg)}
+.drop1{animation:llega 1.2s cubic-bezier(.2,.8,.2,1) both}.drop2{animation:llega 1.2s .35s cubic-bezier(.2,.8,.2,1) both}.drop3{animation:llega 1s .7s cubic-bezier(.2,.8,.2,1) both}
+.cue{position:absolute;left:50%;bottom:18px;translate:-50% 0;color:#e7cfc6;font-size:13px;text-decoration:none;display:grid;justify-items:center;gap:4px;z-index:1}
+.cue i{width:1px;height:28px;background:#e7cfc6;animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.story{max-width:1120px;margin:0 auto;padding:clamp(56px,9vw,120px) max(5vw,18px);display:grid;gap:clamp(70px,11vw,140px)}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.ch.rev>:first-child{order:2}
+.ch h3{font:400 clamp(40px,5.4vw,58px)/1.02 "Instrument Serif",serif;color:light-dark(var(--bur),#e9b9bf);margin:0 0 14px}
+.ch p{font:400 clamp(17px,1.6vw,19px)/1.65 Lora,serif;margin:0 0 1em;max-width:52ch}
+.ch .yr0{font:700 13px/1 Figtree,sans-serif;letter-spacing:.2em;color:var(--mute);display:block;margin-bottom:12px}
+.pile{position:relative;aspect-ratio:1.2;max-width:520px;width:100%;justify-self:center}
+.pile .sobre{position:absolute;width:74%;cursor:default}
+.pile .sobre:nth-child(1){left:0;top:0;transform:rotate(-8deg)}.pile .sobre:nth-child(2){right:0;top:18%;transform:rotate(5deg)}.pile .sobre:nth-child(3){left:10%;bottom:0;transform:rotate(-2deg)}
+.pile .sobre .fr span{font-size:clamp(22px,3.4vw,34px)}
+.old{background:#fbf7ee;color:#2b2b2b;padding:clamp(22px,4vw,40px);box-shadow:0 24px 40px -24px #0008;transform:rotate(1.4deg);font:15px/1.7 "Didact Gothic",sans-serif;max-width:500px;justify-self:center;position:relative}
+.old p{margin:0 0 .9em;font:inherit!important;max-width:none!important}
+.old b{color:#222}
+.old .fade{opacity:.45}
+.old::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#fbf7ee)}
+.band{background:var(--bur2) var(--pat);background-size:180px;color:#f6ece0;padding:clamp(70px,10vw,130px) max(6vw,18px);text-align:center;display:grid;justify-items:center;gap:18px}
+.band q{font:400 clamp(40px,6.4vw,76px)/1.05 "Pinyon Script",cursive;max-width:18ch;quotes:none;text-wrap:balance}
+.band span{color:#e7cfc6;max-width:52ch;font:400 18px/1.6 Lora,serif}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:10px;align-content:start}
+.step .dd{width:54px;height:54px}
+.step b{font:400 34px/1 "Pinyon Script",cursive;color:light-dark(var(--bur),#e9b9bf)}
+.step p{margin:0;color:var(--mute)}
+.privacy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);max-width:820px;justify-self:center}
+.privacy .dd{width:52px;height:52px}
+.privacy h4{margin:0 0 6px;font:400 34px/1 "Pinyon Script",cursive;color:light-dark(var(--bur),#e9b9bf)}
+.privacy p{margin:0 0 .6em;color:var(--ink)}
+.fin{text-align:center;display:grid;justify-items:center;gap:16px}
+.fin .sig{font:400 clamp(34px,4.5vw,48px)/1.05 "Instrument Serif",serif;color:light-dark(var(--bur),#e9b9bf)}
+.fin a.cta{display:inline-flex;align-items:center;text-decoration:none}
+.pausa{max-width:640px;justify-self:center;text-align:center;display:grid;justify-items:center;gap:0}
+.pausa .dd{width:54px;height:54px;margin-bottom:14px;opacity:.85}
+.pausa h3{font:400 clamp(40px,5.4vw,58px)/1.02 "Instrument Serif",serif;color:light-dark(var(--bur),#e9b9bf);margin:0 0 18px}
+.pausa p{font:400 clamp(18px,1.8vw,21px)/1.65 Lora,serif;margin:0 0 .9em}
+.pausa .q{font-style:italic;color:light-dark(var(--bur),#e9b9bf);margin-top:.6em}
+.ch .solo{justify-self:center;width:min(460px,100%)}.ch .solo .sobre{width:100%;transform:rotate(-3deg);cursor:default}
+.ttl3{font:400 clamp(40px,5.4vw,58px)/1.02 "Instrument Serif",serif;color:light-dark(var(--bur),#e9b9bf);margin:0 0 8px;text-align:center}
+.ejemplo{display:grid;gap:14px}
+.exs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 18px}
+.exw{flex:none;width:420px;height:280px;scroll-snap-align:center;box-shadow:0 18px 30px -18px #0008;border-radius:3px;overflow:hidden;position:relative}
+.exw .pg{transform:scale(.56);transform-origin:0 0;position:absolute;left:0;top:0}
+@media(max-width:480px){.exw{width:300px;height:200px}.exw .pg{transform:scale(.4)}}
+.pasosec{display:grid;gap:6px}
+.pasos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,22px);margin-top:22px}
+.paso{margin:0;display:grid;gap:14px;align-content:start}
+.paso:nth-child(2){transition-delay:.08s}.paso:nth-child(3){transition-delay:.16s}.paso:nth-child(4){transition-delay:.24s}.paso:nth-child(5){transition-delay:.32s}
+.phone{aspect-ratio:9/18.5;border-radius:26px;background:#2a1a1d;padding:7px;box-shadow:0 22px 34px -20px #000a}
+.scr{height:100%;border-radius:20px;background:#f4ecdf;overflow:hidden;padding:20px 10px 10px;display:flex;flex-direction:column;gap:6px;font:11px/1.35 Figtree,sans-serif;color:#3b2226;position:relative}
+.scr::before{content:"";position:absolute;top:7px;left:50%;translate:-50% 0;width:34%;height:5px;border-radius:9px;background:#2a1a1d}
+.scr .sh{font:400 18px/1.05 "Instrument Serif",serif;color:#7a1f2d;margin-top:2px}
+.scr .lb{font-size:10px;color:#7d6461}
+.scr .fld{background:#fbf7f0;border:1px solid #e2d4c2;border-radius:7px;padding:6px 7px;display:grid;gap:4px;position:relative}
+.scr .fld b{font-size:10.5px}
+.scr .fld.dash{border-style:dashed;color:#7d6461;text-align:center;font-size:9.5px;background:none}
+.scr .fld.row{grid-template-columns:1fr auto;align-items:center}
+.scr .nt{font-size:9.5px;color:#7d6461}
+.ln{display:grid;gap:4px}.ln i{display:block;height:4px;border-radius:3px;background:#dccbb5}
+.caret{position:absolute;right:20%;bottom:6px;width:1.5px;height:9px;background:#7a1f2d;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tile{border:1px solid #e2d4c2;border-radius:7px;padding:4px;display:grid;gap:3px;text-align:center;font-size:9.5px;font-weight:600;background:#fbf7f0}
+.tile.on{border-color:#7a1f2d;box-shadow:0 0 0 1.5px #7a1f2d}
+.mn{position:relative;aspect-ratio:1.48;border-radius:4px;overflow:hidden;background:#f3e9d8}
+.mn .por .txt{font-size:12px!important;padding:0 4%}.g2 .mn .por .txt,.pgs .mn .por .txt{font-size:10px!important}.mn .por-a .txt{font-size:9px!important}.mn .por-a .tree{height:80%}
+.mn.env{background:#efe2cc;display:grid;place-items:center}.mn.env span{font:400 14px/1 "Pinyon Script",cursive;color:#7a1f2d}
+.mn.bk{background:#fbf6ec;padding:6px;display:grid;align-content:center}
+.bt{display:flex;gap:4px}.bt span{border:1px solid #e2d4c2;border-radius:5px;padding:3px 5px;font-size:9.5px;font-weight:700;background:#fff}
+.pgs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+.chat{margin:-20px -10px 4px;padding:22px 12px 8px;background:#5c1220;color:#f6ece0}.chat .who{font-weight:700;font-size:11px}
+.msg{align-self:flex-end;width:82%;background:#fff;border-radius:10px 10px 2px 10px;padding:5px;display:grid;gap:3px;box-shadow:0 2px 4px #0001}
+.msg .fn{font-size:9.5px;font-weight:700;padding:0 2px}.msg .fs{font-size:9.5px;color:#8a7570;padding:0 2px}
+.msg.txt{padding:6px 8px;font-size:10px}
+.ok{align-self:flex-end;font-size:9px;color:#7a1f2d;margin-top:-2px}
+.paso figcaption{display:grid;gap:3px;padding:0 4px}
+.paso .nn{width:26px;height:26px;border-radius:50%;background:var(--bur);color:#fff;display:grid;place-items:center;font:700 13px/1 Figtree,sans-serif}
+.paso figcaption b{font:400 26px/1.05 "Instrument Serif",serif;color:light-dark(var(--bur),#e9b9bf)}
+.paso figcaption span:last-child{color:var(--mute);font-size:14px;line-height:1.45}
+@media(max-width:900px){.pasos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-inline:calc(-1 * max(5vw,18px));padding-inline:max(5vw,18px);scroll-padding-inline:max(5vw,18px)}.paso{flex:none;width:200px;scroll-snap-align:start}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.aviso{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:light-dark(#fff8ee,#2a181c);border:1px solid var(--line);border-left:4px solid var(--bur);border-radius:12px;padding:14px 10px 14px 16px;font-size:14px}
+.aviso b{display:block;font-size:15px;margin-bottom:2px}
+.aviso p{margin:0;color:var(--mute)}
+@media(max-width:820px){.cue{display:none}.hero{grid-template-columns:1fr;min-height:auto;padding-bottom:80px}.stage{max-width:440px;order:-1}.ch,.ch.rev{grid-template-columns:1fr}.ch.rev>:first-child{order:0}.steps{grid-template-columns:1fr}}
+@media(max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}.tabs{display:flex}.ed[data-tab=escribir] .prev,.ed[data-tab=ver] .form{display:none}.prev{position:static}}
+@media(max-width:560px){.postal{aspect-ratio:.72}.pc-b{grid-template-columns:1fr;grid-template-rows:auto 1fr}.pc-msg{border-right:0;border-top:1px solid #c9b59c;padding:12px 0 0;order:2}.pc-ad{grid-template-columns:1fr auto;align-items:start;justify-items:start;gap:10px}.pc-ad .stamp{grid-column:2;grid-row:1/3}.pc-ad .pmark{top:64px;right:4px;--pw:84px}.pc-ad .lines{gap:10px}.por-a{grid-template-columns:1fr;grid-template-rows:1fr auto}.por-a .tree{height:62%;align-self:end}.por-a .txt{text-align:center;padding:0 0 8%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.garland svg.str path{stroke-dashoffset:0}}
+/* ===== moderno · riso ===== */
+:root{--pink:#f2c4cf;--rose:#e58fa6;--sky:#8fb4ea;--olive:#6f6f2e;--coral:#d9452b;--navy:#1d2a4a;--kraft:#b8a067;--gro:"Familjen Grotesk",Figtree,system-ui,sans-serif}
+.fl{display:block;overflow:visible}
+/* titulares */
+.ch h3,.pausa h3,.ttl3,.sth,legend,.res h4,.paso figcaption b,.fin .sig,.step b{font-family:var(--gro)!important;font-weight:700!important;letter-spacing:-.03em}
+.ch h3,.pausa h3,.ttl3{font-size:clamp(38px,5vw,60px)!important;line-height:.98!important}
+.sth{font-size:clamp(30px,3.4vw,40px)!important;line-height:1!important}
+.paso figcaption b{font-size:22px!important}
+.fin .sig{font-size:clamp(32px,4.4vw,52px)!important}
+.ch .yr0,.sub{font-family:var(--gro);font-weight:700;letter-spacing:.12em}
+.brand .wm{font:700 30px/1 var(--gro);letter-spacing:-.04em}
+.seal{font:700 20px/1 var(--gro);border-radius:50%}
+/* botones */
+.cta,.sec,.ghost,nav a,.add{border-radius:99px!important}
+.cta{font-family:var(--gro);font-weight:700;letter-spacing:-.01em;box-shadow:0 3px 0 #4a0f1a}
+.cta:active{transform:translateY(2px);box-shadow:0 1px 0 #4a0f1a}
+.sec{font-family:var(--gro)}
+/* hero */
+.hero{background:var(--bur2) var(--pat);background-size:160px}
+.hero h1{font:700 clamp(76px,12vw,150px)/.82 var(--gro)!important;letter-spacing:-.06em;color:#fbf5ea}
+.hbrand .seal{width:58px;height:58px;font-size:32px;background:var(--pink);color:var(--bur);box-shadow:none}
+.hero h2{font:600 clamp(24px,2.8vw,34px)/1.12 var(--gro)!important;letter-spacing:-.02em;max-width:18ch}
+.hero p{font-size:17px}
+.stamps{position:relative;aspect-ratio:1.05;max-width:600px}
+.scard{position:absolute;width:56%;padding:16px 16px 46px;background:#fbf5ea;-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 8px,#0000 96%,#000) -8px -8px/26px 26px;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 8px,#0000 96%,#000) -8px -8px/26px 26px;-webkit-mask-composite:source-over;mask-composite:add;filter:drop-shadow(0 18px 22px #0006)}
+.scard .si{position:relative;aspect-ratio:4/5;overflow:hidden}
+.scard .si .por{inset:0}
+.scard.s1{right:2%;top:10%;transform:rotate(5deg)}.scard.s2{left:2%;top:2%;transform:rotate(-7deg);width:50%}
+.s1{animation:llega 1.1s .2s cubic-bezier(.2,.8,.2,1) both}.s2{animation:llega 1.1s cubic-bezier(.2,.8,.2,1) both}
+.hrob{position:absolute;width:24%;right:0;top:-2%;z-index:2;animation:llega 1s .7s cubic-bezier(.2,.8,.2,1) both}
+.hrob .ala{animation:aleteo 3.2s ease-in-out infinite;transform-box:view-box}
+.hstk{position:absolute;z-index:2}.hstk svg{width:100%;height:auto;display:block}
+.hstk.k1{width:22%;left:-4%;bottom:6%;transform:rotate(-14deg)}.hstk.k2{width:13%;left:44%;bottom:0;animation:tw 3s ease-in-out infinite}.hstk.k3{width:12%;right:4%;bottom:2%;transform:rotate(18deg)}
+/* portadas nuevas */
+.por-x{background:#fbf5ea}
+.por-x .arte{position:absolute;inset:0;width:100%;height:100%;display:block}
+.por-x .txt,.por-f .txt{position:absolute;font:700 clamp(34px,7.4vw,70px)/.9 var(--gro);letter-spacing:-.04em;padding:0;text-wrap:balance}
+.por .yr{font:700 clamp(9px,1.5vw,12px)/1 var(--gro)!important;letter-spacing:.24em}
+.por-x[data-k=bolas] .txt{left:6%;right:6%;bottom:9%;text-align:center;color:var(--bur)}
+.por-x[data-k=arbol] .txt,.por-x[data-k=noche] .txt{right:6%;top:50%;translate:0 -50%;width:42%;text-align:start;color:#fbf5ea}
+.por-x[data-k=acebo] .txt{left:22%;right:22%;top:50%;translate:0 -50%;text-align:center;color:var(--pin)}
+.por-f .txt{left:0;right:0;bottom:3%;text-align:center;color:var(--bur);font-size:clamp(28px,5.6vw,50px)}
+/* contextos verticales: texto abajo y centrado */
+.port .por-x .txt,.pg:not(.h) .por-x .txt{left:7%!important;right:7%!important;top:auto!important;bottom:8%!important;translate:none!important;width:auto!important;text-align:center!important}
+.port .por-x .txt{font-size:clamp(26px,4vw,44px)}
+.pg:not(.h).pg-cov .por-x .txt{font-size:72px}
+.pg.h.pg-cov .por-x .txt{font-size:76px}
+.pg-cov .pg-para{font:600 34px/1 Caveat,cursive!important}
+@media(max-width:560px){.postal .por-x .txt{left:7%!important;right:7%!important;top:auto!important;bottom:8%!important;translate:none!important;width:auto!important;text-align:center!important}}
+.mini .por .txt,.mn .por .txt,.opt .por .txt{font-size:15px!important;bottom:8%!important}
+.por-x[data-k=arbol] .txt .yr,.por-x[data-k=noche] .txt .yr{color:#fbf5ea}
+/* sobres y postales */
+.sobre .fr span,.le-name{font:600 clamp(30px,6vw,46px)/1 Caveat,cursive!important}
+.pc-msg .s,.pg-msg .s{font:600 clamp(28px,4.2vw,40px)/1 Caveat,cursive!important}
+.stamp-in{background:var(--bur)}.stamp-in .fl{width:70%;height:auto}
+.stamp-in b{font:700 13px/1 var(--gro)!important;letter-spacing:.04em}
+/* carta */
+.carta .ttl,.pg-in .ttl{font-family:var(--gro)!important;font-weight:700!important;letter-spacing:-.04em}
+.carta .gar .fl,.pg-in .gar .fl{width:30px;height:30px}
+.carta .pie .fl{width:22px;height:22px}.pg-orn .fl{width:20px;height:20px}.pg-end .fl{width:44px;height:44px}
+/* historia */
+.pausa .fl{width:64px;height:64px;margin-bottom:12px}
+.band{background:var(--pink)!important;color:var(--bur)!important;position:relative}
+.band q{font:700 clamp(36px,5.6vw,68px)/1 var(--gro)!important;letter-spacing:-.04em;max-width:20ch}
+.band span{color:#5c1220!important;opacity:.8}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:18px;background:radial-gradient(circle at 50% 0,var(--bg) 12px,transparent 12.5px) 0 0/32px 18px repeat-x}
+.band::before{top:0}.band::after{bottom:0;transform:scaleY(-1)}
+.fin .priv .fl{width:22px;height:22px}
+/* editor */
+.stepper button.on span{background:var(--bur)}.stepper button.done span{background:var(--olive)}
+.tray{background:light-dark(#fff8f2,#2a181c)}
+.ti{border-style:solid;border-color:transparent;background:light-dark(#f6ede2,#3a252a)}
+.pio .bubble{font:600 20px/1.2 Caveat,cursive}
+.desk{background:var(--bur2) var(--pat);background-size:160px}
+.recv{background:var(--bur2) var(--pat);background-size:160px}
+@media(max-width:820px){.stamps{max-width:400px;margin:0 auto}}
+.por-x .arte.v{display:none}
+.port .por-x .arte.h,.pg:not(.h) .por-x .arte.h{display:none}.port .por-x .arte.v,.pg:not(.h) .por-x .arte.v{display:block}
+@media(max-width:560px){.postal .por-x .arte.h{display:none}.postal .por-x .arte.v{display:block}}
+.port .por-x .txt,.pg:not(.h) .por-x .txt{color:var(--bur)}
+.port .por-x[data-k=arbol] .txt,.port .por-x[data-k=noche] .txt,.pg:not(.h) .por-x[data-k=arbol] .txt,.pg:not(.h) .por-x[data-k=noche] .txt{color:#fbf5ea}
+.port .por-x[data-k=arbol] .txt,.pg:not(.h) .por-x[data-k=arbol] .txt{color:var(--pin)}
+.port .por-x[data-k=acebo] .txt,.pg:not(.h) .por-x[data-k=acebo] .txt{color:var(--pin)}
+.pg:not(.h).pg-cov .por-x .txt{bottom:15%!important}
+.pg.h.pg-cov .por-x[data-k=bolas] .txt{bottom:17%}
+.scard .por-x .txt{font-size:clamp(20px,2.5vw,32px)!important;bottom:6%!important}.scard .por .yr{font-size:8px!important;margin-top:6px}
+.pio .bubble{font:italic 400 21px/1.25 "Instrument Serif",Georgia,serif!important;letter-spacing:0}
+.hero h2{margin-top:28px!important}.pausa .yr0{margin-bottom:16px!important}
+.por-x[data-k=pesebre] .txt{right:6%;top:50%;translate:0 -50%;width:40%;text-align:start;color:#fbf5ea}
+.por-x[data-k=pesebre] .txt .yr{color:#fbf5ea}
+.port .por-x[data-k=pesebre] .txt,.pg:not(.h) .por-x[data-k=pesebre] .txt{color:#fbf5ea}
+.carta12{background:#fbf7ee;color:#2b2420;padding:clamp(26px,4vw,40px) clamp(24px,4vw,40px);font:16px/1.65 Figtree,sans-serif;max-width:440px!important;background-image:var(--grain)}
+.carta12 p{margin:0 0 .9em;font:inherit!important;max-width:none!important}.carta12 p:last-child{margin:0}
+.carta12 .c12d{color:#6a5a50;font-size:14px!important}
+.carta12 b{color:var(--bur);font-weight:700}
+.robin .mov,.dd .mov{animation:mov .9s steps(2,end) infinite}
+@keyframes mov{0%{opacity:1;transform:translate(0,0)}50%{opacity:.55;transform:translate(.6px,-.8px)}}
+.robin .ala-idle{animation:aleteo 4s ease-in-out infinite;transform-box:view-box}
+.pio .robin{width:76px}
+.hero .robin .mov,.vuelo .robin .mov{stroke:#f3e9d8}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="bar">
+    <a class="brand" href="#inicio"><span class="wm">Tinta</span></a>
+    <span id="hdesc" hidden></span>
+    <nav><a href="#inicio" id="n0">Inicio</a><a href="#escribir" id="n1">Escribir</a></nav>
+  </div>
+</header>
+<div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" aria-pressed="true" lang="es">ES</button><button data-l="en" aria-pressed="false" lang="en">EN</button></div>
+<div id="view"></div>
+<div id="offscreen"></div>
+<script>
+/* Standalone shim: outside Claude, downloads go through the browser; online storage is unavailable. */
+if(!window.claude){window.claude={use:async n=>n==="downloads"?{save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}}:null};}
+</script>
+<script>
+{
+const BASE = "https://claude.ai/artifact/LVnbGgVs7wCtsNXL3QTEd3";
+let LANG; try { LANG = localStorage.getItem("tinta-lang") } catch {}
+if (LANG !== "es" && LANG !== "en") LANG = (navigator.language || "es").toLowerCase().startsWith("en") ? "en" : "es";
+const EN = {
+  "Inicio": "Home", "Escribir": "Write", "Mis cartas": "My letters",
+  "Cartas y postales de fin de año para quienes hicieron mejor tu año. Escríbela una vez, personalízala para cada quien y envíala en su sobre.": "Year-end letters and postcards for the people who made your year better. Write it once, personalise it for each person and send it in its own envelope.",
+  "Borgoña": "Burgundy", "Pino": "Pine", "Nieve": "Snow", "Clásica": "Classic", "Manuscrita": "Handwritten", "Lápiz": "Pencil", "Máquina": "Typewriter",
+  "Guirnalda": "Garland", "Árbol": "Tree", "Bosque": "Forest", "Tu foto": "Your photo", "Postal": "Postcard", "Carta en sobre": "Letter in an envelope",
+  "Feliz Navidad": "Merry Christmas", "Navidad ": "Christmas ", "Para ": "To ", "Para…": "To…", "ti": "you", "Para ti": "To you", "CORREO": "POST", "DIC": "DEC", "CON CARIÑO": "WITH LOVE", "Queridos amigos": "Dear friends", "POSTAL · ": "POSTCARD · ",
+  "+ Añadir destinatario": "+ Add recipient", "+ Añadir persona": "+ Add person", "+ Añadir foto": "+ Add photo", "Abrir el sobre": "Open the envelope",
+  "Al guardar, la carta queda en línea para que tus destinatarios puedan abrirla. Tu borrador sin enviar se queda solo en este navegador.": "When you save, the letter is stored online so your recipients can open it. Your unsent draft stays only in this browser.",
+  "Así llega:": "How it arrives:", "Añade al menos un destinatario con nombre.": "Add at least one recipient with a name.",
+  "Año tras año, esas cartas se fueron convirtiendo en la historia de la familia, contada en diciembre.": "Year after year, those letters became the story of our family, told every December.",
+  "Aún no has enviado ninguna carta.": "You haven't sent any letters yet.", "Bajar a la historia": "Scroll to the story",
+  "Cada enlace abre el sobre o la postal con el nombre de esa persona. También puedes enviarla como imagen.": "Each link opens the envelope or postcard with that person's name. You can also send it as an image.",
+  "Cada persona recibe su propio sobre o postal, con su nombre y su nota.": "Each person gets their own envelope or postcard, with their name and their note.",
+  "Cargando…": "Loading…", "Cartas de fin de año para las personas que hicieron mejor tu año.": "Year-end letters for the people who made your year better.",
+  "Cerrar": "Close", "Cerrar aviso": "Close notice", "Conoce Tinta y escribe la tuya": "Discover Tinta and write your own", "Conocer la historia": "Read the story", "Copiar": "Copy",
+  "Cuando decides enviarla, la carta y sus fotos se guardan en línea para que cada persona pueda abrirla con su enlace. Y siempre puedes descargarla como imagen para guardarla para siempre.": "When you decide to send it, the letter and its photos are stored online so each person can open it with their link. And you can always download it as an image to keep it forever.",
+  "Cómo funciona": "How it works", "DESDE HACE TREINTA AÑOS": "FOR THIRTY YEARS", "Dar la vuelta a la postal": "Turn the postcard over", "Descargar imagen": "Download image", "Despedida": "Sign-off",
+  "Dónde se guarda lo que escribes": "Where your writing is kept", "EL AÑO DE CADA UNO": "EVERYONE'S YEAR", "El año de cada uno": "Everyone's year", "Empezar en blanco": "Start from scratch", "Empezar mi carta": "Start my letter", "Enlace para ": "Link for ",
+  "Escribe una sola carta, personalízala para cada quien y envíala en un sobre lacrado o en una postal.": "Write a single letter, personalise it for each person and send it in a sealed envelope or as a postcard.",
+  "Escribir la primera": "Write the first one", "Escribir mi carta": "Write my letter", "Estilo": "Style", "Formato": "Format", "Fotos del año": "Photos of the year",
+  "Fragmento de la carta de Navidad de 2012": "Excerpt from the 2012 Christmas letter (original in Spanish)", "Guardar como imagen": "Save as image", "Guardar imagen": "Save image", "Guardar y crear los envíos": "Save and create the deliveries",
+  "Hace treinta años, mi mamá empezó una tradición: cada Navidad escribe una carta a todas las personas que tuvieron un impacto en su vida o que fueron parte de la vida de nuestra familia.": "Thirty years ago, my mum started a tradition: every Christmas she writes a letter to everyone who had an impact on her life or who was part of our family's life.",
+  "Hasta 6, con su pie. Van al final de la carta, como un pequeño álbum.": "Up to 6, with captions. They go at the end of the letter, like a small album.",
+  "Imagen": "Image", "Inicia sesión para ver las cartas que has enviado.": "Sign in to see the letters you've sent.", "Ir a Tinta": "Go to Tinta", "La carta": "The letter", "La postal": "The postcard",
+  "La postal lleva un mensaje corto y, si quieres, la carta completa debajo. El sobre abre directamente la carta.": "The postcard carries a short message and, if you like, the full letter below. The envelope opens straight to the letter.",
+  "Leer la carta completa": "Read the full letter", "Lo que escribes es tuyo": "What you write is yours", "Lo que fue este año para…": "What this year was like for…",
+  "Mantén pulsada la imagen para guardarla.": "Press and hold the image to save it.",
+  "Mientras escribes, tu borrador se guarda solo en este navegador, en este dispositivo. Cuando pulses «Guardar y crear los envíos», la carta y sus fotos se guardan en línea para que cada persona pueda abrirla con su enlace.": "While you write, your draft is kept only in this browser, on this device. When you tap “Save and create the deliveries”, the letter and its photos are stored online so each person can open it with their link.",
+  "Mientras escribes, tu borrador se guarda solo en este navegador, en este dispositivo. Nadie más lo ve.": "While you write, your draft is kept only in this browser, on this device. No one else sees it.",
+  "No pude guardar en línea desde aquí (hace falta abrir esta página con sesión iniciada). Puedes descargar cada carta como imagen y enviarla por WhatsApp o correo.": "I couldn't save online from here (you need to be signed in). You can download each letter as an image and send it by WhatsApp or email.",
+  "No se pudieron cargar tus cartas.": "Your letters couldn't be loaded.", "No se pudo crear la imagen.": "The image couldn't be created.",
+  "No una tarjeta con una frase impresa. Una carta de verdad, que cuenta el año.": "Not a card with a printed line. A real letter that tells the story of the year.",
+  "Nombre": "Name", "Nombre (ej. Felipe)": "Name (e.g. Felipe)", "Nombre del destinatario": "Recipient's name", "Nota personal": "Personal note", "Nota solo para esta persona (opcional)": "A note just for this person (optional)",
+  "Pie de foto": "Caption", "Pie de la foto ": "Caption for photo ", "Por eso existe Tinta: para escribir, una vez al año, a quienes hicieron mejor tu año.": "That's why Tinta exists: to write, once a year, to the people who made your year better.",
+  "Preparando la imagen…": "Preparing the image…",
+  "Primero, lo que fue el año para la familia. Después, un párrafo para cada uno de nosotros: lo que estudiamos, lo que ganamos, lo que nos costó, en qué andábamos.": "First, what the year was like for the family. Then, a paragraph for each of us: what we studied, what we won, what was hard, what we were up to.",
+  "Quiero seguir con esa tradición, y que cualquiera pueda empezar la suya.": "I want to carry on that tradition, and help anyone start their own.",
+  "Quitar": "Remove", "Quitar foto": "Remove photo", "Saludo": "Greeting", "Su año": "Their year", "Toca el sobre para abrirlo": "Tap the envelope to open it", "Toca la postal para darle la vuelta": "Tap the postcard to turn it over",
+  "Tu correo está llegando…": "Your mail is arriving…", "Tus envíos están listos": "Your deliveries are ready", "Un párrafo para cada hijo": "A paragraph for each child",
+  "Un párrafo por hijo o por persona de la familia: «Felipe.- Está por cumplir…».": "One paragraph per child or family member: “Felipe.- He's about to turn…”.",
+  "Una carta, cada Navidad": "A letter, every Christmas", "Usar como base para una nueva": "Use as the base for a new one", "Ver": "View", "Vista previa para": "Preview for",
+  "«Tu foto» usa la primera foto que subas.": "“Your photo” uses the first photo you upload.", "¿A quién le escribes este año?": "Who are you writing to this year?", "¿A quién se la envías?": "Who are you sending it to?",
+  "¿Tú también quieres agradecer tu año a alguien?": "Would you like to thank someone for your year too?",
+  "Ver cómo llega": "See how it arrives", "Texto de la portada": "Cover text", "Mensaje al dorso (corto)": "Message on the back (short)", "Añadir el nombre de cada persona al saludo": "Add each person's name to the greeting",
+  "Foto ": "Photo ", "Destinatario ": "Recipient ", "Guardando…": "Saving…", "La carta es demasiado grande. Prueba con menos fotos.": "The letter is too large. Try fewer photos.",
+  "No tienes permiso para guardar cartas aquí. Pide a quien te compartió la página que te dé acceso de colaborador.": "You don't have permission to save letters here. Ask whoever shared this page with you for contributor access.",
+  "No se pudo guardar. Inténtalo otra vez en un momento.": "Couldn't save. Try again in a moment.", "Copiado ✓": "Copied ✓", "Selecciona y copia": "Select and copy", "Vista para ": "Preview for ", "Guardada ✓": "Saved ✓", "Cancelado": "Cancelled", "En móvil: mantén pulsada la imagen": "On mobile: press and hold the image",
+  "Para abrir esta carta, entra con tu cuenta de Claude.": "To open this letter, sign in with your Claude account.", "La carta tarda en llegar. Revisa tu conexión y vuelve a abrir el enlace.": "The letter is taking a while. Check your connection and open the link again.",
+  "Esta carta ya no existe o el enlace está incompleto.": "This letter no longer exists or the link is incomplete.", "Tócala otra vez para ver el frente": "Tap again to see the front", "No se pudo abrir la carta ahora. Inténtalo en un momento.": "The letter couldn't be opened right now. Try again in a moment.",
+  "La historia": "The story", "Escribe una vez": "Write once", "El año de la familia, un párrafo por persona y tus fotos con su pie.": "The family's year, a paragraph for each person and your photos with captions.",
+  "Personaliza": "Personalise", "Cada persona recibe su nombre en el sobre y, si quieres, una nota solo para ella.": "Each person gets their name on the envelope and, if you like, a note just for them.",
+  "Envía": "Send", "Un enlace por persona que abre un sobre lacrado o una postal que se da la vuelta. También puedes descargarla como imagen.": "One link per person that opens a sealed envelope or a postcard that turns over. You can also download it as an image.",
+  "Título": "Title", "Lugar y fecha": "Place and date", "Lo que fue este año para la familia": "What this year was like for the family", "Cierre": "Closing", "Firma (quiénes la envían)": "Signature (who it's from)", "Datos de contacto (opcional)": "Contact details (optional)", "Correo, dirección o teléfono": "Email, address or phone",
+  "Preparando el PDF…": "Preparing the PDF…", "Guárdalo y luego adjúntalo en un correo o envíalo por WhatsApp.": "Save it, then attach it to an email or send it on WhatsApp.", "Guardar PDF": "Save PDF", "Guardado ✓": "Saved ✓", "Para descargar el PDF, abre esta página en el navegador.": "To download the PDF, open this page in your browser.", "No se pudo crear el archivo.": "The file couldn't be created.", "Descargar PDF": "Download PDF", "Guárdala para compartirla por correo o WhatsApp:": "Save it to share by email or WhatsApp:", "¿Lista? Descárgala para compartirla por correo o WhatsApp": "Ready? Download it to share by email or WhatsApp", "versión para ": "version for ",
+  "Todo lo que escribes, fotos incluidas, se guarda solo en este navegador, en este dispositivo. Nada se sube a internet. Cuando esté lista, descárgala en PDF o como imagen para enviarla y guardarla para siempre.": "Everything you write, photos included, is kept only in this browser, on this device. Nothing is uploaded. When it's ready, download it as a PDF or image to send it and keep it forever.",
+  "Cada persona tiene su propia versión, con su nombre y su nota. Al final descargas la de cada una.": "Each person gets their own version, with their name and their note. At the end you download each one.",
+  "Descargar y enviar": "Download and send", "Descarga la versión de cada persona y envíasela por correo o WhatsApp.": "Download each person's version and send it by email or WhatsApp.",
+  "Descarga la versión de cada persona en PDF o como imagen y envíasela por correo o WhatsApp.": "Download each person's version as a PDF or image and send it by email or WhatsApp.",
+  "Todo lo que escribes, fotos incluidas, se guarda solo en este navegador, en este dispositivo. Nada se sube a internet y nadie más lo ve.": "Everything you write, photos included, is kept only in this browser, on this device. Nothing is uploaded and no one else sees it.",
+  "Cuando esté lista, la descargas en PDF o como imagen: así la envías y la guardas para siempre. Si borras los datos del navegador, el borrador desaparece.": "When it's ready, you download it as a PDF or image: that's how you send it and keep it forever. If you clear your browser data, the draft disappears.",
+  "Preparando las imágenes…": "Preparing the images…", "Un PDF horizontal, como una postal. Adjúntalo en un correo o envíalo por WhatsApp.": "A PDF of portrait pages, easy to read on a phone. Attach it to an email or send it on WhatsApp.", "Se guardan como imágenes separadas: envíalas juntas por WhatsApp y llegan como un álbum.": "They're saved as separate images: send them together on WhatsApp and they arrive as an album.", "Mantén pulsada cada imagen para guardarla.": "Press and hold each image to save it.", "Guardadas ✓": "All saved ✓", "Descargar imágenes": "Download images",
+  "HACE TREINTA AÑOS": "THIRTY YEARS AGO", "Hace treinta años, mi mamá empezó una tradición.": "Thirty years ago, my mum started a tradition.",
+  "Cada diciembre se sentaba a escribir una carta para mandar a todas las personas que habían sido parte de la vida de nuestra familia en ese año.": "Every December she sat down to write a letter to send to everyone who had been part of our family's life that year.",
+  "No era una tarjeta con una frase impresa. Era una carta de verdad, que contaba el año.": "It wasn't a card with a printed line. It was a real letter, one that told the story of the year.",
+  "Primero, lo que había sido el año para la familia. Después, un párrafo para cada uno de nosotros: lo que estudiamos, lo que logramos, en qué andábamos.": "First, what the year had been for the family. Then, a paragraph for each of us: what we studied, what we achieved, what we were up to.",
+  "Sin darnos cuenta, esas cartas se fueron convirtiendo en nuestra historia, contada cada diciembre.": "Without realising it, those letters became our story, told every December.",
+  "HACE DIEZ AÑOS": "TEN YEARS AGO", "Y un día, dejó de escribirla.": "And one day, she stopped writing it.", "A veces, la vida nos hace correr.": "Sometimes, life makes us run.",
+"Los años se acumulan, los días parecen quedarse cortos y, casi sin darnos cuenta, aquello que antes era un ritual empieza a parecer prescindible.": "The years pile up, the days seem too short and, almost without noticing, what used to be a ritual starts to feel expendable.",
+"Hace diez años, mi mamá dejó de escribir aquella carta. Pensó que ya no hacía falta. Que quizás había dejado de ser necesaria.": "Ten years ago, my mum stopped writing that letter. She thought it was no longer needed. That maybe it had stopped being necessary.",
+"Y así, simplemente, dejó de hacerlo.": "And just like that, she stopped.",
+"¿Cuántas cosas se van quedando atrás de esa manera?": "How many things get left behind that way?",
+"VOLVER A LA TINTA": "BACK TO INK", "Parar para mirar el año": "Pausing to look at the year",
+  "Con el tiempo, se dio cuenta de lo que esa carta realmente hacía: la obligaba a parar. A mirar el año. A nombrar a las personas que lo hicieron posible.": "With time, she realised what that letter really did: it made her pause. Look at the year. Name the people who made it possible.",
+  "Y fui yo, su hija, quien la animó a volver a escribirla.": "And it was me, her daughter, who encouraged her to start writing it again.",
+  "Porque escribir una carta no es solo contar lo que pasó. Es decidir qué vale la pena recordar.": "Because writing a letter isn't just telling what happened. It's deciding what is worth remembering.",
+  "Quiero seguir con esta tradición. Y que cualquiera pueda empezar la suya.": "I want to carry on this tradition. And help anyone start their own.",
+  "Tinta nace para eso: para parar una vez al año y escribirles a quienes hicieron mejor tu año.": "That's why Tinta exists: to pause once a year and write to the people who made your year better.",
+  "mamá": "Mum", "Así se ve": "This is how it looks", "Un ejemplo del PDF horizontal que descargas para cada persona.": "An example of the landscape PDF you download for each person.",
+  "Paso a paso": "Step by step", "Hoy la escribes. En Navidad, llega.": "Write it today. It arrives at Christmas.",
+  "Cuenta el año": "Tell the year", "Lo que vivió la familia y un párrafo para cada uno.": "What the family lived through, and a paragraph for each person.",
+  "Elige cómo llega": "Choose how it arrives", "Una postal con sello o una carta en sobre lacrado.": "A stamped postcard or a letter in a sealed envelope.",
+  "Para cada persona": "For each person", "Su nombre en el sobre y, si quieres, una nota solo para ella.": "Their name on the envelope and, if you like, a note just for them.",
+  "Descárgala": "Download it", "En PDF o como imágenes, lista para compartir.": "As a PDF or images, ready to share.",
+  "Y llega": "And it arrives", "Por correo o WhatsApp, a quienes hicieron mejor tu año.": "By email or WhatsApp, to the people who made your year better.",
+  "págs.": "pages", "¡Feliz Navidad! Esta es nuestra carta de este año.": "Merry Christmas! Here's our letter for this year.",
+  "Ahora anda…": "These days they're…", "Ahora sí, vístela: postal con sello o carta en sobre, colores y letra.": "Now dress it up: a stamped postcard or a letter in an envelope, colours and lettering.", "Anterior": "Back", "Borrar firma": "Clear signature",
+  "Cada persona tiene su propia versión, con su nombre y su nota.": "Each person gets their own version, with their name and their note.", "Cada uno": "Each one", "Carta de Navidad de 2012, escrita por mi mamá": "The 2012 Christmas letter, written by my mum", "Colores": "Colours",
+  "Cómo cierras la carta, quién la firma y, si quieres, tu firma a mano.": "How you close the letter, who signs it and, if you like, your handwritten signature.", "Descárgala y envíala": "Download and send it", "Dibuja tu firma": "Draw your signature", "Diseño": "Design", "El año": "The year",
+  "Empieza por lo que vivió la familia. No hace falta que sea perfecto: escribe como hablas.": "Start with what the family lived through. It doesn't need to be perfect: write the way you talk.",
+  "En PDF, en imágenes o como un video corto del sobre abriéndose.": "As a PDF, as images or as a short video of the envelope opening.", "Enviar": "Send",
+  "Estamos muy orgullosos porque…": "We're so proud because…", "Este año aprendimos que…": "This year we learned that…", "Este año nos sorprendió…": "This year we were surprised by…", "Este año…": "This year…",
+  "Este navegador no puede grabar video. Prueba con Chrome o Safari actualizados.": "This browser can't record video. Try an up-to-date Chrome or Safari.",
+  "Este navegador solo graba en WebM, que WhatsApp no siempre abre. Para MP4, usa Chrome o Safari actualizados.": "This browser only records WebM, which WhatsApp doesn't always open. For MP4, use an up-to-date Chrome or Safari.",
+  "Este paso es opcional.": "This step is optional.", "Firma": "Signature", "Fotos": "Photos", "Fragmento de la carta de 2012: un párrafo para cada hijo": "Excerpt from the 2012 letter: a paragraph for each child",
+  "Grabando el video… (unos 8 segundos)": "Recording the video… (about 8 seconds)", "Gracias por…": "Thank you for…", "Guardar video": "Save video",
+  "Hasta 6, con su pie. Van al final de la carta, cada una a página completa.": "Up to 6, with captions. They go at the end of the letter, each on its own page.", "Ideas para empezar:": "Ideas to get started:", "Imágenes": "Images", "Ir a «Para quién»": "Go to “Who it's for”",
+  "La carta de Navidad de 2012, tal como llegó.": "The 2012 Christmas letter, just as it arrived (in Spanish).", "Le costó…, pero…": "It was hard for them to…, but…", "Letra": "Lettering", "Lo mejor de este año fue…": "The best thing this year was…",
+  "Lo que aún no escribes aparece en gris, como ejemplo.": "Anything you haven't written yet shows in grey, as an example.", "Lo que escribes se queda en tu navegador. Nada se sube a internet.": "What you write stays in your browser. Nothing is uploaded.",
+  "Mantén pulsado el video para guardarlo.": "Press and hold the video to save it.", "Nos costó…, pero…": "It was hard to…, but…",
+  "PDF para el correo, imágenes para un álbum de WhatsApp, o un video corto del sobre abriéndose.": "A PDF for email, images for a WhatsApp album, or a short video of the envelope opening.", "Para quién": "Who it's for", "Pasos": "Steps", "Que el próximo año…": "May next year…", "Siguiente": "Next", "Tinta": "Tinta",
+  "Todo lo que escribes se guarda solo en este navegador, en este dispositivo. Nada se sube a internet.": "Everything you write is kept only in this browser, on this device. Nothing is uploaded.", "Tu firma a mano (opcional)": "Your handwritten signature (optional)",
+  "Un párrafo por hijo o por persona de la familia: qué hizo, qué logró, qué le costó, en qué anda.": "One paragraph per child or family member: what they did, achieved, found hard, what they're up to.",
+  "Un video corto del sobre abriéndose. Envíalo por WhatsApp junto con el PDF.": "A short video of the envelope opening. Send it on WhatsApp along with the PDF.", "Una carta a medio escribir, una pluma, una vela y un sobre lacrado": "A half-written letter, a pen, a candle and a sealed envelope",
+  "Ver un ejemplo completo": "See a full example", "Video": "Video", "¡Feliz Navidad!": "Merry Christmas!", "«Felipe.-», «Lucía.-», «Rafaela.-»: un párrafo para cada uno.": "“Felipe.-”, “Lucía.-”, “Rafaela.-”: a paragraph for each.",
+  "Un párrafo por persona": "A paragraph per person", "Como en la carta de 2012: el año de cada hijo o de cada persona de la familia.": "Like the 2012 letter: the year of each child or family member.",
+  "Una carta general": "One general letter", "Sin apartados individuales: todo lo cuentas en «El año».": "No individual sections: you tell it all in “The year”.",
+  "¿Quieres contar el año de cada persona, o prefieres una carta general?": "Do you want to tell each person's year, or would you rather write one general letter?",
+  "Tu carta irá sin párrafos individuales. Lo que escribas aquí se guarda por si cambias de idea.": "Your letter will go without individual paragraphs. Anything you wrote here is kept in case you change your mind.",
+  "¡Hola! Soy el petirrojo de Tinta. Empecemos por el año: escribe como hablas.": "Hi! I'm Tinta's robin. Let's start with the year: write the way you talk.", "¿Uno por uno o todos juntos? Tú decides.": "One by one or all together? Up to you.",
+  "Las fotos siempre hacen sonreír.": "Photos always make people smile.", "Una firma a mano siempre se nota.": "A handwritten signature always shows.",
+  "¡La parte divertida! Prueba los stickers: arrástralos a la postal o a la carta.": "The fun part! Try the stickers: drag them onto the postcard or the letter.", "¿A quién le llevo esta carta?": "Who shall I take this letter to?",
+  "Presiona el sello. ¡Con fuerza!": "Press the seal. Firmly!", "¡Lista para volar! Yo me encargo.": "Ready to fly! I'll take it from here.", "Lacrar": "Seal",
+  "Presiona para lacrar": "Press to seal", "¡Lacrada! Lista para volar.": "Sealed! Ready to fly.", "Presiona el sello para cerrar tu carta.": "Press the seal to close your letter.", "¡thunk!": "thunk!", "Lacra tu carta": "Seal your letter",
+  "El último gesto antes de enviarla: el sello de lacre. Si quieres volver a abrirla, toca el sello otra vez.": "The last gesture before sending it: the wax seal. To open it again, tap the seal once more.",
+  "Stickers: arrástralos a la postal o a la carta": "Stickers: drag them onto the postcard or the letter", "Sticker": "Sticker", "Quitar stickers": "Remove stickers",
+  "Lo que aún no escribes aparece en gris, como ejemplo. Para quitar un sticker, arrástralo fuera.": "Anything you haven't written yet shows in grey, as an example. To remove a sticker, drag it off.",
+  "Ahora sí, vístela: elige la portada de la postal, los colores y la letra.": "Now dress it up: choose the postcard cover, colours and lettering.", "Viste tu postal": "Dress up your postcard",
+  "Escribe una sola carta, personalízala para cada quien y envíala como postal, con la carta completa al dorso.": "Write a single letter, personalise it for each person and send it as a postcard, with the full letter on the back.",
+  "Elige la portada": "Choose the cover", "Bolas, Árbol, Acebo, Noche, Pesebre o tu propia foto.": "Baubles, Tree, Holly, Night, Nativity or your own photo.", "Pesebre": "Nativity", "Bolas": "Baubles", "Acebo": "Holly", "Noche": "Night",
+  "El comienzo de la carta de Navidad de 2012.": "The opening of the 2012 Christmas letter (in Spanish).", "Un párrafo para cada uno de nosotros.": "A paragraph for each of us.",
+  "Idioma": "Language"
+};
+const tr = s => LANG === "en" && EN[s] != null ? EN[s] : s;
+const trL = (d, s) => ((d && d.lang) || LANG) === "en" && EN[s] != null ? EN[s] : s;
+const SAMPLE_EN = {
+  formato: "postal", portada: "bolas", portadaTxt: "Merry Christmas",
+  postalTxt: "This year really flew by. Thank you for being part of it: for every visit, every message and every hug. May 2027 find us together again.",
+  titulo: "Christmas 2026", lugar: "London, December 2026", saludo: "Dear friends", conNombre: false,
+  intro: "MERRY CHRISTMAS! This year has really flown by, and once again we find ourselves wrapped up in the magic of Christmas.\n\nFor us it is a time to gather with family and remember our friends near and far, giving thanks for all the blessings we received this year.\n\nWe notice the years going by: our children no longer walk beside us, they run ahead of us, and now we have far more to tell about them than about ourselves…",
+  bloques: [
+    { t: "Sophie", x: "She's about to turn 25 and this year started working in the field she always loved. We barely see her, but she never misses a family gathering." },
+    { t: "Daniel", x: "He has just graduated and we are very proud. With a few friends he's starting his own project: quite a challenge, but he's happy." },
+    { t: "Valerie", x: "At 12 she has finished primary school; she's not a little girl any more. She swam, danced and acted in the school musical. Always surrounded by friends, cheerful and our great companion." }
+  ],
+  cierre: "Dear friends, we are happy to share with you everything we lived this year, grateful for one more year together, with health, love and work.\n\nMERRY CHRISTMAS!",
+  firma: "JOHN, ANNE, SOPHIE, DANIEL AND VALERIE", contacto: "", fotos: [],
+  tema: "borgona", letra: "clasica",
+  dest: [{ n: "Carmen and Luis", nota: "" }, { n: "Aunt Rose", nota: "Aunt Rose, we missed you at dinner this year." }]
+};
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) { if (n === "class") e.className = v; else if (n === "text") e.textContent = v; else if (n === "html") e.innerHTML = v; else if (n.startsWith("on")) e.addEventListener(n.slice(2), v); else e.setAttribute(n, v); } for (const c of k) if (c != null) e.append(c); return e; };
+const okSrc = s => typeof s === "string" && /^(data:image\/(jpeg|png|webp);base64,|\/_blob\/[A-Za-z0-9_.~:@+-]+$)/.test(s);
+const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), b => "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 56]).join("");
+const BUR = "#7a1f2d", PIN = "#2f5240", GOL = "#c49a3c", BEI = "#f3e9d8";
+/* —— ilustración plana con grano riso (original) —— */
+let _u = 0; const uid = p => p + (++_u);
+const PAL = { bur: "#7a1f2d", bei: "#f3e9d8", pin: "#2f5240", gol: "#d9a441", pink: "#f2c4cf", rose: "#e58fa6", sky: "#8fb4ea", olive: "#6f6f2e", coral: "#d9452b", navy: "#1d2a4a", kraft: "#b8a067", cream: "#fbf5ea", ink: "#2a1a1d", mint: "#8cc49a" };
+const RZ = (id = "rz") => `<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.15 1.4" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>`;
+const star8 = (cx, cy, R, r, f) => { let d = ""; for (let i = 0; i < 16; i++) { const a = Math.PI * i / 8 - Math.PI / 2, rr = i % 2 ? r : R; d += (i ? "L" : "M") + (cx + Math.cos(a) * rr).toFixed(1) + " " + (cy + Math.sin(a) * rr).toFixed(1); } return `<path d="${d}Z" fill="${f}"/>`; };
+const spark = (cx, cy, s, f) => `<path d="M${cx} ${cy - s} C${cx + s * .08} ${cy - s * .25} ${cx + s * .25} ${cy - s * .08} ${cx + s} ${cy} C${cx + s * .25} ${cy + s * .08} ${cx + s * .08} ${cy + s * .25} ${cx} ${cy + s} C${cx - s * .08} ${cy + s * .25} ${cx - s * .25} ${cy + s * .08} ${cx - s} ${cy} C${cx - s * .25} ${cy - s * .08} ${cx - s * .08} ${cy - s * .25} ${cx} ${cy - s}Z" fill="${f}"/>`;
+const burstL = (cx, cy, r, c) => `<g stroke="${c}" stroke-width="1.4" stroke-linecap="round">${Array.from({ length: 16 }, (_, i) => { const a = Math.PI * i / 8; return `<path d="M${(cx + Math.cos(a) * r * .25).toFixed(1)} ${(cy + Math.sin(a) * r * .25).toFixed(1)}L${(cx + Math.cos(a) * r).toFixed(1)} ${(cy + Math.sin(a) * r).toFixed(1)}"/>`; }).join("")}</g>`;
+/* piezas a 100×100 */
+const FL = {
+  star: () => star8(50, 50, 46, 17, PAL.gol),
+  sparkle: () => spark(50, 50, 44, PAL.sky),
+  ornament: (c = uid("cpo")) => `<clipPath id="${c}"><circle cx="50" cy="60" r="34"/></clipPath><path d="M50 4 v14" stroke="${PAL.ink}" stroke-width="2"/><rect x="40" y="18" width="20" height="10" rx="2" fill="${PAL.gol}"/><g clip-path="url(#${c})"><rect x="10" y="22" width="80" height="80" fill="${PAL.olive}"/>${[22, 40, 58, 76].map(x => `<path d="M${x} 20 q6 40 0 82 h9 q6 -42 0 -82z" fill="${PAL.pink}"/>`).join("")}</g>`,
+  ornament2: (c = uid("cpo")) => `<path d="M50 2 v12" stroke="${PAL.ink}" stroke-width="2"/><circle cx="50" cy="16" r="5" fill="none" stroke="${PAL.coral}" stroke-width="3"/><rect x="41" y="20" width="18" height="10" fill="${PAL.coral}"/><path d="M50 30 C80 30 88 62 50 98 C12 62 20 30 50 30Z" fill="${PAL.pink}"/><clipPath id="${c}"><path d="M50 30 C80 30 88 62 50 98 C12 62 20 30 50 30Z"/></clipPath><g clip-path="url(#${c})"><rect x="0" y="30" width="100" height="18" fill="${PAL.olive}"/><rect x="0" y="74" width="100" height="30" fill="${PAL.coral}"/><path d="M14 52 q6 -8 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 M14 66 q6 -8 12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="${PAL.cream}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
+  ornament3: (c = uid("cpo")) => `<path d="M50 2 v12" stroke="${PAL.ink}" stroke-width="2"/><circle cx="50" cy="15" r="5" fill="${PAL.mint}"/><rect x="38" y="19" width="24" height="10" fill="${PAL.ink}"/><circle cx="50" cy="62" r="34" fill="${PAL.mint}"/><clipPath id="${c}"><circle cx="50" cy="62" r="34"/></clipPath><g clip-path="url(#${c})" fill="${PAL.ink}">${[16, 32, 48, 64, 80].map(x => `<path d="M${x} 50 l8 8 -8 8 -8 -8z"/>`).join("")}<rect x="14" y="74" width="72" height="1.8"/><rect x="14" y="80" width="72" height="1.8"/></g>`,
+  holly: () => `<path d="M18 70 C22 60 14 52 22 46 C30 44 30 34 40 34 C46 28 56 32 62 26 C68 34 78 30 84 36 C82 46 90 52 84 60 C74 62 74 72 64 74 C58 82 46 78 40 84 C34 76 24 78 18 70Z" fill="${PAL.pin}"/><path d="M26 66 L76 40" stroke="${PAL.ink}" stroke-width="2.4" stroke-linecap="round"/><path d="M40 59 l-6 -10 M52 53 l-4 -11 M64 47 l-2 -10 M44 57 l6 9 M56 51 l7 8" stroke="${PAL.ink}" stroke-width="2" stroke-linecap="round"/><circle cx="46" cy="44" r="5" fill="#fff"/><circle cx="57" cy="40" r="5" fill="#fff"/><circle cx="47" cy="45" r="2.2" fill="${PAL.ink}"/><circle cx="58" cy="41" r="2.2" fill="${PAL.ink}"/><path d="M49 52 q3 3 6 -1" stroke="${PAL.coral}" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="74" cy="76" r="9" fill="${PAL.coral}"/><circle cx="86" cy="70" r="8" fill="${PAL.coral}"/><path d="M70 77 q3 3 6 0 M83 71 q3 3 6 0" stroke="${PAL.ink}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+  bow: () => `<path d="M50 46 C36 26 10 24 12 40 C14 54 36 54 50 46Z" fill="${PAL.coral}"/><path d="M50 46 C64 26 90 24 88 40 C86 54 64 54 50 46Z" fill="${PAL.coral}"/><path d="M46 48 C40 64 30 78 22 92 L32 92 C40 78 46 64 50 50Z M54 48 C60 64 70 78 78 92 L68 92 C60 78 54 64 50 50Z" fill="${PAL.coral}"/><path d="M30 38 q8 4 14 6 M70 38 q-8 4 -14 6" stroke="#a62e1c" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="47" rx="7" ry="8" fill="#b8351f"/>`,
+  cane: () => `<path d="M60 94 V36 a14 14 0 0 0 -28 0 v6" stroke="${PAL.cream}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M60 94 V36 a14 14 0 0 0 -28 0 v6" stroke="${PAL.coral}" stroke-width="13" fill="none" stroke-linecap="butt" stroke-dasharray="7 7"/>`,
+  gift: () => `<rect x="16" y="40" width="68" height="52" rx="3" fill="${PAL.pink}"/><rect x="12" y="30" width="76" height="16" rx="3" fill="${PAL.rose}"/><rect x="44" y="30" width="12" height="62" fill="${PAL.olive}"/><path d="M50 30 C40 12 24 16 30 26 C34 32 44 30 50 30Z M50 30 C60 12 76 16 70 26 C66 32 56 30 50 30Z" fill="${PAL.coral}"/>`,
+  heart: () => `<path d="M50 88 C20 66 8 50 14 34 C20 18 42 16 50 32 C58 16 80 18 86 34 C92 50 80 66 50 88Z" fill="${PAL.rose}"/><path d="M28 34 q4 -8 12 -8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/>`,
+  sprig: () => `<path d="M20 86 C40 60 56 40 82 14" stroke="${PAL.pin}" stroke-width="3" fill="none" stroke-linecap="round"/>${[[30, 72, -40], [40, 60, 30], [48, 52, -40], [58, 40, 30], [66, 32, -40], [74, 22, 30]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="5" transform="rotate(${r} ${x} ${y})" fill="${PAL.pin}"/>`).join("")}`,
+  candle: () => `<ellipse cx="50" cy="26" rx="18" ry="22" fill="${PAL.gol}" opacity=".35"/><path d="M50 8 c7 9 7 16 0 22 c-7 -6 -7 -13 0 -22z" fill="${PAL.gol}"/><rect x="38" y="34" width="24" height="56" rx="4" fill="${PAL.cream}"/><rect x="38" y="34" width="8" height="56" fill="#efe2cc"/><path d="M50 34 v-4" stroke="${PAL.ink}" stroke-width="2"/><rect x="30" y="88" width="40" height="6" rx="3" fill="${PAL.coral}"/>`,
+  tree: () => `<path d="M50 8 L74 40 H64 L84 66 H72 L92 92 H8 L28 66 H16 L36 40 H26Z" fill="${PAL.pin}"/><path d="M34 46 Q52 54 68 42 M26 72 Q52 82 78 68" stroke="${PAL.mint}" stroke-width="3" fill="none"/>${star8(50, 10, 10, 4, PAL.cream)}<circle cx="40" cy="58" r="3" fill="${PAL.coral}"/><circle cx="62" cy="60" r="3" fill="${PAL.gol}"/><circle cx="50" cy="82" r="3" fill="${PAL.coral}"/>`,
+  house: () => `<path d="M20 50 L50 20 L80 50Z" fill="${PAL.coral}"/><rect x="26" y="48" width="48" height="44" fill="${PAL.cream}"/><rect x="36" y="58" width="10" height="12" rx="1" fill="${PAL.navy}"/><rect x="54" y="58" width="10" height="12" rx="1" fill="${PAL.navy}"/><rect x="44" y="74" width="12" height="18" rx="6" fill="${PAL.navy}"/><path d="M50 34 c-3 -4 -8 -1 -5 3 l5 5 5 -5 c3 -4 -2 -7 -5 -3z" fill="${PAL.cream}"/>`
+};
+const flSVG = (k, cls = "fl", grain = true) => { const f = uid("rz-" + k); return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><defs>${grain ? RZ(f) : ""}</defs><g${grain ? ` filter="url(#${f})"` : ""}>${FL[k]()}</g></svg>`; };
+const flEl = (k, cls, grain = true) => { const t = document.createElement("template"); t.innerHTML = flSVG(k, cls, grain); return t.content.firstChild; };
+
+/* —— portadas nuevas —— */
+function arte(k, v = false) { let fv, fa;
+  const W = 300, H = 200;
+  const dots = (n, c, seed = 1) => { let s = seed, o = ""; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < n; i++) o += `<circle cx="${(r() * W).toFixed(1)}" cy="${(r() * H).toFixed(1)}" r="${(1 + r() * 2.2).toFixed(1)}" fill="${c}"/>`; return o; };
+  const sub = (key, x, y, s, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s / 100}) translate(-50 -50)">${FL[key]()}</g>`;
+  let bg, body;
+  if (k === "bolas") { bg = PAL.pink; body = `${dots(26, PAL.cream, 3)}${[[70, 0, 56], [150, 0, 38], [232, 0, 60]].map(([x, y, l]) => `<path d="M${x} 0 V${l}" stroke="${PAL.ink}" stroke-width="1.2"/>`).join("")}${sub("ornament2", 70, 84, 66)}${sub("ornament3", 150, 62, 54)}${sub("ornament", 232, 92, 70)}${star8(28, 40, 10, 4, PAL.coral)}${star8(276, 30, 9, 3.5, PAL.olive)}${spark(112, 150, 8, PAL.cream)}${spark(196, 40, 6, PAL.coral)}`; }
+  else if (k === "arbol") { bg = PAL.kraft; body = `${dots(40, PAL.cream, 9)}<rect x="0" y="168" width="300" height="32" fill="${PAL.cream}"/>${sub("tree", 84, 98, 150)}${star8(60, 60, 10, 3, PAL.cream)}${star8(112, 96, 8, 3, PAL.cream)}${star8(70, 132, 9, 3, PAL.cream)}${burstL(40, 30, 12, PAL.cream)}`; }
+  else if (k === "noche") { bg = PAL.navy; body = `${dots(50, "#c9d6f0", 5)}<circle cx="86" cy="104" r="72" fill="#4d6aa8"/>${sub("house", 86, 108, 92)}${sub("tree", 128, 140, 50)}${sub("tree", 44, 146, 40)}${star8(250, 34, 22, 6, "#4d6aa8")}${spark(210, 160, 9, PAL.cream)}${spark(22, 24, 7, PAL.cream)}<path d="M64 0 C70 20 100 20 104 34" stroke="${PAL.coral}" stroke-width="3" fill="none" stroke-dasharray="4 4"/>`; }
+  else if (k === "pesebre") { bg = PAL.navy; const skin = "#e8b892";
+    body = `${dots(46, "#c9d6f0", 11)}
+<path d="M92 26 L40 172 H144Z" fill="${PAL.cream}" opacity=".16"/>
+<ellipse cx="92" cy="196" rx="150" ry="30" fill="#2f3f66"/>
+<rect x="38" y="78" width="108" height="94" fill="#3a2a2a"/>
+<path d="M24 84 L92 46 L160 84 L152 92 L92 58 L32 92Z" fill="${PAL.coral}"/><path d="M92 46 L160 84 L152 92 L92 58Z" fill="#b8351f"/>
+<rect x="40" y="88" width="8" height="86" fill="${PAL.kraft}"/><rect x="136" y="88" width="8" height="86" fill="${PAL.kraft}"/>
+${star8(92, 26, 17, 5, PAL.gol)}${burstL(92, 26, 30, PAL.gol)}
+<path d="M54 172 C52 150 56 128 66 118 C76 128 80 150 78 172Z" fill="${PAL.sky}"/><circle cx="66" cy="112" r="8" fill="${skin}"/><path d="M56 116 C56 100 76 100 76 116 C74 108 58 108 56 116Z" fill="#4d6aa8"/><circle cx="66" cy="112" r="12" fill="none" stroke="${PAL.gol}" stroke-width="1.6" opacity=".8"/>
+<path d="M108 172 C106 146 110 124 120 114 C130 124 134 146 132 172Z" fill="#8a5a3c"/><circle cx="120" cy="106" r="8" fill="${skin}"/><path d="M112 108 q8 12 16 0 q-2 8 -8 9 q-6 -1 -8 -9z" fill="#5a3a28"/><path d="M112 102 C114 94 126 94 128 102 C124 98 116 98 112 102Z" fill="#5a3a28"/><path d="M138 106 V172" stroke="${PAL.kraft}" stroke-width="3" stroke-linecap="round"/><path d="M138 106 q-6 -6 0 -10" stroke="${PAL.kraft}" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M78 150 H106 L100 168 H84Z" fill="${PAL.kraft}"/><path d="M80 168 L76 176 M104 168 L108 176" stroke="${PAL.kraft}" stroke-width="3" stroke-linecap="round"/>
+<path d="M78 150 l4 -5 4 5 4 -5 4 5 4 -5 4 5 4 -5 4 5" stroke="${PAL.gol}" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<ellipse cx="92" cy="144" rx="12" ry="6" fill="${PAL.cream}"/><circle cx="82" cy="142" r="5" fill="${skin}"/><circle cx="82" cy="142" r="8.5" fill="none" stroke="${PAL.gol}" stroke-width="1.6"/>
+<g transform="translate(18 158)"><circle cx="8" cy="8" r="7" fill="${PAL.cream}"/><circle cx="16" cy="5" r="7" fill="${PAL.cream}"/><circle cx="22" cy="10" r="7" fill="${PAL.cream}"/><circle cx="12" cy="12" r="7" fill="${PAL.cream}"/><ellipse cx="0" cy="8" rx="5" ry="4" fill="${PAL.ink}"/><path d="M8 17 v6 M18 17 v6" stroke="${PAL.ink}" stroke-width="2"/></g>
+${spark(220, 40, 7, PAL.cream)}${spark(270, 150, 6, PAL.gol)}${star8(250, 90, 5, 2, PAL.cream)}`; }
+  else { bg = PAL.cream; body = `${sub("holly", 40, 40, 84, -18)}${sub("holly", 262, 160, 90, 160)}${sub("cane", 262, 44, 62, 18)}${sub("cane", 34, 160, 56, -20)}${sub("heart", 110, 176, 30, -10)}${sub("bow", 200, 22, 40, 8)}${spark(150, 22, 7, PAL.coral)}${spark(96, 124, 6, PAL.rose)}${spark(214, 176, 7, PAL.coral)}${star8(60, 104, 5, 2, PAL.coral)}${star8(286, 100, 8, 3, PAL.gol)}${star8(14, 96, 7, 3, PAL.gol)}`; }
+  if (v) { const sc = { bolas: .8, arbol: 1, noche: .94, acebo: .82, pesebre: .98 }[k], cx = { bolas: 150, arbol: 86, noche: 88, acebo: 150, pesebre: 92 }[k], tx = 100 - cx * sc;
+    return `<svg class="arte v" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${RZ(fv = uid("rz-v" + k))}</defs><rect width="200" height="250" fill="${bg}"/><g filter="url(#${fv})">${k === "arbol" ? `<rect x="0" y="${(168 * sc + 4).toFixed(0)}" width="200" height="250" fill="${PAL.cream}"/>` : ""}<g transform="translate(${tx.toFixed(1)} 4) scale(${sc})">${body}</g>${dots(14, k === "noche" ? "#c9d6f0" : PAL.cream, 21).replace(/cy="([\d.]+)"/g, (m0, y) => `cy="${(+y + 140).toFixed(1)}"`)}</g></svg>`; }
+  return `<svg class="arte h" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${RZ(fa = uid("rz-a" + k))}</defs><rect width="${W}" height="${H}" fill="${bg}"/><g filter="url(#${fa})">${body}</g></svg>`;
+}
+
+/* —— dibujos propios a línea (colores en atributos para que también salgan en la imagen exportada) —— */
+const D = {
+  bow: '<path d="M32 30c-7-11-21-14-23-6s10 10 23 6zM32 30c7-11 21-14 23-6s-10 10-23 6z"/><path d="M30 32c-4 8-9 16-14 24M34 32c4 8 9 16 14 24"/><circle cx="32" cy="31" r="3.4" fill="C"/>',
+  ornament: '<path d="M32 3v8"/><rect x="26.5" y="11" width="11" height="6" rx="1.5"/><circle cx="32" cy="38" r="20"/><path d="M13.5 32c12 4 25 4 37 0M13.5 44c12 4 25 4 37 0"/><circle cx="24" cy="38" r="1.6" fill="C"/><circle cx="32" cy="38" r="1.6" fill="C"/><circle cx="40" cy="38" r="1.6" fill="C"/>',
+  star: '<path d="M32 5c2 14 6 21 25 27-19 6-23 13-25 27-2-14-6-21-25-27 19-6 23-13 25-27z"/>',
+  holly: '<path d="M30 34c-8-1-13-10-23-9 4 3 1 8 6 10 4 2 9-2 17-1zM34 34c8-1 13-10 23-9-4 3-1 8-6 10-4 2-9-2-17-1z"/><circle cx="28" cy="38" r="4" fill="C"/><circle cx="36" cy="38" r="4" fill="C"/><circle cx="32" cy="31" r="4" fill="C"/>',
+  candle: '<rect x="25" y="27" width="14" height="30" rx="2"/><path d="M32 27v-5M20 58h24M29 34v8"/><path d="M32 6c5 6 5 11 0 14-5-3-5-8 0-14z" fill="C"/>',
+  glass: '<path d="M15 14h34c0 12-8 18-17 18s-17-6-17-18zM32 32v20M21 56h22"/><circle cx="27" cy="20" r="1.6" fill="C"/><circle cx="35" cy="23" r="1.6" fill="C"/><circle cx="31" cy="9" r="1.4" fill="C"/><circle cx="38" cy="5" r="1.2" fill="C"/>',
+  sprig: '<path d="M9 55L55 9"/><path d="M17 47l-7-10M17 47l11 5M25 39l-7-10M25 39l11 5M33 31l-7-10M33 31l11 5M41 23l-7-10M41 23l11 5"/>',
+  tree: '<path d="M32 5l13 17h-7l11 15h-7l12 16H10l12-16h-7l11-15h-7z"/><path d="M28 53v7h8v-7"/>',
+  gift: '<rect x="12" y="27" width="40" height="29" rx="1"/><path d="M9 19h46v8H9zM32 19v37"/><path d="M32 19c-6-11-17-9-13-2 2 3 8 2 13 2zM32 19c6-11 17-9 13-2-2 3-8 2-13 2z"/>',
+  heart: '<path d="M32 3v7"/><path d="M32 56C14 44 8 34 12 24c3-8 14-9 20 0 6-9 17-8 20 0 4 10-2 20-20 32z"/><path d="M22 30c6 3 14 3 20 0M20 39c8 3 16 3 24 0"/>'
+};
+const dd = (n, c, sw = 2.3) => `<svg class="dd" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${D[n].replaceAll('"C"', `"${c}"`)}</g></svg>`;
+const ddEl = (n, c, sw) => { const t = document.createElement("template"); t.innerHTML = dd(n, c, sw); return t.content.firstChild; };
+
+/* patrón de fondo: estrellas y puntos */
+{ const s = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="140" viewBox="0 0 160 140"><g fill="#f3e9d8" opacity=".13">${star8(24, 26, 9, 3.4, "#f3e9d8")}${star8(112, 84, 6, 2.4, "#f3e9d8")}<circle cx="80" cy="30" r="2"/><circle cx="140" cy="16" r="1.6"/><circle cx="40" cy="104" r="2.2"/><circle cx="130" cy="128" r="1.4"/><circle cx="66" cy="70" r="1.4"/></g></svg>`;
+  document.documentElement.style.setProperty("--pat", `url("data:image/svg+xml;utf8,${encodeURIComponent(s)}")`); }
+
+/* grano de papel */
+{ try { const c = document.createElement("canvas"); c.width = c.height = 160; const x = c.getContext("2d"); const im = x.createImageData(160, 160); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random(); im.data[i] = 90; im.data[i + 1] = 60; im.data[i + 2] = 40; im.data[i + 3] = v < .5 ? v * 26 : 0; } x.putImageData(im, 0, 0); document.documentElement.style.setProperty("--grain", `url(${c.toDataURL("image/png")})`); } catch {} }
+/* guirnalda de la cabecera */
+if ($("#gar")) { const g = $("#gar"); g.innerHTML = '<svg class="str" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 6 Q75 30 150 8 T300 8 T450 8 T600 8 T750 8 T900 8 T1050 8 T1200 8" fill="none" stroke="#b9a083" stroke-width="1.5"/></svg>';
+  [["ornament", BUR, 6, 34], ["star", GOL, 13, 14], ["bow", BUR, 20, 22], ["candle", PIN, 28, 30], ["heart", BUR, 37, 40], ["star", GOL, 44, 10], ["holly", PIN, 51, 24], ["glass", GOL, 59, 32], ["ornament", PIN, 67, 20], ["star", GOL, 74, 16], ["gift", BUR, 82, 30], ["bow", PIN, 90, 18], ["ornament", BUR, 97, 28]]
+    .forEach(([n, c, x, len], i) => { const h = el("div", { class: "hang", style: `left:${x}%;--d:${3 + (i % 4) * .7}s;animation-delay:-${i * .6}s` }, el("i", { style: `height:${len}px` })); const d = ddEl(n, c); d.style.cssText = `width:${n === "star" ? 18 : 34}px;height:${n === "star" ? 18 : 34}px;margin:-2px auto 0`; if (n === "star") d.classList.add("tw"); h.append(d); g.append(h); }); }
+
+const TEMAS = { borgona: ["Borgoña", BUR], pino: ["Pino", PIN], nieve: ["Nieve", "#c9d8ea"] };
+const LETRAS = { clasica: ["Clásica", "Lora", 17], Caveat: ["Manuscrita", "Caveat", 25], maquina: ["Máquina", "'Courier Prime'", 16] };
+const PORTADAS = { bolas: "Bolas", arbol: "Árbol", acebo: "Acebo", noche: "Noche", pesebre: "Pesebre", foto: "Tu foto" };
+const fx = f => typeof f === "string" ? { src: f, pie: "" } : (f && typeof f === "object" ? { src: f.src, pie: String(f.pie || "") } : null);
+const SAMPLE = {
+  formato: "postal", portada: "bolas", portadaTxt: "Feliz Navidad",
+  postalTxt: "Este año ha pasado realmente rápido. Gracias por ser parte de él: por cada visita, cada mensaje y cada abrazo. Que el 2027 nos encuentre juntos otra vez.",
+  titulo: "Navidad 2026", lugar: "Lima, diciembre del 2026", saludo: "Queridos amigos", conNombre: false,
+  intro: "¡FELIZ NAVIDAD! Este año ha pasado realmente rápido, y nuevamente nos encontramos envueltos en la mágica Navidad.\n\nPara nosotros es tiempo de reunirnos con la familia y recordar a nuestros amigos cercanos y lejanos, dando gracias por todas las bendiciones recibidas este año.\n\nNos damos cuenta de que van pasando los años y de que nuestros hijos ya no van caminando a nuestro lado, sino corriendo y adelantándonos, y ahora tenemos muchas más cosas que contar de ellos que de nosotros…",
+  bloques: [
+    { t: "Sofía", x: "Está por cumplir 25 años y este año empezó a trabajar en lo que siempre le gustó. Casi no la vemos, pero no se pierde una reunión familiar." },
+    { t: "Diego", x: "Acaba de graduarse y estamos muy orgullosos. Junto con unos amigos está empezando su propio proyecto: todo un reto, pero está feliz." },
+    { t: "Valeria", x: "Con 12 años terminó el colegio primario, ya no es una niña. Hizo natación, danza y actuó en el musical del colegio. Siempre rodeada de amigas, muy alegre y nuestra compañera." }
+  ],
+  cierre: "Queridos amigos, felices de compartir con ustedes todo lo vivido este año, agradecidos por un año más unidos, con salud, amor y trabajo.\n\n¡FELIZ NAVIDAD!",
+  firma: "JUAN, ANA, SOFÍA, DIEGO Y VALERIA", contacto: "", fotos: [],
+  tema: "borgona", letra: "clasica",
+  dest: [{ n: "Carmen y Luis", nota: "" }, { n: "tía Rosa", nota: "Tía, te extrañamos en la cena de este año." }]
+};
+const vacia = () => ({ formato: "postal", portada: "bolas", portadaTxt: "", postalTxt: "", titulo: "", lugar: "", saludo: LANG === "en" ? "Dear friends" : "Queridos amigos", conNombre: false, intro: "", bloques: [{ t: "", x: "" }], cierre: "", firma: "", firmaImg: "", contacto: "", fotos: [], stickers: [], lacrado: false, tema: "borgona", letra: "clasica", dest: [{ n: "", nota: "" }] });
+const curSample = () => structuredClone(LANG === "en" ? SAMPLE_EN : SAMPLE);
+const norm = d => { d = { ...curSample(), ...d }; if (!TEMAS[d.tema]) d.tema = "borgona"; if (d.letra === "Kalam") d.letra = "Caveat"; if (d.letra === "Lora") d.letra = "clasica"; if (!LETRAS[d.letra]) d.letra = "clasica"; if (d.portada === "guirnalda") d.portada = "bolas"; if (d.portada === "pino") d.portada = "acebo"; if (!PORTADAS[d.portada]) d.portada = "bolas"; d.formato = "postal"; d.fotos = (d.fotos || []).map(fx).filter(f => f && okSrc(f.src)); if (d.firmaImg && !okSrc(d.firmaImg)) d.firmaImg = ""; d.stickers = Array.isArray(d.stickers) ? d.stickers.filter(t => t && typeof t.k === "string" && ["front", "carta"].includes(t.on) && [t.x, t.y, t.s, t.r].every(Number.isFinite)).slice(0, 40) : []; return d; };
+let S; try { S = JSON.parse(localStorage.getItem("tinta-v2")) || null } catch { S = null }
+S = S && S.bloques ? norm(S) : vacia();
+let saveT;
+const persist = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem("tinta-v2", JSON.stringify(S)) } catch { try { localStorage.setItem("tinta-v2", JSON.stringify({ ...S, fotos: [] })) } catch {} } }, 400) };
+let prevIdx = 0, tab = "escribir";
+const year = d => ((d.titulo || "").match(/\d{4}/) || [String(new Date().getFullYear())])[0];
+const city = d => (d.lugar || "").split(",")[0].trim().toUpperCase().slice(0, 16) || trL(d, "CON CARIÑO");
+const usaBloques = d => d.porPersona !== false;
+const hasLetter = d => !!(d.intro || (usaBloques(d) && (d.bloques || []).some(b => b.t || b.x)) || d.cierre);
+const font = (e, d) => { const L = LETRAS[d.letra] || LETRAS.clasica; e.style.setProperty("--hand", L[1]); e.style.setProperty("--hs", L[2] + "px"); };
+
+/* —— piezas —— */
+function stamp(d, cls = "") {
+  const s = el("div", { class: "stamp " + cls }, el("div", { class: "stamp-in" }, el("span", { text: trL(d, "CORREO") }), flEl(d.tema === "pino" ? "tree" : d.tema === "nieve" ? "star" : "ornament", "fl"), el("b", { text: year(d) })));
+  if (d.tema === "pino") s.firstChild.style.background = PIN; if (d.tema === "nieve") s.firstChild.style.background = "#1f3a5f";
+  return s;
+}
+function pmark(d) {
+  const t = document.createElement("template");
+  t.innerHTML = `<svg class="pmark" viewBox="0 0 170 84" aria-hidden="true"><g fill="none" stroke="#5c1220" stroke-width="1.6">${[22, 32, 42, 52, 62].map(y => `<path d="M0 ${y} q10 -6 20 0 t20 0 t20 0 t20 0"/>`).join("")}<circle cx="125" cy="42" r="36"/><circle cx="125" cy="42" r="30"/></g><g fill="#5c1220" font-family="Figtree,sans-serif" font-weight="700" text-anchor="middle"><text x="125" y="36" font-size="${city(d).length > 9 ? 8 : 10}" letter-spacing="1">${city(d).replace(/[<&>"]/g, "")}</text><text x="125" y="52" font-size="9" letter-spacing="1">${trL(d, "DIC")} · ${year(d)}</text></g></svg>`;
+  return t.content.firstChild;
+}
+const SC = [["bow", 0, 18, 16, 15, -8], ["ornament", 0, 50, 12, 11, 6], ["holly", 1, 82, 16, 14, 10], ["star", 2, 92, 50, 7, 0], ["gift", 0, 84, 84, 14, -6], ["sprig", 1, 50, 89, 13, 0], ["heart", 0, 16, 84, 12, -8], ["star", 2, 8, 50, 7, 0]];
+function portada(d) { const c = portada0(d); const l = capaStickers(d, "front"); if (l) c.append(l); return c; }
+function portada0(d) {
+  const p = d.portada, txt = el("div", { class: "txt" }, d.portadaTxt || trL(d, "Feliz Navidad"), el("span", { class: "yr", text: (d.titulo || trL(d, "Navidad ") + year(d)).toUpperCase() }));
+  if (p === "foto" && d.fotos[0]) return el("div", { class: "por por-f", "data-k": "foto" }, el("img", { src: d.fotos[0].src, alt: d.fotos[0].pie || "" }), txt);
+  const k = PORTADAS[p] && p !== "foto" ? p : "bolas";
+  const t = document.createElement("template"); t.innerHTML = arte(k) + arte(k, true);
+  return el("div", { class: "por por-x", "data-k": k }, ...t.content.children, txt);
+}
+function frente(d) { return el("div", { class: "pc-f pc-front" }, portada(d)); }
+function dorso(d, r) {
+  const b = el("div", { class: "pc-f pc-b" }); font(b, d);
+  const saludo = d.conNombre === false ? (d.saludo || trL(d, "Queridos amigos")) : `${d.saludo || "Querida/o"} ${r?.n || "…"}`;
+  const G = d._g || new Set();
+  b.append(el("div", { class: "pc-msg" }, el("span", { class: "s", text: saludo + "," }), el("span", { class: G.has("postalTxt") ? "gh" : "", text: d.postalTxt || "" }), r?.nota ? "\n\n" + r.nota : "", el("span", { class: "fi" + (G.has("firma") ? " gh" : ""), text: d.firma || "" }), d.firmaImg && okSrc(d.firmaImg) ? el("img", { class: "firma-img", src: d.firmaImg, alt: "" }) : null));
+  b.append(el("div", { class: "pc-ad" }, stamp(d), pmark(d), el("span", { class: "ttl2", text: trL(d, "POSTAL · ") + year(d) }), el("div", { class: "lines" }, el("span", { text: r?.n ? trL(d, "Para ") + r.n : trL(d, "Para…") }), el("span", { text: city(d) === trL(d, "CON CARIÑO") ? "" : (d.lugar || "").split(",")[0] }), el("span"))));
+  return b;
+}
+function postal(d, r, onFlip) {
+  const p = el("button", { class: "postal", "aria-label": tr("Dar la vuelta a la postal") }, el("div", { class: "pc-in" }, frente(d), dorso(d, r)));
+  p.addEventListener("click", () => { if (Date.now() - (window.__stk || 0) < 500) return; p.classList.toggle("vuelta"); onFlip && onFlip(p.classList.contains("vuelta")); });
+  return p;
+}
+function carta(d, r) {
+  const c = el("article", { class: "carta", "data-t": d.tema, "data-l": d.letra }); font(c, d);
+  const acc = d.tema === "pino" ? PIN : d.tema === "nieve" ? "#1f3a5f" : BUR;
+  c.append(el("div", { class: "gar" }, flEl("sprig", "fl"), flEl("ornament2", "fl"), flEl("star", "fl"), flEl("ornament", "fl"), flEl("bow", "fl")));
+  const G = d._g || new Set(), gh = k => G.has(k) ? "gh" : "";
+  c.append(el("h2", { class: "ttl " + gh("titulo"), text: d.titulo || "" }), el("p", { class: "lug " + gh("lugar"), text: d.lugar || "" }));
+  c.append(el("p", { text: d.conNombre === false ? `${d.saludo || trL(d, "Queridos amigos")}:` : `${d.saludo || "Querida/o"} ${r?.n || "…"}:` }));
+  if (d.intro) c.append(el("p", { class: gh("intro"), text: d.intro }));
+  for (const b of usaBloques(d) ? d.bloques || [] : []) { if (!b.t && !b.x) continue; c.append(el("p", { class: gh("bloques") }, b.t ? el("strong", { text: b.t + ".- " }) : null, b.x || "")); }
+  if (d.cierre) c.append(el("p", { class: gh("cierre"), text: d.cierre }));
+  if (r?.nota) c.append(el("p", { class: "pd", text: r.nota }));
+  c.append(el("p", { class: "firma " + gh("firma"), text: d.firma || "" }));
+  if (d.firmaImg && okSrc(d.firmaImg)) c.append(el("img", { class: "firma-img", src: d.firmaImg, alt: tr("Firma") }));
+  if (d.contacto) c.append(el("p", { class: "contacto", text: d.contacto }));
+  const fotos = (d.fotos || []).map(fx).filter(f => f && okSrc(f.src));
+  if (fotos.length) c.append(el("div", { class: "pol" }, ...fotos.map(f => el("figure", {}, el("img", { src: f.src, alt: f.pie || "" }), f.pie ? el("figcaption", { text: f.pie }) : null))));
+  c.append(el("div", { class: "pie" }, flEl("star", "fl"), flEl("sprig", "fl"), flEl("star", "fl")));
+  const l = capaStickers(d, "carta"); if (l) c.append(l);
+  return c;
+}
+function sobre(d, r, onOpen) {
+  const ini = ((d.firma || "T").trim()[0] || "T").toUpperCase();
+  const s = el("button", { class: "sobre", "aria-label": tr("Abrir el sobre") }, el("div", { class: "bk" }), el("div", { class: "fr" }, el("span", { text: trL(d, "Para ") + (r?.n || trL(d, "ti")) })), stamp(d, "st"), pmark(d), el("div", { class: "sol" }), el("div", { class: "sello", text: ini }));
+  if (onOpen) s.addEventListener("click", () => { if (s.classList.contains("abierto")) return; s.classList.add("abierto"); setTimeout(onOpen, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 900); });
+  return s;
+}
+
+/* —— petirrojo cartero (original) —— */
+const robinG = (flap = false) => {
+  const id = uid("rb"), cO = id + "o", cB = id + "b", cG = id + "g", cW = id + "w", fR = id + "r", fT = id + "t";
+  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const fur = (n, x0, x1, y0, y1, cols, a0, a1, len = [4, 8], w = 1.2) => Array.from({ length: n }, () => { const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0), a = (a0 + rnd() * (a1 - a0)) * Math.PI / 180, l = len[0] + rnd() * (len[1] - len[0]); return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a) * l).toFixed(1)} ${(Math.sin(a) * l).toFixed(1)}" stroke="${cols[Math.floor(rnd() * cols.length)]}" stroke-width="${w}" stroke-linecap="round" opacity=".75"/>`; }).join("");
+  const body = "M20 54 C18 32 38 18 60 18 C82 18 98 32 104 48 C110 58 118 62 134 70 C122 74 112 74 104 74 C96 88 80 96 60 96 C36 96 20 80 20 54Z";
+  const front = "M20 54 C18 32 36 20 56 19 C64 30 66 46 62 60 C58 76 52 88 46 95 C30 90 20 76 20 54Z";
+  const belly = "M46 95 C58 82 78 78 100 76 C92 90 76 96 60 96 C54 96 50 96 46 95Z";
+  const wing = "M60 42 C80 34 104 46 112 64 C96 70 74 66 60 54Z";
+  return `<defs><filter id="${fR}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="w"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="9" result="m"/><feDisplacementMap in="w" in2="m" scale="1.8"/></filter>${RZ(fT)}
+<clipPath id="${cB}"><path d="${body}"/></clipPath><clipPath id="${cO}"><path d="${front}"/></clipPath><clipPath id="${cG}"><path d="${belly}"/></clipPath><clipPath id="${cW}"><path d="${wing}"/></clipPath></defs>
+<g filter="url(#${fR})"><g>
+<path d="${body}" fill="#6e5544"/><g clip-path="url(#${cB})">${fur(130, 46, 134, 16, 82, ["#7f6452", "#57412f", "#8a6e5a", "#634a39"], 160, 200, [5, 11], 1)}</g>
+<path d="${front}" fill="#e2622a"/><g clip-path="url(#${cO})">${fur(170, 16, 68, 18, 96, ["#f08a3c", "#c94a1c", "#ee7533", "#d9541f", "#f29a52"], 60, 120, [3, 8], 1)}</g>
+<path d="${belly}" fill="#d9d4cc"/><g clip-path="url(#${cG})">${fur(44, 44, 100, 74, 98, ["#f3efe8", "#b9b2a8", "#e7e2da"], 70, 110, [3, 6], .9)}</g>
+<g class="${flap ? "ala" : "ala-idle"}" style="transform-origin:64px 50px"><path d="${wing}" fill="#5a4232"/><g clip-path="url(#${cW})">${fur(46, 60, 112, 34, 70, ["#6e5544", "#3f2d22", "#4b382b"], 10, 35, [6, 13], 1.1)}</g></g>
+</g></g>
+<path d="M22 45 L5 48 L22 52Z" fill="#1b1213"/>
+<circle cx="40" cy="40" r="5.2" fill="#fbf8f2"/><circle cx="38.8" cy="40.4" r="3.1" fill="#1b1213"/><path d="M34.5 31.5 q4 -3 9 -1" stroke="#1b1213" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M54 93 L51 106 M51 106 l-6 2 M51 106 l4 3 M70 92 L72 105 M72 105 l-5 2 M72 105 l5 2" stroke="#1b1213" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+<g class="mov" stroke="#2a1a1d" stroke-width="2.6" stroke-linecap="round"><path d="M26 15 l-3 -6 M35 10 l-1 -7 M45 10 l1 -7"/><path d="M108 30 l6 -5 M114 38 l7 -3"/></g>`;
+};
+const robinSVG = (cls = "robin", flap = false) => `<svg class="${cls}" viewBox="0 0 138 110" aria-hidden="true">${robinG(flap)}</svg>`;
+const robinEl = (cls, flap) => { const t = document.createElement("template"); t.innerHTML = robinSVG(cls, flap); return t.content.firstChild; };
+
+/* —— stickers —— */
+const STK = { robin: 1, star: 1, sparkle: 1, ornament: 1, ornament2: 1, ornament3: 1, holly: 1, bow: 1, cane: 1, gift: 1, heart: 1, house: 1, tree: 1, sprig: 1, candle: 1 };
+const HALO = id => `<filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fffaf1"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+const stkSVG = k => { const h = uid("hl-"), z = uid("rzs-"); return k === "robin" ? `<svg class="dd" viewBox="-8 -8 154 126" aria-hidden="true"><defs>${HALO(h)}</defs><g filter="url(#${h})">${robinG()}</g></svg>`
+  : `<svg class="dd" viewBox="-8 -8 116 116" aria-hidden="true"><defs>${HALO(h)}${RZ(z)}</defs><g filter="url(#${h})"><g filter="url(#${z})">${FL[k]()}</g></g></svg>`; };
+const stkEl = k => { const t = document.createElement("template"); t.innerHTML = stkSVG(k); return t.content.firstChild; };
+function capaStickers(d, on) {
+  const list = (d.stickers || []).map((s, i) => ({ ...s, i })).filter(s => s.on === on && STK.hasOwnProperty(s.k));
+  if (!list.length) return null;
+  return el("div", { class: "stks" }, ...list.map(s => { const w = el("div", { class: "stk", "data-i": s.i, style: `left:${s.x}%;top:${s.y}%;width:${s.s}%;transform:translate(-50%,-50%) rotate(${s.r}deg)` }); w.append(stkEl(s.k)); return w; }));
+}
+
+/* —— ¡thunk! y estrellitas —— */
+function thunk() {
+  try { const A = window.AudioContext || window.webkitAudioContext; const a = new A(); const t = a.currentTime;
+    const o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + .2); g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.001, t + .28); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .3);
+    const n = a.createBuffer(1, a.sampleRate * .06, a.sampleRate), ch = n.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g2 = a.createGain(); src.buffer = n; f.type = "lowpass"; f.frequency.value = 900; g2.gain.value = .5; src.connect(f).connect(g2).connect(a.destination); src.start(t);
+    setTimeout(() => a.close(), 600); } catch {}
+}
+function estrellitas(host, n = 22) {
+  const b = el("div", { class: "burst", "aria-hidden": "true" });
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, r = 70 + Math.random() * 130; const e = el("i", { style: `--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r - 30}px;--s:${.6 + Math.random() * .9};--d:${Math.random() * .12}s;color:${[GOL, BUR, PIN, GOL][i % 4]}` }); e.append(ddEl("star", "currentColor", 0)); e.querySelector("path").setAttribute("fill", "currentColor"); b.append(e); }
+  host.append(b); setTimeout(() => b.remove(), 1400);
+}
+
+/* —— el sobre sale volando —— */
+function volar(from) {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const r = from ? from.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+  const f = el("div", { class: "vuelo", "aria-hidden": "true" }); f.append(robinEl("robin", true), el("div", { class: "mini-env" }, el("i")));
+  document.body.append(f);
+  const x0 = r.left + r.width / 2 - 50, y0 = r.top + r.height / 2 - 60, x1 = innerWidth + 120, y1 = -160;
+  const anim = f.animate([
+    { transform: `translate(${x0}px,${y0}px) scale(.6) rotate(0)`, opacity: 0 },
+    { transform: `translate(${x0}px,${y0 - 40}px) scale(1) rotate(-6deg)`, opacity: 1, offset: .15 },
+    { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, innerHeight * .3) - 120}px) scale(1.05) rotate(8deg)`, offset: .6 },
+    { transform: `translate(${x1}px,${y1}px) scale(.8) rotate(14deg)`, opacity: 1 }], { duration: 1700, easing: "cubic-bezier(.45,.05,.4,1)" });
+  let k = 0; const trail = setInterval(() => { const m = new DOMMatrixReadOnly(getComputedStyle(f).transform); const s = el("span", { class: "trail", style: `left:${m.m41 + 40}px;top:${m.m42 + 80}px` }); document.body.append(s); setTimeout(() => s.remove(), 900); if (++k > 30) clearInterval(trail); }, 50);
+  anim.onfinish = () => { f.remove(); clearInterval(trail); };
+}
+
+/* —— editor por pasos —— */
+const PASOS = ["El año", "Cada uno", "Fotos", "Despedida", "Diseño", "Para quién", "Lacrar", "Enviar"];
+const PIO = ["¡Hola! Soy el petirrojo de Tinta. Empecemos por el año: escribe como hablas.", "¿Uno por uno o todos juntos? Tú decides.", "Las fotos siempre hacen sonreír.", "Una firma a mano siempre se nota.", "¡La parte divertida! Prueba los stickers: arrástralos a la postal o a la carta.", "¿A quién le llevo esta carta?", "Presiona el sello. ¡Con fuerza!", "¡Lista para volar! Yo me encargo."];
+let paso = 0; try { paso = Math.min(+localStorage.getItem("tinta-v2-paso") || 0, PASOS.length - 1) } catch {}
+const PROMPTS = {
+  intro: ["Lo mejor de este año fue…", "Este año aprendimos que…", "Nos costó…, pero…", "Este año nos sorprendió…"],
+  bloque: ["Este año…", "Estamos muy orgullosos porque…", "Le costó…, pero…", "Ahora anda…"],
+  cierre: ["Gracias por…", "Que el próximo año…", "¡Feliz Navidad!"]
+};
+function ghost(d) {
+  const s = curSample(), g = new Set(), o = { ...d };
+  for (const k of ["titulo", "lugar", "intro", "cierre", "firma", "postalTxt"]) if (!String(d[k] || "").trim()) { o[k] = s[k]; g.add(k); }
+  if (usaBloques(d) && !(d.bloques || []).some(b => b.t || b.x)) { o.bloques = s.bloques; g.add("bloques"); }
+  o._g = g; return o;
+}
+function editor() {
+  const v = $("#view"); v.replaceChildren();
+  const ed = el("div", { class: "ed", "data-tab": tab });
+  const tabs = el("div", { class: "tabs" }, ...[["escribir", tr("Escribir")], ["ver", tr("Ver cómo llega")]].map(([t, n]) => el("button", { "aria-pressed": String(tab === t), "data-t": t, text: n, onclick: () => { tab = t; ed.dataset.tab = t; tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); } })));
+  const f = el("div", { class: "form wiz" });
+  const samp = curSample();
+  const field = (k, lab, multi, ph) => { const i = el(multi ? "textarea" : "input", multi ? { id: "f-" + k } : { type: "text", id: "f-" + k }); i.placeholder = ph ? tr(ph) : String(samp[k] || "").slice(0, 140); i.value = S[k] || ""; i.addEventListener("input", () => { S[k] = i.value; upd(); }); return el("label", { for: "f-" + k, text: tr(lab) }, i); };
+  const chips = (list, target) => el("div", { class: "chips" }, el("span", { text: tr("Ideas para empezar:") }), ...list.map(t => el("button", { type: "button", text: tr(t), onclick: () => { const ta = target(); const add = tr(t).replace(/…$/, " "); ta.value = ta.value.trim() ? ta.value.trimEnd() + "\n\n" + add : add; ta.dispatchEvent(new Event("input")); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } })));
+  const choose = (cls, obj, key, render) => { const w = el("div", { class: cls }); const draw = () => w.replaceChildren(...Object.entries(obj).map(([k, n]) => render(k, n, S[key] === k, () => { S[key] = k; draw(); upd(); }))); draw(); return w; };
+  const steps = el("ol", { class: "stepper", "aria-label": tr("Pasos") });
+  const body = el("div", { class: "stepbody" });
+  const nav = el("div", { class: "stepnav" });
+  const go = n => { paso = Math.max(0, Math.min(PASOS.length - 1, n)); try { localStorage.setItem("tinta-v2-paso", paso) } catch {} draw(); body.scrollIntoView({ behavior: "smooth", block: "start" }); };
+
+  const pages = [
+    () => { // 0 · el año
+      const intro = field("intro", "Lo que fue este año para la familia", true);
+      return [el("h2", { class: "sth", text: tr("Cuenta el año") }), el("p", { class: "lead", text: tr("Empieza por lo que vivió la familia. No hace falta que sea perfecto: escribe como hablas.") }),
+        field("titulo", "Título"), field("lugar", "Lugar y fecha"),
+        (() => { const s = el("select", { id: "f-saludo" }, ...[...new Set([...(LANG === "en" ? ["Dear friends", "Dear friends and family", "Dear family", "Dear", "Hi"] : ["Queridos amigos", "Queridos amigos y familia", "Querida familia", "Querida/o", "Querido", "Querida", "Hola"]), S.saludo].filter(Boolean))].map(o => el("option", { text: o }))); s.value = S.saludo; s.addEventListener("change", () => { S.saludo = s.value; upd(); }); return el("label", { for: "f-saludo", text: tr("Saludo") }, s); })(),
+        (() => { const k = el("input", { type: "checkbox", id: "f-nom" }); k.checked = S.conNombre !== false; k.addEventListener("change", () => { S.conNombre = k.checked; upd(); }); return el("label", { class: "chk", for: "f-nom" }, k, tr("Añadir el nombre de cada persona al saludo")); })(),
+        intro, chips(PROMPTS.intro, () => intro.querySelector("textarea"))];
+    },
+    () => { // 1 · cada uno
+      const bw = el("div", { class: "form", style: "gap:12px" });
+      const drawB = () => bw.replaceChildren(...S.bloques.map((b, i) => { const t = el("input", { type: "text", "aria-label": tr("Nombre"), placeholder: samp.bloques[i % samp.bloques.length].t }); t.value = b.t; t.addEventListener("input", () => { b.t = t.value; upd(); }); const x = el("textarea", { "aria-label": tr("Su año"), placeholder: samp.bloques[i % samp.bloques.length].x }); x.value = b.x; x.addEventListener("input", () => { b.x = x.value; upd(); }); return el("div", { class: "row" }, el("div", { class: "top" }, t, el("button", { class: "x", "aria-label": tr("Quitar"), text: "×", onclick: () => { S.bloques.splice(i, 1); if (!S.bloques.length) S.bloques.push({ t: "", x: "" }); drawB(); upd(); } })), x, chips(PROMPTS.bloque, () => x)); }));
+      drawB();
+      const on = usaBloques(S);
+      const pick = el("div", { class: "opts two" }, ...[[true, "Un párrafo por persona", "Como en la carta de 2012: el año de cada hijo o de cada persona de la familia."], [false, "Una carta general", "Sin apartados individuales: todo lo cuentas en «El año»."]].map(([v, t, x]) => el("button", { class: "opt txt", "aria-pressed": String(on === v), onclick: () => { S.porPersona = v; upd(); draw(); } }, el("b", { text: tr(t) }), el("span", { text: tr(x) }))));
+      const out = [el("h2", { class: "sth", text: tr("El año de cada uno") }), el("p", { class: "lead", text: tr("¿Quieres contar el año de cada persona, o prefieres una carta general?") }), pick];
+      if (on) out.push(el("p", { class: "hint", text: tr("Un párrafo por hijo o por persona de la familia: qué hizo, qué logró, qué le costó, en qué anda.") }), bw, el("button", { class: "add", text: tr("+ Añadir persona"), onclick: () => { S.bloques.push({ t: "", x: "" }); drawB(); upd(); } }));
+      else out.push(el("p", { class: "note", text: tr("Tu carta irá sin párrafos individuales. Lo que escribas aquí se guarda por si cambias de idea.") }));
+      return out;
+    },
+    () => { // 2 · fotos
+      const fw = el("div", { class: "fotos" });
+      const drawFotos = () => { fw.replaceChildren(...S.fotos.map((f, i) => { const pie = el("input", { type: "text", placeholder: tr("Pie de foto"), "aria-label": tr("Pie de la foto ") + (i + 1) }); pie.value = f.pie; pie.addEventListener("input", () => { f.pie = pie.value; upd(); }); return el("figure", {}, el("img", { src: f.src, alt: f.pie || tr("Foto ") + (i + 1) }), el("button", { "aria-label": tr("Quitar foto"), text: "×", onclick: () => { S.fotos.splice(i, 1); drawFotos(); upd(); } }), pie); }));
+        if (S.fotos.length < 6) { const inp = el("input", { type: "file", accept: "image/*", multiple: "" }); inp.addEventListener("change", async () => { for (const file of [...inp.files].slice(0, 6 - S.fotos.length)) { try { S.fotos.push({ src: await shrink(file, 1100, .82), pie: "" }) } catch {} } drawFotos(); upd(); }); fw.append(el("label", { class: "drop" }, inp, tr("+ Añadir foto"))); } };
+      drawFotos();
+      return [el("h2", { class: "sth", text: tr("Fotos del año") }), el("p", { class: "lead", text: tr("Hasta 6, con su pie. Van al final de la carta, cada una a página completa.") }), fw, el("p", { class: "hint", text: tr("Este paso es opcional.") })];
+    },
+    () => { // 3 · despedida
+      const cierre = field("cierre", "Cierre", true);
+      return [el("h2", { class: "sth", text: tr("Despedida") }), el("p", { class: "lead", text: tr("Cómo cierras la carta, quién la firma y, si quieres, tu firma a mano.") }),
+        cierre, chips(PROMPTS.cierre, () => cierre.querySelector("textarea")), field("firma", "Firma (quiénes la envían)", true), firmaPad(() => upd()), field("contacto", "Datos de contacto (opcional)", true, "Correo, dirección o teléfono")];
+    },
+    () => { // 4 · diseño
+      const out = [el("h2", { class: "sth", text: tr("Viste tu postal") }), el("p", { class: "lead", text: tr("Ahora sí, vístela: elige la portada de la postal, los colores y la letra.") })];
+      if (S.formato === "postal") out.push(el("span", { class: "sub", text: tr("La postal") }), choose("opts", PORTADAS, "portada", (k, n, on, g) => { const m = el("div", { class: "mini" }); const mock = portada({ ...S, portada: k }); mock.querySelector(".yr")?.remove(); mock.querySelector(".txt").style.fontSize = "22px"; m.append(mock); return el("button", { class: "opt", "aria-pressed": String(on), onclick: g }, m, tr(n)); }), el("p", { class: "hint", text: tr("«Tu foto» usa la primera foto que subas.") }), field("portadaTxt", "Texto de la portada", false, "Feliz Navidad"), field("postalTxt", "Mensaje al dorso (corto)", true));
+      out.push(el("span", { class: "sub", text: tr("Colores") }), choose("pills", TEMAS, "tema", (k, [n, c], on, g) => el("button", { "aria-pressed": String(on), onclick: g }, el("i", { style: "background:" + c }), tr(n))),
+        el("span", { class: "sub", text: tr("Letra") }), choose("pills l", LETRAS, "letra", (k, [n, fam, sz], on, g) => el("button", { "aria-pressed": String(on), style: `font-family:${fam};font-size:${sz > 20 ? 22 : 16}px`, onclick: g, text: tr(n) })));
+      return out;
+    },
+    () => { // 5 · para quién
+      const dw = el("div", { class: "form", style: "gap:10px" });
+      const drawD = () => dw.replaceChildren(...S.dest.map((p, i) => { const n = el("input", { type: "text", "aria-label": tr("Nombre del destinatario"), placeholder: samp.dest[i % 2].n }); n.value = p.n; n.addEventListener("input", () => { p.n = n.value; prevIdx = i; upd(true); }); const x = el("textarea", { "aria-label": tr("Nota personal"), placeholder: tr("Nota solo para esta persona (opcional)"), style: "min-height:64px" }); x.value = p.nota; x.addEventListener("input", () => { p.nota = x.value; prevIdx = i; upd(true); }); return el("div", { class: "row" }, el("div", { class: "top" }, n, el("button", { class: "x", "aria-label": tr("Quitar"), text: "×", onclick: () => { S.dest.splice(i, 1); if (!S.dest.length) S.dest.push({ n: "", nota: "" }); prevIdx = 0; drawD(); upd(true); } })), x); }));
+      drawD();
+      return [el("h2", { class: "sth", text: tr("¿A quién se la envías?") }), el("p", { class: "lead", text: tr("Cada persona tiene su propia versión, con su nombre y su nota.") }), dw, el("button", { class: "add", text: tr("+ Añadir destinatario"), onclick: () => { S.dest.push({ n: "", nota: "" }); drawD(); upd(true); } })];
+    },
+    () => { // 6 · lacrar
+      const env = el("div", { class: "lacre-env" + (S.lacrado ? " sellado" : "") }, el("div", { class: "le-flap" }), el("span", { class: "le-name", text: trL(S, "Para ") + (S.dest.find(p => p.n.trim())?.n || trL(S, "ti")) }));
+      const ini = ((S.firma || "T").trim()[0] || "T").toUpperCase();
+      const seal = el("button", { class: "le-seal" + (S.lacrado ? " on" : ""), "aria-label": tr("Presiona para lacrar"), text: S.lacrado ? ini : "" });
+      const msg = el("p", { class: "le-msg", text: S.lacrado ? tr("¡Lacrada! Lista para volar.") : tr("Presiona el sello para cerrar tu carta.") });
+      seal.addEventListener("click", () => {
+        if (S.lacrado) { S.lacrado = false; persist(); draw(); return; }
+        thunk(); seal.textContent = ini; seal.classList.add("on", "drop"); env.classList.add("sellado", "shake");
+        const pop = el("span", { class: "thunk", text: tr("¡thunk!") }); env.append(pop); estrellitas(env);
+        S.lacrado = true; persist(); msg.textContent = tr("¡Lacrada! Lista para volar.");
+        setTimeout(() => { env.classList.remove("shake"); pop.remove(); }, 1100);
+      });
+      env.append(seal);
+      return [el("h2", { class: "sth", text: tr("Lacra tu carta") }), el("p", { class: "lead", text: tr("El último gesto antes de enviarla: el sello de lacre. Si quieres volver a abrirla, toca el sello otra vez.") }), env, msg];
+    },
+    () => { // 7 · enviar
+      const ps = S.dest.filter(p => p.n.trim());
+      return [el("h2", { class: "sth", text: tr("Descárgala y envíala") }), el("p", { class: "lead", text: tr("PDF para el correo, imágenes para un álbum de WhatsApp, o un video corto del sobre abriéndose.") }),
+        ...(ps.length ? ps.map(p => el("div", { class: "row send" }, el("b", { text: p.n }), descargas(S, p))) : [el("p", { class: "hint", text: tr("Añade al menos un destinatario con nombre.") }), el("button", { class: "sec", text: tr("Ir a «Para quién»"), onclick: () => go(5) })]),
+        el("p", { class: "hint", text: tr("Todo lo que escribes se guarda solo en este navegador, en este dispositivo. Nada se sube a internet.") })];
+    }
+  ];
+
+  function draw() {
+    steps.replaceChildren(...PASOS.map((n, i) => el("li", {}, el("button", { class: i === paso ? "on" : i < paso ? "done" : "", "aria-current": i === paso ? "step" : null, onclick: () => go(i) }, el("span", { text: String(i + 1) }), tr(n)))));
+    steps.querySelectorAll('[aria-current="null"]').forEach(b => b.removeAttribute("aria-current"));
+    body.replaceChildren(...pages[paso]());
+    pio.querySelector(".bubble").textContent = tr(PIO[paso]); pio.classList.remove("hop"); void pio.offsetWidth; pio.classList.add("hop");
+    nav.replaceChildren(paso ? el("button", { class: "sec", text: "← " + tr("Anterior"), onclick: () => go(paso - 1) }) : el("button", { class: "sec ghostbtn", text: tr("Ver un ejemplo completo"), onclick: () => { S = curSample(); persist(); editor(); } }),
+      paso < PASOS.length - 1 ? el("button", { class: "cta", text: tr("Siguiente") + " · " + tr(PASOS[paso + 1]) + " →", onclick: () => go(paso + 1) }) : el("button", { class: "sec", text: tr("Empezar en blanco"), onclick: () => { S = vacia(); persist(); paso = 0; editor(); } }));
+  }
+  const pio = el("div", { class: "pio" }, robinEl("robin"), el("p", { class: "bubble", "aria-live": "polite" }));
+  f.append(steps, pio, body, nav);
+
+  const sel = el("select", { "aria-label": tr("Vista previa para") });
+  const desk = el("div", { class: "desk" });
+  let vuelta = false;
+  const tray = el("div", { class: "tray" }, el("span", { class: "tt", text: tr("Stickers: arrástralos a la postal o a la carta") }), el("div", { class: "tis" }, ...Object.keys(STK).map(k => { const b = el("button", { class: "ti", type: "button", "aria-label": tr("Sticker") + " " + k }); b.append(stkEl(k)); b.addEventListener("pointerdown", e => arrastrar(e, k, null)); return b; })), el("button", { class: "tclr", type: "button", text: tr("Quitar stickers"), onclick: () => { S.stickers = []; upd(); } }));
+  const pv = el("div", { class: "prev" }, el("div", { class: "prevbar" }, el("span", { text: tr("Así llega:") }), sel), tray, desk, el("p", { class: "hint", style: "text-align:center", text: tr("Lo que aún no escribes aparece en gris, como ejemplo. Para quitar un sticker, arrástralo fuera.") }));
+  function arrastrar(e, k, idx) {
+    e.preventDefault(); e.stopPropagation();
+    const g = el("div", { class: "stk-drag" }); g.append(stkEl(k)); document.body.append(g);
+    const mv = ev => { g.style.left = ev.clientX + "px"; g.style.top = ev.clientY + "px"; }; mv(e);
+    const up = ev => {
+      removeEventListener("pointermove", mv); removeEventListener("pointerup", up); g.remove(); window.__stk = Date.now();
+      const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+      const pc = hit && hit.closest(".postal"); let tgt = null, on = null;
+      if (hit && hit.closest(".carta") && desk.contains(hit)) { tgt = hit.closest(".carta"); on = "carta"; }
+      else if (pc && desk.contains(pc) && !pc.classList.contains("vuelta")) { tgt = pc.querySelector(".pc-front .por"); on = "front"; }
+      S.stickers = S.stickers || [];
+      if (!tgt) { if (idx != null) { S.stickers.splice(idx, 1); upd(); } return; }
+      const r = tgt.getBoundingClientRect(), x = Math.max(0, Math.min(100, (ev.clientX - r.left) / r.width * 100)), y = Math.max(0, Math.min(100, (ev.clientY - r.top) / r.height * 100));
+      if (idx != null) Object.assign(S.stickers[idx], { x, y, on, s: on === "carta" ? 12 : S.stickers[idx].s });
+      else S.stickers.push({ k, on, x, y, s: on === "carta" ? 12 : 16, r: Math.round(Math.random() * 24 - 12) });
+      upd();
+    };
+    addEventListener("pointermove", mv); addEventListener("pointerup", up);
+  }
+  desk.addEventListener("pointerdown", e => { const st = e.target.closest(".stk"); if (!st) return; const i = +st.dataset.i; if (S.stickers[i]) arrastrar(e, S.stickers[i].k, i); });
+  function upd(names) {
+    persist();
+    if (names || sel.options.length !== S.dest.length) { sel.replaceChildren(...S.dest.map((p, i) => el("option", { value: i, text: p.n || tr("Destinatario ") + (i + 1) }))); sel.value = Math.min(prevIdx, S.dest.length - 1); }
+    const r = S.dest[prevIdx] || null; const d = ghost(S);
+    if (d.formato === "postal") { const p = postal(d, r, x => vuelta = x); if (vuelta) p.classList.add("vuelta"); desk.replaceChildren(p, el("p", { class: "hint2", text: tr("Toca la postal para darle la vuelta") })); if (hasLetter(d)) desk.append(carta(d, r)); }
+    else desk.replaceChildren(sobre(d, r), carta(d, r));
+  }
+  sel.addEventListener("change", () => { prevIdx = +sel.value; upd(); });
+  draw();
+  ed.append(f, pv); v.append(tabs, el("main", {}, ed)); upd(true);
+}
+/* firma a mano */
+function firmaPad(onChange) {
+  const cv = el("canvas", { width: 900, height: 260, class: "pad", "aria-label": tr("Dibuja tu firma") });
+  const ctx = cv.getContext("2d"); ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#2b1a1d"; ctx.lineWidth = 5;
+  if (S.firmaImg) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, cv.width, cv.height); im.src = S.firmaImg; }
+  let dn = false, last = null;
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  cv.addEventListener("pointerdown", e => { dn = true; last = pt(e); cv.setPointerCapture(e.pointerId); e.preventDefault(); });
+  cv.addEventListener("pointermove", e => { if (!dn) return; const p = pt(e); ctx.beginPath(); ctx.moveTo(...last); ctx.quadraticCurveTo(last[0], last[1], (last[0] + p[0]) / 2, (last[1] + p[1]) / 2); ctx.lineTo(...p); ctx.stroke(); last = p; });
+  const end = () => { if (!dn) return; dn = false; S.firmaImg = cv.toDataURL("image/png"); onChange(); };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  return el("div", { class: "padw" }, el("span", { class: "sub", text: tr("Tu firma a mano (opcional)") }), cv, el("button", { class: "sec", type: "button", text: tr("Borrar firma"), onclick: () => { ctx.clearRect(0, 0, cv.width, cv.height); S.firmaImg = ""; onChange(); } }));
+}
+
+function shrink(src, max, q) {
+  return new Promise((ok, no) => { const img = new Image(); img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", q)); if (src instanceof Blob) URL.revokeObjectURL(img.src); }; img.onerror = no; img.src = src instanceof Blob ? URL.createObjectURL(src) : src; });
+}
+const toBlob = async d => (await fetch(d)).blob();
+const linkFor = (id, i) => (BASE || "") + "#c-" + id + "-" + i;
+
+async function guardar(btn, res) {
+  res.replaceChildren();
+  const dest = S.dest.filter(p => p.n.trim());
+  if (!dest.length) { res.append(el("p", { class: "note err", text: tr("Añade al menos un destinatario con nombre.") })); return; }
+  btn.disabled = true; btn.textContent = tr("Guardando…");
+  const db = await claude.use("db"); const user = await claude.use("user");
+  if (!db) { btn.disabled = false; btn.textContent = tr("Guardar y crear los envíos"); res.append(el("div", { class: "res" }, el("p", { class: "note", text: tr("No pude guardar en línea desde aquí (hace falta abrir esta página con sesión iniciada). Puedes descargar cada carta como imagen y enviarla por WhatsApp o correo.") }), ...dest.map(p => el("div", { class: "lk" }, el("b", { text: p.n }), descargas(S, p))))); return; }
+  try {
+    const assets = await claude.use("assets");
+    const fotos = [];
+    for (const f of S.fotos) {
+      if (f.src.startsWith("/_blob/")) { fotos.push(f); continue; }
+      let u = null; if (assets) { try { const a = await assets.upload(await toBlob(f.src)); u = "/_blob/" + a.id } catch {} }
+      fotos.push({ src: u || await shrink(f.src, 640, .7), pie: f.pie || "" });
+    }
+    const id = rid(); const uid = user ? await user.id() : null;
+    const { dest: _d, ...cuerpo } = S;
+    await db.doc("cartas/" + id).set({ v: 1, creada: Date.now(), carta: { ...cuerpo, fotos, lang: LANG } });
+    for (let i = 0; i < dest.length; i++) await db.doc(`cartas/${id}/para/${i}`).set({ n: dest[i].n, nota: dest[i].nota || "" });
+    if (uid) { try { await db.doc(`data/users/${uid}/${id}`).set({ id, titulo: S.titulo || "Carta", creada: Date.now(), dest: dest.map(p => p.n) }) } catch {} }
+    pintarLinks(res, id, dest, { ...S, fotos });
+  } catch (e) {
+    res.append(el("p", { class: "note err", text: e && e.code === "quota_exceeded" ? tr("La carta es demasiado grande. Prueba con menos fotos.") : e && e.code === "invalid_argument" ? tr("No tienes permiso para guardar cartas aquí. Pide a quien te compartió la página que te dé acceso de colaborador.") : tr("No se pudo guardar. Inténtalo otra vez en un momento.") }));
+  }
+  btn.disabled = false; btn.textContent = tr("Guardar y crear los envíos");
+}
+function pintarLinks(res, id, dest, d) {
+  const box = el("div", { class: "res" }, el("h4", { text: tr("Tus envíos están listos") }), el("p", { class: "note", text: tr("Cada enlace abre el sobre o la postal con el nombre de esa persona. También puedes enviarla como imagen.") }));
+  dest.forEach((p, i) => {
+    const inp = el("input", { type: "text", readonly: "", "aria-label": tr("Enlace para ") + p.n }); inp.value = linkFor(id, i);
+    const cp = el("button", { class: "sec", text: tr("Copiar"), onclick: async () => { try { await navigator.clipboard.writeText(inp.value); cp.textContent = tr("Copiado ✓") } catch { inp.select(); cp.textContent = tr("Selecciona y copia") } setTimeout(() => cp.textContent = "Copiar", 2000); } });
+    box.append(el("div", { class: "lk" }, el("b", { text: p.n }), inp, cp, el("button", { class: "sec", text: "PDF", onclick: () => exportar(d, p, "pdf") }), el("button", { class: "sec", text: tr("Imagen"), onclick: () => exportar(d, p, "png") })));
+  });
+  res.replaceChildren(box); box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+/* —— exportar como PNG —— */
+
+/* —— exportar como imagen —— */
+let h2c;
+const loadH2C = () => h2c || (h2c = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"; s.onload = () => ok(window.html2canvas); s.onerror = no; document.head.append(s); }));
+let jsp;
+const loadJsPDF = () => jsp || (jsp = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = () => ok(window.jspdf.jsPDF); s.onerror = no; document.head.append(s); }));
+/* —— páginas 4:5 para móvil (1080×1350 al exportar) —— */
+const PS = { clasica: 18, Caveat: 27, maquina: 17 };
+function paginas(d, p, H = false) {
+  const off = $("#offscreen"); off.replaceChildren(); const out = [];
+  const acc = d.tema === "pino" ? PIN : d.tema === "nieve" ? "#1f3a5f" : BUR;
+  const page = (cls = "") => { const g = el("div", { class: (H ? "pg h " : "pg ") + cls }); font(g, d); g.style.setProperty("--ps", (PS[d.letra] || 19) + "px"); g.style.setProperty("--acc", acc); off.append(g); out.push(g); return g; };
+  const saludoTxt = d.conNombre === false ? (d.saludo || trL(d, "Queridos amigos")) : `${d.saludo || "Querida/o"} ${p?.n || "…"}`;
+  // portada
+  if (d.formato === "postal") {
+    const g = page("pg-cov"); g.append(portada(d));
+    if (p?.n) g.append(el("div", { class: "pg-para", style: `color:${d.portada === "noche" || d.portada === "pesebre" ? BEI : d.portada === "arbol" || d.portada === "acebo" ? PIN : BUR}`, text: trL(d, "Para ") + p.n }));
+    const b = page("pg-back");
+    const msg = el("div", { class: "pg-msg" }, el("span", { class: "s", text: saludoTxt + "," }), el("p", { text: d.postalTxt || "" }), p?.nota ? el("p", { text: p.nota }) : null, el("span", { class: "fi", text: d.firma || "" }), d.firmaImg && okSrc(d.firmaImg) ? el("img", { class: "firma-img", src: d.firmaImg, alt: "" }) : null);
+    const lines = el("div", { class: "pg-lines" }, el("span", { text: p?.n ? trL(d, "Para ") + p.n : "" }), el("span", { text: (d.lugar || "").split(",")[0] }), H ? el("span") : null);
+    const top = el("div", { class: "pg-top" }, el("span", { class: "ttl2", text: trL(d, "POSTAL · ") + year(d) }), el("div", { class: "pg-st" }, pmark(d), stamp(d)));
+    if (H) b.append(msg, el("div", { class: "pg-addr" }, top, lines)); else b.append(top, msg, lines);
+  } else {
+    const g = page("pg-env"); const ini = ((d.firma || "T").trim()[0] || "T").toUpperCase();
+    const t = document.createElement("template");
+    t.innerHTML = `<svg class="env-bg" viewBox="0 0 450 290" aria-hidden="true"><rect width="450" height="290" rx="6" fill="#efe2cc"/><path d="M0 290 L190 150 M450 290 L260 150" stroke="#d9c6a6" stroke-width="2" fill="none"/><path d="M0 0 H450 L225 168 Z" fill="#e6d6bb"/><path d="M0 0 L225 168 L450 0" stroke="#d3bf9d" stroke-width="2" fill="none"/></svg>`;
+    g.append(el("div", { class: "envx" }, t.content.firstChild, stamp(d, "st"), pmark(d), el("div", { class: "sello", text: ini }), el("span", { class: "nm", text: trL(d, "Para ") + (p?.n || trL(d, "ti")) })));
+  }
+  // carta: marcos que se llenan en orden (1 por página en vertical, 2 columnas en horizontal)
+  if (d.formato !== "postal" || hasLetter(d)) {
+    const blocks = [{ text: saludoTxt + ":" }];
+    const paras = t => (t || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+    paras(d.intro).forEach(t => blocks.push({ text: t }));
+    (usaBloques(d) ? d.bloques || [] : []).forEach(b => { if (b.t || b.x) blocks.push({ strong: b.t ? b.t + ".- " : "", text: b.x || "" }); });
+    paras(d.cierre).forEach(t => blocks.push({ text: t }));
+    if (p?.nota) blocks.push({ text: p.nota, cls: "pd" });
+    blocks.push({ text: d.firma || "", cls: "firma" });
+    if (d.firmaImg && okSrc(d.firmaImg)) blocks.push({ img: d.firmaImg });
+    if (d.contacto) blocks.push({ text: d.contacto, cls: "contacto" });
+    const mk = (b, txt, first) => b.img ? el("img", { class: "firma-img", src: b.img, alt: "" }) : el("p", { class: b.cls || "" }, first && b.strong ? el("strong", { text: b.strong }) : null, txt);
+    const frames = []; let fi = 0, inner;
+    const head = () => [el("div", { class: "gar" }, flEl("sprig", "fl"), flEl("ornament2", "fl"), flEl("star", "fl"), flEl("ornament", "fl"), flEl("bow", "fl")), el("h2", { class: "ttl", style: `color:${acc}`, text: d.titulo || "" }), el("p", { class: "lug", text: d.lugar || "" })];
+    const newPage = first => { const g = page("pg-letter" + (d.tema === "nieve" ? " nieve" : "")); const cols = H ? [el("div", { class: "pg-in c1" }), el("div", { class: "pg-in c2" })] : [el("div", { class: "pg-in" })]; if (first) cols[0].append(...head()); g.append(...cols); frames.push(...cols); };
+    const next = () => { fi++; if (fi >= frames.length) newPage(false); inner = frames[fi]; };
+    newPage(true); inner = frames[0];
+    { const l = capaStickers(d, "carta"); if (l) out[out.length - 1].append(l); }
+    const fits = () => inner.scrollHeight <= inner.clientHeight + 1;
+    for (const b of blocks) {
+      if (b.img) { const im = mk(b); inner.append(im); if (!fits()) { im.remove(); next(); inner.append(mk(b)); } continue; }
+      let words = b.text.split(/(\s+)/), first = true;
+      while (words.length) {
+        const e = mk(b, words.join(""), first); inner.append(e);
+        if (fits()) break;
+        e.remove();
+        let lo = 0, hi = words.length;
+        while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); const t = mk(b, words.slice(0, mid).join("") + "…", first); inner.append(t); const ok = fits(); t.remove(); if (ok) lo = mid; else hi = mid - 1; }
+        if (lo < 6 && inner.children.length) { next(); continue; }
+        if (lo === 0) { inner.append(mk(b, words.join(""), first)); break; }
+        inner.append(mk(b, words.slice(0, lo).join("").trimEnd() + "…", first));
+        words = words.slice(lo); while (words.length && !words[0].trim()) words.shift();
+        first = false; next();
+      }
+    }
+    // marco final vacío en horizontal: un detalle en vez de un hueco
+    if (H && frames[frames.length - 1].children.length === 0) frames[frames.length - 1].append(el("div", { class: "pg-end" }, flEl("holly", "fl"), flEl("star", "fl"), flEl("bow", "fl")));
+  }
+  // fotos: una por página en vertical; en horizontal, de dos en dos
+  const fotos = (d.fotos || []).map(fx).filter(f => f && okSrc(f.src));
+  const per = H ? 2 : 1;
+  for (let i = 0; i < fotos.length; i += per) {
+    const set = fotos.slice(i, i + per);
+    const g = page("pg-photo" + (set.length === 1 ? " solo" : ""));
+    set.forEach((f, k) => g.append(el("figure", { class: k % 2 ? "r" : "l" }, el("div", { class: "ph", style: "" }, el("img", { src: f.src, alt: f.pie || "" })), f.pie ? el("figcaption", { text: f.pie }) : null)));
+    g.append(el("div", { class: "pg-orn" }, flEl("star", "fl"), flEl("sprig", "fl"), flEl("star", "fl")));
+  }
+  return out;
+}
+async function pintar(d, p, H = false) {
+  const H2 = await loadH2C(); await document.fonts.ready;
+  const pages = paginas(d, p, H); const off = $("#offscreen");
+  await Promise.all([...off.querySelectorAll("img")].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+  const xs = new XMLSerializer();
+  off.querySelectorAll("svg").forEach(g => { const r = g.getBoundingClientRect(); if (!r.width || !r.height) return; g.setAttribute("width", r.width); g.setAttribute("height", r.height); const im = new Image(); im.width = r.width; im.height = r.height; im.className = g.getAttribute("class") || ""; im.style.cssText = g.style.cssText; im.style.width = r.width + "px"; im.style.height = r.height + "px"; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xs.serializeToString(g)); g.replaceWith(im); });
+  await Promise.all([...off.querySelectorAll("img")].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+  const cvs = []; for (const g of pages) cvs.push(await H2(g, { scale: 2, backgroundColor: null, useCORS: true }));
+  off.replaceChildren(); return cvs;
+}
+async function aPDF(cvs) {
+  const J = await loadJsPDF(); const W = 600, Hh = 400; const doc = new J({ unit: "pt", format: [W, Hh], orientation: "landscape" });
+  cvs.forEach((cv, i) => { if (i) doc.addPage([W, Hh]); doc.addImage(cv.toDataURL("image/jpeg", .9), "JPEG", 0, 0, W, Hh); });
+  return doc.output("blob");
+}
+async function exportar(d, p, fmt = "png") {
+  const ov = el("div", { class: "overlay" }, el("div", {}, el("p", { text: tr(fmt === "pdf" ? "Preparando el PDF…" : "Preparando las imágenes…") }))); document.body.append(ov);
+  const urls = [];
+  const close = el("button", { class: "sec", text: tr("Cerrar"), onclick: () => { ov.remove(); urls.forEach(u => URL.revokeObjectURL(u)); } });
+  try {
+    const cvs = await pintar(d, p, fmt === "pdf");
+    const blobs = await Promise.all(cvs.map(cv => new Promise(r => cv.toBlob(r, "image/jpeg", .92))));
+    const base = `${d.formato === "postal" ? (LANG === "en" ? "postcard" : "postal") : (LANG === "en" ? "letter" : "carta")}-${(p?.n || "navidad").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w]+/g, "-").toLowerCase()}`;
+    const dl = await claude.use("downloads");
+    const strip = el("div", { class: "strip" }, ...blobs.map((b, i) => { const u = URL.createObjectURL(b); urls.push(u); return el("img", { src: u, alt: `${i + 1} / ${blobs.length}` }); }));
+    const msg = el("p", { style: "margin:0;max-width:44ch", text: tr(fmt === "pdf" ? "Un PDF horizontal, como una postal. Adjúntalo en un correo o envíalo por WhatsApp." : "Se guardan como imágenes separadas: envíalas juntas por WhatsApp y llegan como un álbum.") });
+    let act;
+    if (!dl) act = el("p", { text: tr(fmt === "pdf" ? "Para descargar el PDF, abre esta página en el navegador." : "Mantén pulsada cada imagen para guardarla.") });
+    else if (fmt === "pdf") { const pdf = await aPDF(cvs); act = el("button", { class: "cta", text: tr("Guardar PDF"), onclick: async e => { try { await dl.save({ filename: base + ".pdf", data: pdf }); e.target.textContent = tr("Guardado ✓"); volar(e.target) } catch (er) { e.target.textContent = er && er.code === "declined" ? tr("Cancelado") : tr("No se pudo guardar. Inténtalo otra vez en un momento.") } } }); }
+    else { let n = 0; act = el("button", { class: "cta", text: tr("Guardar imagen") + ` 1 / ${blobs.length}`, onclick: async e => { if (n >= blobs.length) return; try { await dl.save({ filename: `${base}-${n + 1}.jpg`, data: blobs[n] }); n++; if (n >= blobs.length) volar(e.target); e.target.textContent = n < blobs.length ? tr("Guardar imagen") + ` ${n + 1} / ${blobs.length}` : tr("Guardadas ✓") } catch (er) { e.target.textContent = er && er.code === "declined" ? tr("Cancelado") : tr("En móvil: mantén pulsada la imagen") } } }); }
+    ov.replaceChildren(el("div", { class: "ovbox" }, strip, msg, act, close));
+  } catch { ov.replaceChildren(el("div", {}, el("p", { text: tr("No se pudo crear el archivo.") }), close)); }
+}
+const descargas = (d, p, style = "") => el("div", { class: "dls" }, el("button", { class: "sec", style, text: "PDF", onclick: () => exportar(d, p, "pdf") }), el("button", { class: "sec", style, text: tr("Imágenes"), onclick: () => exportar(d, p, "png") }), el("button", { class: "sec", style, text: tr("Video"), onclick: () => exportarVideo(d, p) }));
+
+/* —— vista del destinatario —— */
+function nieve() { const s = el("div", { class: "snow", "aria-hidden": "true" }); for (let i = 0; i < 28; i++) s.append(el("i", { style: `left:${Math.random() * 100}%;--z:${2 + Math.random() * 4}px;--t:${9 + Math.random() * 10}s;--w:-${Math.random() * 18}s;--dx:${(Math.random() - .5) * 120}px` })); return s; }
+async function recibir(id, i) {
+  $("#hdr").hidden = true;
+  const v = $("#view"); const w = el("div", { class: "recv" }); const msg = el("p", { class: "hint2", text: tr("Tu correo está llegando…") }); w.append(nieve(), msg); v.replaceChildren(w);
+  const put = (...n) => { w.replaceChildren(w.querySelector(".snow"), ...n); };
+  const db = await claude.use("db");
+  const fail = t => put(el("p", { class: "hint2", text: t }), el("a", { href: "#escribir", style: "color:#fff", text: tr("Ir a Tinta") }));
+  if (!db) return fail(tr("Para abrir esta carta, entra con tu cuenta de Claude."));
+  const tm = setTimeout(() => fail(tr("La carta tarda en llegar. Revisa tu conexión y vuelve a abrir el enlace.")), 10000);
+  try {
+    const [a, b] = await Promise.all([db.doc("cartas/" + id).get(), i != null ? db.doc(`cartas/${id}/para/${i}`).get() : null]);
+    clearTimeout(tm);
+    if (!a.exists) return fail(tr("Esta carta ya no existe o el enlace está incompleto."));
+    const d = norm(a.data().carta || {}); const p = b && b.exists ? b.data() : null;
+    const foot = () => el("div", { class: "foot" }, el("p", { style: "margin:0", text: tr("Guárdala para compartirla por correo o WhatsApp:") }), descargas(d, p || {}, "background:#fbf6ec;color:#43181f"), el("p", { style: "margin:8px 0 0", text: tr("¿Tú también quieres agradecer tu año a alguien?") }), el("a", { href: "#inicio", text: tr("Conoce Tinta y escribe la tuya") }));
+    if (d.formato === "postal") {
+      const hint = el("p", { class: "hint2", text: tr("Toca la postal para darle la vuelta") });
+      const more = el("div", { style: "display:grid;gap:24px;justify-items:center;width:100%" });
+      let shown = false;
+      const pc = postal(d, p, flipped => { hint.textContent = flipped ? tr("Tócala otra vez para ver el frente") : tr("Toca la postal para darle la vuelta"); if (flipped && !shown) { shown = true; if (hasLetter(d)) { const btn = el("button", { class: "cta sube", text: tr("Leer la carta completa"), onclick: () => { btn.remove(); const c = carta(d, p); c.classList.add("sube"); more.prepend(c); c.scrollIntoView({ behavior: "smooth", block: "start" }); } }); more.append(btn); } more.append(foot()); } });
+      pc.classList.add("llega"); put(pc, hint, more);
+    } else {
+      const s = sobre(d, p, () => { const c = carta(d, p); c.classList.add("sube"); put(c, foot()); });
+      s.classList.add("llega"); put(s, el("p", { class: "hint2", text: tr("Toca el sobre para abrirlo") }));
+    }
+  } catch { clearTimeout(tm); fail(tr("No se pudo abrir la carta ahora. Inténtalo en un momento.")); }
+}
+async function misCartas() {
+  const v = $("#view"); const m = el("main", {}, el("div", { class: "lista" }, el("p", { class: "note", text: tr("Cargando…") }))); v.replaceChildren(m); const L = m.firstChild;
+  const db = await claude.use("db"); const user = await claude.use("user"); const uid = user ? await user.id() : null;
+  if (!db || !uid) { L.replaceChildren(el("p", { class: "note", text: tr("Inicia sesión para ver las cartas que has enviado.") })); return; }
+  try {
+    const q = await db.collection("data/users/" + uid).orderBy("creada", "desc").limit(100).get();
+    if (q.empty) { L.replaceChildren(el("p", { class: "note", text: tr("Aún no has enviado ninguna carta.") }), el("a", { href: "#escribir", class: "cta", style: "display:inline-grid;place-items:center;text-decoration:none;width:max-content", text: tr("Escribir la primera") })); return; }
+    L.replaceChildren(...q.docs.map(s => { const r = s.data(); const box = el("div", { class: "res" }, el("h4", { text: r.titulo || "Carta" }), el("p", { class: "note", text: new Date(r.creada).toLocaleDateString(LANG, { day: "numeric", month: "long", year: "numeric" }) }));
+      (r.dest || []).forEach((n, i) => { const inp = el("input", { type: "text", readonly: "", "aria-label": tr("Enlace para ") + n }); inp.value = linkFor(String(r.id), i); const cp = el("button", { class: "sec", text: tr("Copiar"), onclick: async () => { try { await navigator.clipboard.writeText(inp.value); cp.textContent = tr("Copiado ✓") } catch { inp.select() } } }); box.append(el("div", { class: "lk" }, el("b", { text: n }), inp, cp, el("a", { class: "sec", href: "#c-" + r.id + "-" + i, style: "display:grid;place-items:center;text-decoration:none", text: tr("Ver") }))); });
+      box.append(el("button", { class: "sec", text: tr("Usar como base para una nueva"), onclick: async () => { const a = await db.doc("cartas/" + r.id).get(); if (a.exists) { S = norm({ ...a.data().carta, dest: [{ n: "", nota: "" }] }); persist(); location.hash = "escribir"; } } }));
+      return box; }));
+  } catch { L.replaceChildren(el("p", { class: "note", text: tr("No se pudieron cargar tus cartas.") })); }
+}
+
+
+/* —— video corto: el sobre se abre (MP4 si el navegador puede) —— */
+async function paginaCanvas(d, p) {
+  const H2 = await loadH2C(); await document.fonts.ready;
+  const pages = paginas(d, p, false); const idx = d.formato === "postal" ? 0 : Math.min(1, pages.length - 1);
+  pages.forEach((g, i) => { if (i !== idx) g.remove(); });
+  const off = $("#offscreen"), g = pages[idx];
+  const xs = new XMLSerializer();
+  off.querySelectorAll("svg").forEach(s => { const r = s.getBoundingClientRect(); if (!r.width || !r.height) return; s.setAttribute("width", r.width); s.setAttribute("height", r.height); const im = new Image(); im.width = r.width; im.height = r.height; im.className = s.getAttribute("class") || ""; im.style.cssText = s.style.cssText; im.style.width = r.width + "px"; im.style.height = r.height + "px"; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xs.serializeToString(s)); s.replaceWith(im); });
+  await Promise.all([...off.querySelectorAll("img")].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+  const cv = await H2(g, { scale: 2, backgroundColor: null, useCORS: true }); off.replaceChildren(); return cv;
+}
+async function hacerVideo(d, p) {
+  const card = await paginaCanvas(d, p);
+  await document.fonts.load('80px "Pinyon Script"').catch(() => {});
+  const W = 1080, Hh = 1350, c = document.createElement("canvas"); c.width = W; c.height = Hh; const x = c.getContext("2d");
+  const pat = new Image(); pat.src = getComputedStyle(document.documentElement).getPropertyValue("--pat").trim().replace(/^url\("?|"?\)$/g, ""); await new Promise(r => { pat.onload = pat.onerror = r; });
+  let patFill = null; try { patFill = x.createPattern(pat, "repeat"); } catch {}
+  const acc = d.tema === "pino" ? PIN : d.tema === "nieve" ? "#1f3a5f" : BUR;
+  const ini = ((d.firma || "T").trim()[0] || "T").toUpperCase(), name = trL(d, "Para ") + (p?.n || trL(d, "ti"));
+  const ew = 860, eh = 555, ex = (W - ew) / 2;
+  const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3), io = t => t < 0 ? 0 : t > 1 ? 1 : t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const cw0 = ew - 90, ch0 = cw0 * card.height / card.width;
+  const T = 7.2;
+  const rob = new Image(); rob.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(robinSVG("r").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="276" height="220" ')); await new Promise(r => { rob.onload = rob.onerror = r; });
+  function frame(t) {
+    x.fillStyle = "#5c1220"; x.fillRect(0, 0, W, Hh);
+    if (patFill) { x.save(); x.globalAlpha = 1; x.scale(1.4, 1.4); x.fillStyle = patFill; x.fillRect(0, 0, W, Hh); x.restore(); }
+    const drop = ease(t / .9), ey = 520 + (1 - drop) * -140, fade = 1 - io((t - 4.2) / .8);
+    const open = io((t - 1.6) / .9), rise = io((t - 2.5) / 1.5), grow = io((t - 4.2) / 1.1);
+    // carta saliendo
+    const cw = cw0 + (W * .84 - cw0) * grow, chh = cw * card.height / card.width;
+    const cyIn = ey + 30, cyOut = ey - ch0 * .78, cyFin = (Hh - chh) / 2;
+    const cy = grow > 0 ? cyOut + (cyFin - cyOut) * grow : cyIn + (cyOut - cyIn) * rise;
+    x.globalAlpha = drop * (grow > 0 ? 1 : 1);
+    // espalda del sobre
+    x.save(); x.globalAlpha = drop * fade; x.fillStyle = "#e6d6bb"; rr(ex, ey, ew, eh, 10); x.fill(); x.restore();
+    // solapa abierta (detrás de la carta)
+    if (open > .5) { x.save(); x.globalAlpha = drop * fade; x.fillStyle = "#e1cfb0"; x.beginPath(); x.moveTo(ex, ey); x.lineTo(ex + ew, ey); x.lineTo(ex + ew / 2, ey - eh * .58 * (open - .5) * 2); x.closePath(); x.fill(); x.restore(); }
+    // carta
+    if (rise > 0 || grow > 0) { x.save(); if (grow <= 0) { x.beginPath(); x.rect(0, 0, W, ey + eh - 6); x.clip(); } x.globalAlpha = 1; x.shadowColor = "#0007"; x.shadowBlur = 40 * (grow + .3); x.shadowOffsetY = 18; x.drawImage(card, (W - cw) / 2, cy, cw, chh); x.restore(); }
+    // bolsillo delantero
+    x.save(); x.globalAlpha = drop * fade; x.fillStyle = "#efe2cc"; x.beginPath(); x.moveTo(ex, ey + eh * .36); x.lineTo(ex + ew / 2, ey + eh * .6); x.lineTo(ex + ew, ey + eh * .36); x.lineTo(ex + ew, ey + eh); x.lineTo(ex, ey + eh); x.closePath(); x.fill();
+    x.strokeStyle = "#d3bf9d"; x.lineWidth = 2; x.beginPath(); x.moveTo(ex, ey + eh * .36); x.lineTo(ex + ew / 2, ey + eh * .6); x.lineTo(ex + ew, ey + eh * .36); x.stroke();
+    x.fillStyle = acc; x.font = '400 74px "Pinyon Script", cursive'; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillText(name, W / 2, ey + eh - 70, ew - 80);
+    // sello postal
+    x.fillStyle = "#fffaf1"; x.fillRect(ex + ew - 150, ey + eh * .62, 110, 130); x.fillStyle = acc; x.fillRect(ex + ew - 140, ey + eh * .62 + 10, 90, 110);
+    x.fillStyle = BEI; x.font = '400 34px "Pinyon Script", cursive'; x.fillText(year(d), ex + ew - 95, ey + eh * .62 + 100);
+    x.restore();
+    // solapa cerrada (delante) + lacre
+    if (open <= .5) { const k = 1 - open * 2; x.save(); x.globalAlpha = drop * fade; x.fillStyle = "#e1cfb0"; x.beginPath(); x.moveTo(ex, ey); x.lineTo(ex + ew, ey); x.lineTo(ex + ew / 2, ey + eh * .58 * k); x.closePath(); x.fill(); x.strokeStyle = "#d3bf9d"; x.stroke();
+      const sa = 1 - io((t - 1.2) / .4); if (sa > 0) { x.globalAlpha = drop * sa; const gx = ex + ew / 2, gy = ey + eh * .58; const gr = x.createRadialGradient(gx - 14, gy - 14, 6, gx, gy, 62); gr.addColorStop(0, "#a8394a"); gr.addColorStop(1, "#5c1220"); x.fillStyle = gr; x.beginPath(); x.arc(gx, gy, 58, 0, 7); x.fill(); x.fillStyle = "#f0c9cf"; x.font = '400 60px "Pinyon Script", cursive'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(ini, gx, gy + 4); }
+      x.restore(); }
+    // el petirrojo trae el sobre y se va
+    if (t < 2.6 && rob.complete && rob.naturalWidth) { const leave = Math.max(0, t - 1.0), rx = W / 2 + 170 + leave * leave * 420, ry = ey - 190 - leave * leave * 380 + (t < 1 ? (1 - drop) * -140 : 0), fl = 1 + Math.sin(t * 22) * .08; x.save(); x.globalAlpha = Math.min(1, t * 3) * (1 - io((t - 2.1) / .5)); x.translate(rx, ry); x.scale(1, fl); x.drawImage(rob, -138, -110, 276, 220); x.restore(); }
+    // destellos al final
+    if (grow > .6) { x.save(); x.globalAlpha = (grow - .6) * 2.5 * .8; x.fillStyle = GOL; for (let i = 0; i < 14; i++) { const a = i * 2.4 + t * .6, r = 470 + (i % 3) * 40, sx = W / 2 + Math.cos(a) * r * .9, sy = Hh / 2 + Math.sin(a) * r * 1.1, s = 5 + (i % 4) * 2; x.beginPath(); x.moveTo(sx, sy - s * 2); x.lineTo(sx + s * .5, sy - s * .5); x.lineTo(sx + s * 2, sy); x.lineTo(sx + s * .5, sy + s * .5); x.lineTo(sx, sy + s * 2); x.lineTo(sx - s * .5, sy + s * .5); x.lineTo(sx - s * 2, sy); x.lineTo(sx - s * .5, sy - s * .5); x.fill(); } x.restore(); }
+  }
+  function rr(a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  const types = ["video/mp4;codecs=avc1.42E01E", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+  const mime = typeof MediaRecorder !== "undefined" ? types.find(m => MediaRecorder.isTypeSupported(m)) : null;
+  if (!mime || !c.captureStream) throw new Error("novideo");
+  const rec = new MediaRecorder(c.captureStream(30), { mimeType: mime, videoBitsPerSecond: 6e6 }); const chunks = [];
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  frame(0); rec.start(250);
+  const t0 = performance.now();
+  await new Promise(res => { const tick = () => { const t = (performance.now() - t0) / 1000; frame(Math.min(t, T)); if (t < T) requestAnimationFrame(tick); else res(); }; requestAnimationFrame(tick); });
+  rec.stop(); await done;
+  return { blob: new Blob(chunks, { type: mime.split(";")[0] }), ext: mime.includes("mp4") ? "mp4" : "webm" };
+}
+async function exportarVideo(d, p) {
+  const ov = el("div", { class: "overlay" }, el("div", {}, el("p", { text: tr("Grabando el video… (unos 8 segundos)") }))); document.body.append(ov);
+  const close = el("button", { class: "sec", text: tr("Cerrar"), onclick: () => ov.remove() });
+  try {
+    const { blob, ext } = await hacerVideo(d, p);
+    const url = URL.createObjectURL(blob);
+    const base = `${LANG === "en" ? "video" : "video"}-${(p?.n || "navidad").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w]+/g, "-").toLowerCase()}`;
+    const dl = await claude.use("downloads");
+    const vid = el("video", { src: url, controls: "", autoplay: "", loop: "", muted: "", playsinline: "", class: "vprev" }); vid.muted = true;
+    ov.replaceChildren(el("div", { class: "ovbox" }, vid,
+      el("p", { style: "margin:0;max-width:44ch", text: ext === "mp4" ? tr("Un video corto del sobre abriéndose. Envíalo por WhatsApp junto con el PDF.") : tr("Este navegador solo graba en WebM, que WhatsApp no siempre abre. Para MP4, usa Chrome o Safari actualizados.") }),
+      dl ? el("button", { class: "cta", text: tr("Guardar video"), onclick: async e => { try { await dl.save({ filename: `${base}.${ext}`, data: blob }); e.target.textContent = tr("Guardado ✓"); volar(e.target) } catch (er) { e.target.textContent = er && er.code === "declined" ? tr("Cancelado") : tr("No se pudo guardar. Inténtalo otra vez en un momento.") } } }) : el("p", { text: tr("Mantén pulsado el video para guardarlo.") }), close));
+  } catch { ov.replaceChildren(el("div", {}, el("p", { text: tr("Este navegador no puede grabar video. Prueba con Chrome o Safari actualizados.") }), close)); }
+}
+
+/* ilustración del escritorio: la carta, la pluma, la vela */
+function deskIll() {
+  const lines = [148, 176, 204, 232, 260, 288, 316, 344, 372].map((y, i) => { const len = [5, 6, 5, 6, 4, 6, 5, 3, 4][i]; let d = `M178 ${y}`; for (let k = 0; k < len; k++) d += ` q${10 + (k % 2) * 4} ${k % 2 ? 5 : -6} ${22 + (k % 3) * 6} 0`; return `<path d="${d}" ${i === 8 ? 'class="write"' : ""}/>`; }).join("");
+  const t = document.createElement("template");
+  t.innerHTML = `<svg class="desk-ill" viewBox="0 0 600 520" role="img" aria-label="${tr("Una carta a medio escribir, una pluma, una vela y un sobre lacrado")}">
+<defs><filter id="gq" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="t"/><feColorMatrix in="t" values="0 0 0 0 .25  0 0 0 0 .12  0 0 0 0 .1  0 0 0 .16 0" result="c"/><feComposite in="c" in2="SourceGraphic" operator="in" result="m"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="m"/></feMerge></filter>
+<radialGradient id="glow"><stop offset="0" stop-color="#f6c96b" stop-opacity=".55"/><stop offset="1" stop-color="#f6c96b" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="310" cy="478" rx="262" ry="24" fill="#000" opacity=".22"/>
+<circle class="glow" cx="92" cy="262" r="82" fill="url(#glow)"/>
+<g filter="url(#gq)"><g filter="url(#gr)">
+<rect x="112" y="78" width="300" height="372" rx="4" fill="#e9dcc3" transform="rotate(-9 262 264)"/>
+<g transform="rotate(3 320 260)"><rect x="152" y="62" width="310" height="388" rx="4" fill="#fbf6ec"/>
+<text x="178" y="118" font-family="Pinyon Script, cursive" font-size="36" fill="#7a1f2d">${LANG === "en" ? "Dear friends," : "Queridos amigos,"}</text>
+<g fill="none" stroke="#5c1220" stroke-width="2.2" stroke-linecap="round" opacity=".62">${lines}</g></g>
+<g transform="rotate(-7 470 402)"><rect x="352" y="334" width="228" height="146" rx="5" fill="#e6d6bb"/><path d="M352 334 L466 410 L580 334Z" fill="#dcc8a6"/><path d="M352 480 L446 404 M580 480 L486 404" stroke="#d3bf9d" stroke-width="2"/>
+<rect x="538" y="344" width="32" height="38" fill="#fffaf1"/><rect x="541" y="347" width="26" height="32" fill="#7a1f2d"/>
+<circle cx="466" cy="410" r="22" fill="#8e1b2b"/><circle cx="466" cy="410" r="16" fill="none" stroke="#6d1220" stroke-width="2"/><text x="466" y="419" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="26" fill="#f0c9cf">T</text></g>
+<g transform="rotate(-32 330 330)"><rect x="196" y="320" width="214" height="20" rx="10" fill="#5c1220"/><rect x="214" y="321" width="36" height="18" rx="4" fill="#7a1f2d"/><rect x="330" y="320" width="14" height="20" fill="#c49a3c"/><path d="M410 320 L452 330 L410 340Z" fill="#c49a3c"/><path d="M412 330 L450 330" stroke="#6b4a1f" stroke-width="1.4"/></g>
+<rect x="58" y="292" width="56" height="150" rx="7" fill="#f3e9d8"/><path d="M58 300 q6 18 0 30 M114 298 q-5 24 0 40" stroke="#e3d5bd" stroke-width="5" fill="none"/>
+<ellipse cx="86" cy="442" rx="46" ry="10" fill="#c49a3c"/><path d="M86 292v-12" stroke="#3b2226" stroke-width="3"/>
+<path class="flame" d="M86 236 c14 16 14 32 0 44 c-14 -12 -14 -28 0 -44z" fill="#f2b84b"/><path class="flame" d="M86 254 c6 8 6 16 0 22 c-6 -6 -6 -14 0 -22z" fill="#fff3c8"/>
+<g transform="translate(20 418)"><path d="M40 30 c-18 -4 -30 -20 -46 -16 8 6 2 14 12 18 8 4 18 -4 34 -2z" fill="#2f5240"/><path d="M48 30 c18 -6 26 -24 44 -22 -8 6 -2 16 -12 20 -8 4 -18 -2 -32 2z" fill="#264535"/><circle cx="40" cy="34" r="7" fill="#a8263a"/><circle cx="52" cy="36" r="7" fill="#8e1b2b"/><circle cx="46" cy="25" r="7" fill="#b8333f"/></g>
+</g></g><g class="pio-hero" transform="translate(378 -22) scale(1.22)">${robinG(true)}</g></svg>`;
+  return t.content.firstChild;
+}
+const sealMark = () => el("span", { class: "seal", "aria-hidden": "true", text: "T" });
+
+/* —— portada: la historia —— */
+let io;
+function inicio() {
+  $("#hdr").hidden = true;
+  const v = $("#view");
+  const demo = { ...curSample(), portada: "bolas", lang: LANG };
+  const hero = el("section", { class: "hero" }, nieve(),
+    el("div", { class: "htxt" }, el("div", { class: "hbrand" }, el("h1", { text: tr("Tinta") })), el("h2", { text: tr("Cartas de fin de año para las personas que hicieron mejor tu año.") }),
+      el("p", { text: tr("Escribe una sola carta, personalízala para cada quien y envíala como postal, con la carta completa al dorso.") }),
+      el("div", { class: "btns" }, el("a", { class: "cta lt", href: "#escribir", text: tr("Escribir mi carta") }), el("a", { class: "ghost", href: "#historia", text: tr("Conocer la historia") }))),
+    el("div", { class: "hill stamps" }, el("div", { class: "scard s2" }, el("div", { class: "si port" }, portada({ ...demo, portada: "noche", portadaTxt: tr("Feliz Navidad") }))), el("div", { class: "scard s1" }, el("div", { class: "si port" }, portada({ ...demo, portada: "bolas" }))), robinEl("robin hrob", true), el("div", { class: "hstk k2" }, stkEl("star")), el("div", { class: "hstk k3" }, stkEl("cane"))));
+  const scan1 = el("figure", { class: "scan rv" }, el("div", { class: "sheet carta12", "aria-label": tr("Fragmento de la carta de Navidad de 2012") }, el("p", { class: "c12d", text: "Lima, diciembre del 2012" }), el("p", { text: "Queridos amigos:" }), el("p", { text: "¡FELIZ NAVIDAD! Este año ha pasado realmente rápido, y nuevamente nos encontramos envueltos en la mágica Navidad…" })), el("figcaption", { text: tr("El comienzo de la carta de Navidad de 2012.") }));
+  const scan2 = el("figure", { class: "scan zoom rv" }, el("div", { class: "sheet carta12", "aria-label": tr("Fragmento de la carta de 2012: un párrafo para cada hijo") }, el("p", {}, el("b", { text: "Felipe.- " }), "Está por cumplir los 25 años…"), el("p", {}, el("b", { text: "Lucía.- " }), "¡Ya es profesional! Se acaba de graduar…"), el("p", {}, el("b", { text: "Rafaela.- " }), "Con 12 años, ya está grande…")), el("figcaption", { text: tr("Un párrafo para cada uno de nosotros.") }));
+  /* paso a paso: pantallas de móvil */
+  const mini = (k, extra = {}) => { const m = el("div", { class: "mn" }); const c = portada({ ...demo, portada: k, ...extra }); c.querySelector(".yr")?.remove(); m.append(c); return m; };
+  const lines = n => el("div", { class: "ln" }, ...Array.from({ length: n }, (_, i) => el("i", { style: `width:${[92, 100, 78, 96, 64][i % 5]}%` })));
+  const phone = (n, t, x, ...scr) => el("figure", { class: "paso rv" }, el("div", { class: "phone" }, el("div", { class: "scr" }, ...scr)), el("figcaption", {}, el("span", { class: "nn", text: String(n) }), el("b", { text: t }), el("span", { text: x })));
+  const sd = curSample();
+  const pasos = el("div", { class: "pasos" },
+    phone(1, tr("Cuenta el año"), tr("Lo que vivió la familia y un párrafo para cada uno."),
+      el("span", { class: "sh", text: tr("La carta") }), el("span", { class: "lb", text: tr("Lo que fue este año para la familia") }), el("div", { class: "fld" }, lines(4)),
+      el("span", { class: "sh", text: tr("El año de cada uno") }),
+      ...sd.bloques.slice(0, 2).map((b, i) => el("div", { class: "fld" }, el("b", { text: b.t }), lines(i ? 1 : 2), i ? el("i", { class: "caret" }) : null))),
+    phone(2, tr("Elige la portada"), tr("Bolas, Árbol, Acebo, Noche, Pesebre o tu propia foto."),
+      el("span", { class: "sh", text: tr("La postal") }),
+      el("div", { class: "g2" }, ...["bolas", "arbol", "noche", "acebo"].map((k, i) => el("div", { class: "tile" + (i ? "" : " on") }, mini(k), el("span", { text: tr(PORTADAS[k]) }))))),
+    phone(3, tr("Para cada persona"), tr("Su nombre en el sobre y, si quieres, una nota solo para ella."),
+      el("span", { class: "sh", text: tr("¿A quién se la envías?") }),
+      ...sd.dest.map(d => el("div", { class: "fld" }, el("b", { text: d.n }), d.nota ? el("span", { class: "nt", text: d.nota }) : lines(1))),
+      el("div", { class: "fld dash", text: tr("+ Añadir destinatario") })),
+    phone(4, tr("Descárgala"), tr("En PDF, en imágenes o como un video corto del sobre abriéndose."),
+      el("span", { class: "sh", text: tr("Descargar y enviar") }),
+      ...sd.dest.map(d => el("div", { class: "fld row" }, el("b", { text: d.n }), el("div", { class: "bt" }, el("span", { text: "PDF" }), el("span", { text: tr("Video") })))),
+      el("div", { class: "pgs" }, mini("bolas"), el("div", { class: "mn bk" }, lines(3)), el("div", { class: "mn bk" }, lines(4)))),
+    phone(5, tr("Y llega"), tr("Por correo o WhatsApp, a quienes hicieron mejor tu año."),
+      el("div", { class: "chat" }, el("span", { class: "who", text: sd.dest[1].n })),
+      el("div", { class: "msg" }, mini("bolas"), el("span", { class: "fn", text: `${LANG === "en" ? "postcard" : "postal"}-${LANG === "en" ? "aunt-rose" : "tia-rosa"}.pdf` }), el("span", { class: "fs", text: "PDF · 4 " + tr("págs.") })),
+      el("div", { class: "msg txt", text: tr("¡Feliz Navidad! Esta es nuestra carta de este año.") }), el("span", { class: "ok", text: "✓✓" })));
+  const step = (n, t, x, c) => el("div", { class: "step rv" }, ddEl(n, c), el("b", { text: t }), el("p", { text: x }));
+  const madre = sobre({ ...demo, tema: "borgona" }, { n: tr("mamá") }); madre.setAttribute("tabindex", "-1"); madre.setAttribute("aria-hidden", "true");
+  const story = el("div", { class: "story", id: "historia" },
+    el("section", { class: "ch" },
+      el("div", { class: "rv" }, el("span", { class: "yr0", text: tr("HACE TREINTA AÑOS") }), el("h3", { text: tr("Una carta, cada Navidad") }),
+        el("p", { text: tr("Hace treinta años, mi mamá empezó una tradición.") }),
+        el("p", { text: tr("Cada diciembre se sentaba a escribir una carta para mandar a todas las personas que habían sido parte de la vida de nuestra familia en ese año.") }),
+        el("p", { text: tr("No era una tarjeta con una frase impresa. Era una carta de verdad, que contaba el año.") })), scan1),
+    el("section", { class: "ch rev" },
+      el("div", { class: "rv" }, el("span", { class: "yr0", text: tr("EL AÑO DE CADA UNO") }), el("h3", { text: tr("Un párrafo para cada hijo") }),
+        el("p", { text: tr("Primero, lo que había sido el año para la familia. Después, un párrafo para cada uno de nosotros: lo que estudiamos, lo que logramos, en qué andábamos.") }),
+        el("p", { text: tr("Sin darnos cuenta, esas cartas se fueron convirtiendo en nuestra historia, contada cada diciembre.") })), scan2),
+    el("section", { class: "pausa rv" }, flEl("candle", "fl"), el("span", { class: "yr0", text: tr("HACE DIEZ AÑOS") }), el("h3", { text: tr("Y un día, dejó de escribirla.") }),
+      el("p", { text: tr("A veces, la vida nos hace correr.") }),
+      el("p", { text: tr("Los años se acumulan, los días parecen quedarse cortos y, casi sin darnos cuenta, aquello que antes era un ritual empieza a parecer prescindible.") }),
+      el("p", { text: tr("Hace diez años, mi mamá dejó de escribir aquella carta. Pensó que ya no hacía falta. Que quizás había dejado de ser necesaria.") }),
+      el("p", { text: tr("Y así, simplemente, dejó de hacerlo.") }),
+      el("p", { class: "q", text: tr("¿Cuántas cosas se van quedando atrás de esa manera?") })),
+    el("section", { class: "ch" },
+      el("div", { class: "rv" }, el("span", { class: "yr0", text: tr("VOLVER A LA TINTA") }), el("h3", { text: tr("Parar para mirar el año") }),
+        el("p", { text: tr("Con el tiempo, se dio cuenta de lo que esa carta realmente hacía: la obligaba a parar. A mirar el año. A nombrar a las personas que lo hicieron posible.") }),
+        el("p", { text: tr("Y fui yo, su hija, quien la animó a volver a escribirla.") }),
+        el("p", { text: tr("Porque escribir una carta no es solo contar lo que pasó. Es decidir qué vale la pena recordar.") })),
+      el("div", { class: "solo rv" }, madre))),
+  band = el("section", { class: "band" }, el("q", { class: "rv", text: tr("Quiero seguir con esta tradición. Y que cualquiera pueda empezar la suya.") }), el("span", { class: "rv", text: tr("Tinta nace para eso: para parar una vez al año y escribirles a quienes hicieron mejor tu año.") })),
+  story2 = el("div", { class: "story" },
+    el("section", { class: "pasosec" }, el("h3", { class: "ttl3 rv", text: tr("Paso a paso") }), pasos),
+    el("section", { class: "fin rv" }, el("span", { class: "sig", text: tr("¿A quién le escribes este año?") }), el("a", { class: "cta", href: "#escribir", text: tr("Escribir mi carta") }), el("p", { class: "priv" }, tr("Lo que escribes se queda en tu navegador. Nada se sube a internet."))));
+  v.replaceChildren(el("div", { class: "cov" }, hero, story, band, story2));
+  window.scrollTo(0, 0);
+  const els = v.querySelectorAll(".rv");
+  if (io) io.disconnect();
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches) els.forEach(e => e.classList.add("in"));
+  else { io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 }); els.forEach(e => io.observe(e)); }
+  v.querySelectorAll('a[href="#historia"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("#historia").scrollIntoView({ behavior: "smooth" }); }));
+}
+
+function setLang(l) {
+  if (l === LANG) return;
+  const wasSample = JSON.stringify(S) === JSON.stringify(curSample()), wasEmpty = JSON.stringify(S) === JSON.stringify(vacia());
+  LANG = l; try { localStorage.setItem("tinta-lang", l) } catch {}
+  if (wasSample) { S = curSample(); persist(); } else if (wasEmpty) { S = vacia(); persist(); }
+  route();
+}
+function chrome() {
+  document.documentElement.lang = LANG;
+  $("#hdesc") && ($("#hdesc").textContent = tr("Cartas y postales de fin de año para quienes hicieron mejor tu año. Escríbela una vez, personalízala para cada quien y envíala en su sobre."));
+  $("#n0").textContent = tr("Inicio"); $("#n1").textContent = tr("Escribir"); 
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === LANG)));
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+function route() {
+  chrome();
+  const h = location.hash.slice(1); const mt = h.match(/^c-([A-Za-z0-9]+)(?:-(\d+))?$/);
+  $("#hdr").hidden = false; ["#n0", "#n1"].forEach(n => $(n).removeAttribute("aria-current"));
+  if (mt) return recibir(mt[1], mt[2] != null ? +mt[2] : null);
+  if (h === "" || h === "inicio") return inicio();
+  $("#n1").setAttribute("aria-current", "page"); editor(); window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route); route();
+}
+</script>
+</body>
+</html>
