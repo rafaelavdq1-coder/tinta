@@ -929,10 +929,21 @@ const MODOS = {
 const ML = (d, k) => { const v = MODOS[Q(d)][k]; return v ? L(v[0], v[1]) : null; };
 const SALUDOS = [["Queridos amigos", "Dear friends"], ["Queridos amigos y familia", "Dear friends and family"], ["Querida familia", "Dear family"], ["Queridos todos", "Dear all"], ["Querida/o", "Dear"], ["Hola", "Hi"]];
 const fixSaludo = d => { const i = LANG === "en" ? 0 : 1, o = LANG === "en" ? 1 : 0; const m = SALUDOS.find(x => x[i] === d.saludo); if (m) d.saludo = m[o]; else if (LANG === "en" && ["Querido", "Querida"].includes(d.saludo)) d.saludo = "Dear"; return d; };
+const sampleIn = (m, lang) => { const o = LANG; LANG = lang; try { return curSample(m); } finally { LANG = o; } };
+const swapSample = (d, from, to) => {
+  const F = ["titulo", "lugar", "saludo", "intro", "cierre", "firma", "postalTxt", "pieFoto"];
+  for (const m of ["yo", "dos", "familia", "amigos"]) {
+    const a = sampleIn(m, from), b = sampleIn(m, to);
+    F.forEach(k => { if (a[k] && d[k] === a[k]) d[k] = b[k]; });
+    (d.bloques || []).forEach((bl, i) => { const x = (a.bloques || [])[i], y = (b.bloques || [])[i]; if (x && y) { if (bl.t && bl.t === x.t) bl.t = y.t; if (bl.x && bl.x === x.x) bl.x = y.x; } });
+    (d.dest || []).forEach((de, i) => { const x = (a.dest || [])[i], y = (b.dest || [])[i]; if (x && y && de.nota && de.nota === x.nota) de.nota = y.nota; });
+  }
+  return d;
+};
 const SEP = d => Q(d) === "yo" ? ". " : ".- ";
 const vacia = (q) => ({ quien: Q({ quien: q }), formato: "postal", portada: "bolas", portadaTxt: "", postalTxt: "", titulo: "", lugar: "", saludo: LANG === "en" ? "Dear friends" : "Queridos amigos", conNombre: false, intro: "", bloques: [{ t: "", x: "" }], cierre: "", firma: "", firmaImg: "", contacto: "", fotos: [], stickers: [], lacrado: false, tema: "borgona", letra: "clasica", dest: [{ n: "", nota: "" }] });
 const curSample = (q) => { const base = structuredClone(LANG === "en" ? SAMPLE_EN : SAMPLE); const m = SAMPLES[Q({ quien: q })]; return m ? { ...base, ...structuredClone(m[LANG === "en" ? "en" : "es"]), quien: Q({ quien: q }) } : { ...base, quien: "familia" }; };
-const norm = d => { d = { ...curSample(), ...d }; if (!TEMAS[d.tema]) d.tema = "borgona"; if (d.letra === "Kalam") d.letra = "Caveat"; if (d.letra === "Lora") d.letra = "clasica"; if (!LETRAS[d.letra]) d.letra = "clasica"; if (d.portada === "guirnalda") d.portada = "bolas"; if (d.portada === "pino") d.portada = "acebo"; if (!PORTADAS[d.portada]) d.portada = "bolas"; fixSaludo(d); d.formato = "postal"; d.fotos = (d.fotos || []).map(fx).filter(f => f && okSrc(f.src)); if (d.firmaImg && !okSrc(d.firmaImg)) d.firmaImg = ""; d.stickers = Array.isArray(d.stickers) ? d.stickers.filter(t => t && typeof t.k === "string" && ["front", "carta"].includes(t.on) && [t.x, t.y, t.s, t.r].every(Number.isFinite)).slice(0, 40) : []; return d; };
+const norm = d => { d = { ...curSample(), ...d }; if (!TEMAS[d.tema]) d.tema = "borgona"; if (d.letra === "Kalam") d.letra = "Caveat"; if (d.letra === "Lora") d.letra = "clasica"; if (!LETRAS[d.letra]) d.letra = "clasica"; if (d.portada === "guirnalda") d.portada = "bolas"; if (d.portada === "pino") d.portada = "acebo"; if (!PORTADAS[d.portada]) d.portada = "bolas"; fixSaludo(d); swapSample(d, LANG === "en" ? "es" : "en", LANG); d.formato = "postal"; d.fotos = (d.fotos || []).map(fx).filter(f => f && okSrc(f.src)); if (d.firmaImg && !okSrc(d.firmaImg)) d.firmaImg = ""; d.stickers = Array.isArray(d.stickers) ? d.stickers.filter(t => t && typeof t.k === "string" && ["front", "carta"].includes(t.on) && [t.x, t.y, t.s, t.r].every(Number.isFinite)).slice(0, 40) : []; return d; };
 let S; try { S = JSON.parse(localStorage.getItem("tinta-v2")) || null } catch { S = null }
 S = S && S.bloques ? norm(S) : vacia();
 let saveT;
@@ -1664,7 +1675,7 @@ function setLang(l) {
   if (l === LANG) return;
   const wasSample = JSON.stringify(S) === JSON.stringify(curSample(Q(S))), wasEmpty = JSON.stringify(S) === JSON.stringify(vacia(Q(S)));
   LANG = l; tt("language_change", { language: l }); try { localStorage.setItem("tinta-lang", l) } catch {}
-  if (wasSample) { S = curSample(Q(S)); persist(); } else if (wasEmpty) { S = vacia(Q(S)); persist(); } else { fixSaludo(S); persist(); }
+  if (wasSample) { S = curSample(Q(S)); persist(); } else if (wasEmpty) { S = vacia(Q(S)); persist(); } else { swapSample(S, l === "en" ? "es" : "en", l); fixSaludo(S); persist(); }
   route();
 }
 function chrome() {
