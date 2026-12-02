@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Google tag (Analytics) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WCZFXSNJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tinta - letters</title>
@@ -25,6 +18,55 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#5c1220">
+<!-- Google Analytics 4 + consentimiento -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function(){
+  var GA = "G-RMGS196VC5", K = "tinta-consent", ls = function(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} };
+  var q = new URLSearchParams(location.search);
+  if (q.get("internal") === "1") ls("tinta-internal", "1");
+  if (q.get("internal") === "0") { try { localStorage.removeItem("tinta-internal"); } catch (e) {} }
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  var cfg = {};
+  if (ls("tinta-internal") === "1") cfg.traffic_type = "internal";
+  if (q.get("debug") === "1") cfg.debug_mode = true;
+  var on = false, buf = [];
+  function grant(){ if (on) return; on = true;
+    gtag("consent", "update", { analytics_storage: "granted" });
+    gtag("js", new Date()); gtag("config", GA, cfg);
+    buf.forEach(function(x){ gtag("event", x[0], x[1]); }); buf = [];
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA; document.head.appendChild(s); }
+  window.tt = function(name, params){ try { params = params || {}; if (on) gtag("event", name, params); else if (buf.length < 60) buf.push([name, params]); } catch (e) {} };
+  var en = function(){ var l = ls("tinta-lang"); return l ? l === "en" : (navigator.language || "es").toLowerCase().indexOf("en") === 0; };
+  function banner(){
+    if (document.getElementById("ck")) return;
+    var E = en(), b = document.createElement("div"); b.id = "ck"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Cookies");
+    b.innerHTML = '<p>' + (E ? "We use Google Analytics cookies to understand how Tinta is used. Your letters are never sent anywhere." : "Usamos cookies de Google Analytics para entender cómo se usa Tinta. Tus cartas nunca se envían a ningún sitio.") + '</p><div><button type="button" data-v="no">' + (E ? "Decline" : "Rechazar") + '</button><button type="button" data-v="si" class="ok">' + (E ? "Accept" : "Aceptar") + '</button></div>';
+    b.addEventListener("click", function(e){ var v = e.target.getAttribute && e.target.getAttribute("data-v"); if (!v) return; ls(K, v); b.remove(); if (v === "si") grant(); else { buf = []; if (on) location.reload(); } });
+    document.body.appendChild(b);
+  }
+  window.tintaCookies = banner;
+  var c = ls(K);
+  if (c === "si") grant();
+  document.addEventListener("DOMContentLoaded", function(){
+    if (!c) banner();
+    var f = document.createElement("button"); f.type = "button"; f.id = "ckl"; f.textContent = "Cookies"; f.onclick = banner; document.body.appendChild(f);
+    document.addEventListener("click", function(e){
+      var a = e.target.closest && e.target.closest(".hero a, .hero button, .fin a, .fin button, nav a, .brand");
+      if (a) tt("cta_click", { cta_text: (a.textContent || "").trim().slice(0, 60), cta_target: a.getAttribute("href") || "" });
+    }, true);
+  });
+})();
+</script>
+<style>
+#ck{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));translate:-50% 0;z-index:80;width:min(560px,calc(100% - 24px));background:#fbf6ec;color:#3b2226;border:1px solid #e2d4c2;border-radius:16px;box-shadow:0 18px 40px -16px #0008;padding:14px 16px;display:grid;gap:10px;font:14px/1.45 Figtree,system-ui,sans-serif}
+#ck p{margin:0}#ck div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#ck button{min-height:42px;padding:0 18px;border-radius:99px;border:1px solid #7a1f2d55;background:transparent;color:#7a1f2d;font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}
+#ck button.ok{background:#7a1f2d;color:#fff;border-color:#7a1f2d}
+#ckl{position:fixed;left:10px;bottom:10px;z-index:15;border:0;background:#fbf6ecd9;color:#7a1f2d;font:600 11px Figtree,system-ui,sans-serif;padding:6px 10px;border-radius:99px;cursor:pointer;opacity:.75}
+#ckl:hover{opacity:1}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@400;600&family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -700,7 +742,7 @@ const EN = {
   "Escribe una sola carta, personalízala para cada quien y envíala como postal, con la carta completa al dorso.": "Write a single letter, personalise it for each person and send it as a postcard, with the full letter on the back.",
   "Elige la portada": "Choose the cover", "Bolas, Árbol, Acebo, Noche, Pesebre o tu propia foto.": "Baubles, Tree, Holly, Night, Nativity or your own photo.", "Pesebre": "Nativity", "Bolas": "Baubles", "Acebo": "Holly", "Noche": "Night",
   "El comienzo de la carta de Navidad de 2012.": "The opening of the 2012 Christmas letter (in Spanish).", "Un párrafo para cada uno de nosotros.": "A paragraph for each of us.",
-  "Idioma": "Language"
+  "Idioma": "Language", "Abrir WhatsApp": "Open WhatsApp", "Abrir el correo": "Open email", "Correo": "Email", "(Te la adjunto en PDF.)": "(It's attached as a PDF.)", "Nuestra carta de Navidad": "Our Christmas letter", "Elige WhatsApp o tu correo en el menú de compartir: el PDF va adjunto.": "Choose WhatsApp or your email in the share menu: the PDF is attached.", "Descargaremos el PDF y abriremos WhatsApp: adjúntalo en el chat.": "We'll download the PDF and open WhatsApp: attach it in the chat.", "Descargaremos el PDF y abriremos tu correo: adjúntalo al mensaje.": "We'll download the PDF and open your email: attach it to the message."
 };
 const tr = s => LANG === "en" && EN[s] != null ? EN[s] : s;
 const trL = (d, s) => ((d && d.lang) || LANG) === "en" && EN[s] != null ? EN[s] : s;
@@ -990,13 +1032,13 @@ function editor() {
   const tabs = el("div", { class: "tabs" }, ...[["escribir", tr("Escribir")], ["ver", tr("Ver cómo llega")]].map(([t, n]) => el("button", { "aria-pressed": String(tab === t), "data-t": t, text: n, onclick: () => { tab = t; ed.dataset.tab = t; tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); } })));
   const f = el("div", { class: "form wiz" });
   const samp = curSample();
-  const field = (k, lab, multi, ph) => { const i = el(multi ? "textarea" : "input", multi ? { id: "f-" + k } : { type: "text", id: "f-" + k }); i.placeholder = ph ? tr(ph) : String(samp[k] || "").slice(0, 140); i.value = S[k] || ""; i.addEventListener("input", () => { S[k] = i.value; upd(); }); return el("label", { for: "f-" + k, text: tr(lab) }, i); };
+  const field = (k, lab, multi, ph) => { const i = el(multi ? "textarea" : "input", multi ? { id: "f-" + k } : { type: "text", id: "f-" + k }); i.placeholder = ph ? tr(ph) : String(samp[k] || "").slice(0, 140); i.value = S[k] || ""; i.addEventListener("input", () => { S[k] = i.value; if (!window.__stl) { window.__stl = 1; tt("start_letter", { first_field: k }); } upd(); }); return el("label", { for: "f-" + k, text: tr(lab) }, i); };
   const chips = (list, target) => el("div", { class: "chips" }, el("span", { text: tr("Ideas para empezar:") }), ...list.map(t => el("button", { type: "button", text: tr(t), onclick: () => { const ta = target(); const add = tr(t).replace(/…$/, " "); ta.value = ta.value.trim() ? ta.value.trimEnd() + "\n\n" + add : add; ta.dispatchEvent(new Event("input")); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } })));
-  const choose = (cls, obj, key, render) => { const w = el("div", { class: cls }); const draw = () => w.replaceChildren(...Object.entries(obj).map(([k, n]) => render(k, n, S[key] === k, () => { S[key] = k; draw(); upd(); }))); draw(); return w; };
+  const choose = (cls, obj, key, render) => { const w = el("div", { class: cls }); const draw = () => w.replaceChildren(...Object.entries(obj).map(([k, n]) => render(k, n, S[key] === k, () => { S[key] = k; tt("design_choice", { design_field: key, design_value: k }); draw(); upd(); }))); draw(); return w; };
   const steps = el("ol", { class: "stepper", "aria-label": tr("Pasos") });
   const body = el("div", { class: "stepbody" });
   const nav = el("div", { class: "stepnav" });
-  const go = n => { paso = Math.max(0, Math.min(PASOS.length - 1, n)); try { localStorage.setItem("tinta-v2-paso", paso) } catch {} draw(); body.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const go = n => { paso = Math.max(0, Math.min(PASOS.length - 1, n)); tt("step_view", { step_number: paso + 1, step_name: PASOS[paso], recipients_count: __named(S) }); try { localStorage.setItem("tinta-v2-paso", paso) } catch {} draw(); body.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
   const pages = [
     () => { // 0 · el año
@@ -1012,7 +1054,7 @@ function editor() {
       const drawB = () => bw.replaceChildren(...S.bloques.map((b, i) => { const t = el("input", { type: "text", "aria-label": tr("Nombre"), placeholder: samp.bloques[i % samp.bloques.length].t }); t.value = b.t; t.addEventListener("input", () => { b.t = t.value; upd(); }); const x = el("textarea", { "aria-label": tr("Su año"), placeholder: samp.bloques[i % samp.bloques.length].x }); x.value = b.x; x.addEventListener("input", () => { b.x = x.value; upd(); }); return el("div", { class: "row" }, el("div", { class: "top" }, t, el("button", { class: "x", "aria-label": tr("Quitar"), text: "×", onclick: () => { S.bloques.splice(i, 1); if (!S.bloques.length) S.bloques.push({ t: "", x: "" }); drawB(); upd(); } })), x, chips(PROMPTS.bloque, () => x)); }));
       drawB();
       const on = usaBloques(S);
-      const pick = el("div", { class: "opts two" }, ...[[true, "Un párrafo por persona", "Como en la carta de 2012: el año de cada hijo o de cada persona de la familia."], [false, "Una carta general", "Sin apartados individuales: todo lo cuentas en «El año»."]].map(([v, t, x]) => el("button", { class: "opt txt", "aria-pressed": String(on === v), onclick: () => { S.porPersona = v; upd(); draw(); } }, el("b", { text: tr(t) }), el("span", { text: tr(x) }))));
+      const pick = el("div", { class: "opts two" }, ...[[true, "Un párrafo por persona", "Como en la carta de 2012: el año de cada hijo o de cada persona de la familia."], [false, "Una carta general", "Sin apartados individuales: todo lo cuentas en «El año»."]].map(([v, t, x]) => el("button", { class: "opt txt", "aria-pressed": String(on === v), onclick: () => { S.porPersona = v; tt("letter_mode", { mode: v ? "per_person" : "general" }); upd(); draw(); } }, el("b", { text: tr(t) }), el("span", { text: tr(x) }))));
       const out = [el("h2", { class: "sth", text: tr("El año de cada uno") }), el("p", { class: "lead", text: tr("¿Quieres contar el año de cada persona, o prefieres una carta general?") }), pick];
       if (on) out.push(el("p", { class: "hint", text: tr("Un párrafo por hijo o por persona de la familia: qué hizo, qué logró, qué le costó, en qué anda.") }), bw, el("button", { class: "add", text: tr("+ Añadir persona"), onclick: () => { S.bloques.push({ t: "", x: "" }); drawB(); upd(); } }));
       else out.push(el("p", { class: "note", text: tr("Tu carta irá sin párrafos individuales. Lo que escribas aquí se guarda por si cambias de idea.") }));
@@ -1021,7 +1063,7 @@ function editor() {
     () => { // 2 · fotos
       const fw = el("div", { class: "fotos" });
       const drawFotos = () => { fw.replaceChildren(...S.fotos.map((f, i) => { const pie = el("input", { type: "text", placeholder: tr("Pie de foto"), "aria-label": tr("Pie de la foto ") + (i + 1) }); pie.value = f.pie; pie.addEventListener("input", () => { f.pie = pie.value; upd(); }); return el("figure", {}, el("img", { src: f.src, alt: f.pie || tr("Foto ") + (i + 1) }), el("button", { "aria-label": tr("Quitar foto"), text: "×", onclick: () => { S.fotos.splice(i, 1); drawFotos(); upd(); } }), pie); }));
-        if (S.fotos.length < 6) { const inp = el("input", { type: "file", accept: "image/*", multiple: "" }); inp.addEventListener("change", async () => { for (const file of [...inp.files].slice(0, 6 - S.fotos.length)) { try { S.fotos.push({ src: await shrink(file, 1100, .82), pie: "" }) } catch {} } drawFotos(); upd(); }); fw.append(el("label", { class: "drop" }, inp, tr("+ Añadir foto"))); } };
+        if (S.fotos.length < 6) { const inp = el("input", { type: "file", accept: "image/*", multiple: "" }); inp.addEventListener("change", async () => { for (const file of [...inp.files].slice(0, 6 - S.fotos.length)) { try { S.fotos.push({ src: await shrink(file, 1100, .82), pie: "" }) } catch {} } tt("photo_added", { photo_count: S.fotos.length }); drawFotos(); upd(); }); fw.append(el("label", { class: "drop" }, inp, tr("+ Añadir foto"))); } };
       drawFotos();
       return [el("h2", { class: "sth", text: tr("Fotos del año") }), el("p", { class: "lead", text: tr("Hasta 6, con su pie. Van al final de la carta, cada una a página completa.") }), fw, el("p", { class: "hint", text: tr("Este paso es opcional.") })];
     },
@@ -1041,7 +1083,7 @@ function editor() {
       const dw = el("div", { class: "form", style: "gap:10px" });
       const drawD = () => dw.replaceChildren(...S.dest.map((p, i) => { const n = el("input", { type: "text", "aria-label": tr("Nombre del destinatario"), placeholder: samp.dest[i % 2].n }); n.value = p.n; n.addEventListener("input", () => { p.n = n.value; prevIdx = i; upd(true); }); const x = el("textarea", { "aria-label": tr("Nota personal"), placeholder: tr("Nota solo para esta persona (opcional)"), style: "min-height:64px" }); x.value = p.nota; x.addEventListener("input", () => { p.nota = x.value; prevIdx = i; upd(true); }); return el("div", { class: "row" }, el("div", { class: "top" }, n, el("button", { class: "x", "aria-label": tr("Quitar"), text: "×", onclick: () => { S.dest.splice(i, 1); if (!S.dest.length) S.dest.push({ n: "", nota: "" }); prevIdx = 0; drawD(); upd(true); } })), x); }));
       drawD();
-      return [el("h2", { class: "sth", text: tr("¿A quién se la envías?") }), el("p", { class: "lead", text: tr("Cada persona tiene su propia versión, con su nombre y su nota.") }), dw, el("button", { class: "add", text: tr("+ Añadir destinatario"), onclick: () => { S.dest.push({ n: "", nota: "" }); drawD(); upd(true); } })];
+      return [el("h2", { class: "sth", text: tr("¿A quién se la envías?") }), el("p", { class: "lead", text: tr("Cada persona tiene su propia versión, con su nombre y su nota.") }), dw, el("button", { class: "add", text: tr("+ Añadir destinatario"), onclick: () => { S.dest.push({ n: "", nota: "" }); tt("recipient_added", { recipients_total: S.dest.length }); drawD(); upd(true); } })];
     },
     () => { // 6 · lacrar
       const env = el("div", { class: "lacre-env" + (S.lacrado ? " sellado" : "") }, el("div", { class: "le-flap" }), el("span", { class: "le-name", text: trL(S, "Para ") + (S.dest.find(p => p.n.trim())?.n || trL(S, "ti")) }));
@@ -1052,7 +1094,7 @@ function editor() {
         if (S.lacrado) { S.lacrado = false; persist(); draw(); return; }
         thunk(); seal.textContent = ini; seal.classList.add("on", "drop"); env.classList.add("sellado", "shake");
         const pop = el("span", { class: "thunk", text: tr("¡thunk!") }); env.append(pop); estrellitas(env);
-        S.lacrado = true; persist(); msg.textContent = tr("¡Lacrada! Lista para volar.");
+        S.lacrado = true; tt("letter_sealed", { recipients_count: __named(S) }); persist(); msg.textContent = tr("¡Lacrada! Lista para volar.");
         setTimeout(() => { env.classList.remove("shake"); pop.remove(); }, 1100);
       });
       env.append(seal);
@@ -1071,8 +1113,8 @@ function editor() {
     steps.querySelectorAll('[aria-current="null"]').forEach(b => b.removeAttribute("aria-current"));
     body.replaceChildren(...pages[paso]());
     pio.querySelector(".bubble").textContent = tr(PIO[paso]); pio.classList.remove("hop"); void pio.offsetWidth; pio.classList.add("hop");
-    nav.replaceChildren(paso ? el("button", { class: "sec", text: "← " + tr("Anterior"), onclick: () => go(paso - 1) }) : el("button", { class: "sec ghostbtn", text: tr("Ver un ejemplo completo"), onclick: () => { S = curSample(); persist(); editor(); } }),
-      paso < PASOS.length - 1 ? el("button", { class: "cta", text: tr("Siguiente") + " · " + tr(PASOS[paso + 1]) + " →", onclick: () => go(paso + 1) }) : el("button", { class: "sec", text: tr("Empezar en blanco"), onclick: () => { S = vacia(); persist(); paso = 0; editor(); } }));
+    nav.replaceChildren(paso ? el("button", { class: "sec", text: "← " + tr("Anterior"), onclick: () => go(paso - 1) }) : el("button", { class: "sec ghostbtn", text: tr("Ver un ejemplo completo"), onclick: () => { S = curSample(); tt("example_loaded"); persist(); editor(); } }),
+      paso < PASOS.length - 1 ? el("button", { class: "cta", text: tr("Siguiente") + " · " + tr(PASOS[paso + 1]) + " →", onclick: () => go(paso + 1) }) : el("button", { class: "sec", text: tr("Empezar en blanco"), onclick: () => { S = vacia(); tt("start_blank"); persist(); paso = 0; editor(); } }));
   }
   const pio = el("div", { class: "pio" }, robinEl("robin"), el("p", { class: "bubble", "aria-live": "polite" }));
   f.append(steps, pio, body, nav);
@@ -1096,7 +1138,7 @@ function editor() {
       if (!tgt) { if (idx != null) { S.stickers.splice(idx, 1); upd(); } return; }
       const r = tgt.getBoundingClientRect(), x = Math.max(0, Math.min(100, (ev.clientX - r.left) / r.width * 100)), y = Math.max(0, Math.min(100, (ev.clientY - r.top) / r.height * 100));
       if (idx != null) Object.assign(S.stickers[idx], { x, y, on, s: on === "carta" ? 12 : S.stickers[idx].s });
-      else S.stickers.push({ k, on, x, y, s: on === "carta" ? 12 : 16, r: Math.round(Math.random() * 24 - 12) });
+      else { S.stickers.push({ k, on, x, y, s: on === "carta" ? 12 : 16, r: Math.round(Math.random() * 24 - 12) }); tt("sticker_added", { sticker: k, placed_on: on }); }
       upd();
     };
     addEventListener("pointermove", mv); addEventListener("pointerup", up);
@@ -1112,6 +1154,7 @@ function editor() {
   sel.addEventListener("change", () => { prevIdx = +sel.value; upd(); });
   draw();
   ed.append(f, pv); v.append(tabs, el("main", {}, ed)); upd(true);
+  tt("editor_open", { step_number: paso + 1 }); tt("step_view", { step_number: paso + 1, step_name: PASOS[paso], recipients_count: __named(S) });
 }
 /* firma a mano */
 function firmaPad(onChange) {
@@ -1122,7 +1165,7 @@ function firmaPad(onChange) {
   const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
   cv.addEventListener("pointerdown", e => { dn = true; last = pt(e); cv.setPointerCapture(e.pointerId); e.preventDefault(); });
   cv.addEventListener("pointermove", e => { if (!dn) return; const p = pt(e); ctx.beginPath(); ctx.moveTo(...last); ctx.quadraticCurveTo(last[0], last[1], (last[0] + p[0]) / 2, (last[1] + p[1]) / 2); ctx.lineTo(...p); ctx.stroke(); last = p; });
-  const end = () => { if (!dn) return; dn = false; S.firmaImg = cv.toDataURL("image/png"); onChange(); };
+  const end = () => { if (!dn) return; dn = false; S.firmaImg = cv.toDataURL("image/png"); if (!window.__sig) { window.__sig = 1; tt("signature_drawn"); } onChange(); };
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
   return el("div", { class: "padw" }, el("span", { class: "sub", text: tr("Tu firma a mano (opcional)") }), cv, el("button", { class: "sec", type: "button", text: tr("Borrar firma"), onclick: () => { ctx.clearRect(0, 0, cv.width, cv.height); S.firmaImg = ""; onChange(); } }));
 }
@@ -1262,7 +1305,41 @@ async function aPDF(cvs) {
   cvs.forEach((cv, i) => { if (i) doc.addPage([W, Hh]); doc.addImage(cv.toDataURL("image/jpeg", .9), "JPEG", 0, 0, W, Hh); });
   return doc.output("blob");
 }
+/* —— medición (GA4) y descargas fuera de Claude —— */
+const __named = d => (d && d.dest ? d.dest.filter(x => x && x.n && x.n.trim()).length : 0);
+const __info = (d, p, type) => ({ file_type: type, letter_format: d.formato || "", cover: d.portada || "", theme: d.tema || "", lettering: d.letra || "", recipients_count: __named(d), recipient_number: d.dest && p ? d.dest.indexOf(p) + 1 : 0, photo_count: (d.fotos || []).length, language: LANG });
+const __save = ({ filename, data }) => { const b = data instanceof Blob ? data : new Blob([data]); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
+async function getDL(info) {
+  let dl = null; try { if (typeof claude !== "undefined" && claude && claude.use) dl = await claude.use("downloads"); } catch {}
+  const base = dl || { save: async o => __save(o) };
+  let sent = false;
+  return { save: async o => { const r = await base.save(o); if (!sent) { sent = true; tt("letter_downloaded", info); } return r; } };
+}
+const __fname = (d, p) => `${d.formato === "postal" ? (LANG === "en" ? "postcard" : "postal") : (LANG === "en" ? "letter" : "carta")}-${(p?.n || "navidad").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w]+/g, "-").toLowerCase()}`;
+async function shareVia(d, p, method) {
+  const info = { ...__info(d, p, "pdf"), method };
+  tt("share_click", info);
+  const ov = el("div", { class: "overlay" }, el("div", {}, el("p", { text: tr("Preparando el PDF…") }))); document.body.append(ov);
+  const close = el("button", { class: "sec", text: tr("Cerrar"), onclick: () => ov.remove() });
+  try {
+    const pdf = await aPDF(await pintar(d, p, true));
+    const file = new File([pdf], __fname(d, p) + ".pdf", { type: "application/pdf" });
+    const txt = tr("¡Feliz Navidad! Esta es nuestra carta de este año.");
+    let native = false; try { native = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch {}
+    const btn = el("button", { class: "cta", text: method === "whatsapp" ? tr("Abrir WhatsApp") : tr("Abrir el correo"), onclick: async () => {
+      if (native) { try { await navigator.share({ files: [file], title: "Tinta", text: txt }); tt("share", { ...info, share_api: "native" }); ov.remove(); } catch (e) { if (e && e.name === "AbortError") tt("share_cancel", info); } return; }
+      __save({ filename: file.name, data: file });
+      const body = encodeURIComponent(txt + "\n\n" + tr("(Te la adjunto en PDF.)"));
+      if (method === "whatsapp") window.open("https://wa.me/?text=" + body, "_blank", "noopener");
+      else location.href = "mailto:?subject=" + encodeURIComponent(tr("Nuestra carta de Navidad")) + "&body=" + body;
+      tt("share", { ...info, share_api: "link" }); ov.remove();
+    } });
+    const how = native ? tr("Elige WhatsApp o tu correo en el menú de compartir: el PDF va adjunto.") : method === "whatsapp" ? tr("Descargaremos el PDF y abriremos WhatsApp: adjúntalo en el chat.") : tr("Descargaremos el PDF y abriremos tu correo: adjúntalo al mensaje.");
+    ov.replaceChildren(el("div", { class: "ovbox" }, el("p", { style: "margin:0;max-width:44ch", text: how }), btn, close));
+  } catch { tt("download_failed", { file_type: "share_pdf", method }); ov.replaceChildren(el("div", {}, el("p", { text: tr("No se pudo crear el archivo.") }), close)); }
+}
 async function exportar(d, p, fmt = "png") {
+  tt("download_click", __info(d, p, fmt === "pdf" ? "pdf" : "images"));
   const ov = el("div", { class: "overlay" }, el("div", {}, el("p", { text: tr(fmt === "pdf" ? "Preparando el PDF…" : "Preparando las imágenes…") }))); document.body.append(ov);
   const urls = [];
   const close = el("button", { class: "sec", text: tr("Cerrar"), onclick: () => { ov.remove(); urls.forEach(u => URL.revokeObjectURL(u)); } });
@@ -1270,7 +1347,7 @@ async function exportar(d, p, fmt = "png") {
     const cvs = await pintar(d, p, fmt === "pdf");
     const blobs = await Promise.all(cvs.map(cv => new Promise(r => cv.toBlob(r, "image/jpeg", .92))));
     const base = `${d.formato === "postal" ? (LANG === "en" ? "postcard" : "postal") : (LANG === "en" ? "letter" : "carta")}-${(p?.n || "navidad").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w]+/g, "-").toLowerCase()}`;
-    const dl = await claude.use("downloads");
+    const dl = await getDL(__info(d, p, fmt === "pdf" ? "pdf" : "images"));
     const strip = el("div", { class: "strip" }, ...blobs.map((b, i) => { const u = URL.createObjectURL(b); urls.push(u); return el("img", { src: u, alt: `${i + 1} / ${blobs.length}` }); }));
     const msg = el("p", { style: "margin:0;max-width:44ch", text: tr(fmt === "pdf" ? "Un PDF horizontal, como una postal. Adjúntalo en un correo o envíalo por WhatsApp." : "Se guardan como imágenes separadas: envíalas juntas por WhatsApp y llegan como un álbum.") });
     let act;
@@ -1278,9 +1355,9 @@ async function exportar(d, p, fmt = "png") {
     else if (fmt === "pdf") { const pdf = await aPDF(cvs); act = el("button", { class: "cta", text: tr("Guardar PDF"), onclick: async e => { try { await dl.save({ filename: base + ".pdf", data: pdf }); e.target.textContent = tr("Guardado ✓"); volar(e.target) } catch (er) { e.target.textContent = er && er.code === "declined" ? tr("Cancelado") : tr("No se pudo guardar. Inténtalo otra vez en un momento.") } } }); }
     else { let n = 0; act = el("button", { class: "cta", text: tr("Guardar imagen") + ` 1 / ${blobs.length}`, onclick: async e => { if (n >= blobs.length) return; try { await dl.save({ filename: `${base}-${n + 1}.jpg`, data: blobs[n] }); n++; if (n >= blobs.length) volar(e.target); e.target.textContent = n < blobs.length ? tr("Guardar imagen") + ` ${n + 1} / ${blobs.length}` : tr("Guardadas ✓") } catch (er) { e.target.textContent = er && er.code === "declined" ? tr("Cancelado") : tr("En móvil: mantén pulsada la imagen") } } }); }
     ov.replaceChildren(el("div", { class: "ovbox" }, strip, msg, act, close));
-  } catch { ov.replaceChildren(el("div", {}, el("p", { text: tr("No se pudo crear el archivo.") }), close)); }
+  } catch { tt("download_failed", { file_type: fmt === "pdf" ? "pdf" : "images" }); ov.replaceChildren(el("div", {}, el("p", { text: tr("No se pudo crear el archivo.") }), close)); }
 }
-const descargas = (d, p, style = "") => el("div", { class: "dls" }, el("button", { class: "sec", style, text: "PDF", onclick: () => exportar(d, p, "pdf") }), el("button", { class: "sec", style, text: tr("Imágenes"), onclick: () => exportar(d, p, "png") }), el("button", { class: "sec", style, text: tr("Video"), onclick: () => exportarVideo(d, p) }));
+const descargas = (d, p, style = "") => el("div", { class: "dls" }, el("button", { class: "sec", style, text: "PDF", onclick: () => exportar(d, p, "pdf") }), el("button", { class: "sec", style, text: tr("Imágenes"), onclick: () => exportar(d, p, "png") }), el("button", { class: "sec", style, text: tr("Video"), onclick: () => exportarVideo(d, p) }), el("button", { class: "sec", style, text: "WhatsApp", onclick: () => shareVia(d, p, "whatsapp") }), el("button", { class: "sec", style, text: tr("Correo"), onclick: () => shareVia(d, p, "email") }));
 
 /* —— vista del destinatario —— */
 function nieve() { const s = el("div", { class: "snow", "aria-hidden": "true" }); for (let i = 0; i < 28; i++) s.append(el("i", { style: `left:${Math.random() * 100}%;--z:${2 + Math.random() * 4}px;--t:${9 + Math.random() * 10}s;--w:-${Math.random() * 18}s;--dx:${(Math.random() - .5) * 120}px` })); return s; }
@@ -1396,18 +1473,19 @@ async function hacerVideo(d, p) {
   return { blob: new Blob(chunks, { type: mime.split(";")[0] }), ext: mime.includes("mp4") ? "mp4" : "webm" };
 }
 async function exportarVideo(d, p) {
+  tt("download_click", __info(d, p, "video"));
   const ov = el("div", { class: "overlay" }, el("div", {}, el("p", { text: tr("Grabando el video… (unos 8 segundos)") }))); document.body.append(ov);
   const close = el("button", { class: "sec", text: tr("Cerrar"), onclick: () => ov.remove() });
   try {
     const { blob, ext } = await hacerVideo(d, p);
     const url = URL.createObjectURL(blob);
     const base = `${LANG === "en" ? "video" : "video"}-${(p?.n || "navidad").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w]+/g, "-").toLowerCase()}`;
-    const dl = await claude.use("downloads");
+    const dl = await getDL(__info(d, p, "video"));
     const vid = el("video", { src: url, controls: "", autoplay: "", loop: "", muted: "", playsinline: "", class: "vprev" }); vid.muted = true;
     ov.replaceChildren(el("div", { class: "ovbox" }, vid,
       el("p", { style: "margin:0;max-width:44ch", text: ext === "mp4" ? tr("Un video corto del sobre abriéndose. Envíalo por WhatsApp junto con el PDF.") : tr("Este navegador solo graba en WebM, que WhatsApp no siempre abre. Para MP4, usa Chrome o Safari actualizados.") }),
       dl ? el("button", { class: "cta", text: tr("Guardar video"), onclick: async e => { try { await dl.save({ filename: `${base}.${ext}`, data: blob }); e.target.textContent = tr("Guardado ✓"); volar(e.target) } catch (er) { e.target.textContent = er && er.code === "declined" ? tr("Cancelado") : tr("No se pudo guardar. Inténtalo otra vez en un momento.") } } }) : el("p", { text: tr("Mantén pulsado el video para guardarlo.") }), close));
-  } catch { ov.replaceChildren(el("div", {}, el("p", { text: tr("Este navegador no puede grabar video. Prueba con Chrome o Safari actualizados.") }), close)); }
+  } catch { tt("download_failed", { file_type: "video" }); ov.replaceChildren(el("div", {}, el("p", { text: tr("Este navegador no puede grabar video. Prueba con Chrome o Safari actualizados.") }), close)); }
 }
 
 /* ilustración del escritorio: la carta, la pluma, la vela */
@@ -1516,7 +1594,7 @@ function inicio() {
 function setLang(l) {
   if (l === LANG) return;
   const wasSample = JSON.stringify(S) === JSON.stringify(curSample()), wasEmpty = JSON.stringify(S) === JSON.stringify(vacia());
-  LANG = l; try { localStorage.setItem("tinta-lang", l) } catch {}
+  LANG = l; tt("language_change", { language: l }); try { localStorage.setItem("tinta-lang", l) } catch {}
   if (wasSample) { S = curSample(); persist(); } else if (wasEmpty) { S = vacia(); persist(); }
   route();
 }
