@@ -920,10 +920,12 @@ const MODOS = {
   amigos: { n: ["Mis amigos", "My friends"], intro: ["Lo que fue este año para el grupo", "What this year was like for the group"], lead: ["Empieza por lo que vivieron como grupo. No hace falta que sea perfecto: escribe como hablas.", "Start with what you lived through as a group. It doesn't need to be perfect: write the way you talk."] }
 };
 const ML = (d, k) => { const v = MODOS[Q(d)][k]; return v ? L(v[0], v[1]) : null; };
+const SALUDOS = [["Queridos amigos", "Dear friends"], ["Queridos amigos y familia", "Dear friends and family"], ["Querida familia", "Dear family"], ["Queridos todos", "Dear all"], ["Querida/o", "Dear"], ["Hola", "Hi"]];
+const fixSaludo = d => { const i = LANG === "en" ? 0 : 1, o = LANG === "en" ? 1 : 0; const m = SALUDOS.find(x => x[i] === d.saludo); if (m) d.saludo = m[o]; else if (LANG === "en" && ["Querido", "Querida"].includes(d.saludo)) d.saludo = "Dear"; return d; };
 const SEP = d => Q(d) === "yo" ? ". " : ".- ";
 const vacia = (q) => ({ quien: Q({ quien: q }), formato: "postal", portada: "bolas", portadaTxt: "", postalTxt: "", titulo: "", lugar: "", saludo: LANG === "en" ? "Dear friends" : "Queridos amigos", conNombre: false, intro: "", bloques: [{ t: "", x: "" }], cierre: "", firma: "", firmaImg: "", contacto: "", fotos: [], stickers: [], lacrado: false, tema: "borgona", letra: "clasica", dest: [{ n: "", nota: "" }] });
 const curSample = (q) => { const base = structuredClone(LANG === "en" ? SAMPLE_EN : SAMPLE); const m = SAMPLES[Q({ quien: q })]; return m ? { ...base, ...structuredClone(m[LANG === "en" ? "en" : "es"]), quien: Q({ quien: q }) } : { ...base, quien: "familia" }; };
-const norm = d => { d = { ...curSample(), ...d }; if (!TEMAS[d.tema]) d.tema = "borgona"; if (d.letra === "Kalam") d.letra = "Caveat"; if (d.letra === "Lora") d.letra = "clasica"; if (!LETRAS[d.letra]) d.letra = "clasica"; if (d.portada === "guirnalda") d.portada = "bolas"; if (d.portada === "pino") d.portada = "acebo"; if (!PORTADAS[d.portada]) d.portada = "bolas"; d.formato = "postal"; d.fotos = (d.fotos || []).map(fx).filter(f => f && okSrc(f.src)); if (d.firmaImg && !okSrc(d.firmaImg)) d.firmaImg = ""; d.stickers = Array.isArray(d.stickers) ? d.stickers.filter(t => t && typeof t.k === "string" && ["front", "carta"].includes(t.on) && [t.x, t.y, t.s, t.r].every(Number.isFinite)).slice(0, 40) : []; return d; };
+const norm = d => { d = { ...curSample(), ...d }; if (!TEMAS[d.tema]) d.tema = "borgona"; if (d.letra === "Kalam") d.letra = "Caveat"; if (d.letra === "Lora") d.letra = "clasica"; if (!LETRAS[d.letra]) d.letra = "clasica"; if (d.portada === "guirnalda") d.portada = "bolas"; if (d.portada === "pino") d.portada = "acebo"; if (!PORTADAS[d.portada]) d.portada = "bolas"; fixSaludo(d); d.formato = "postal"; d.fotos = (d.fotos || []).map(fx).filter(f => f && okSrc(f.src)); if (d.firmaImg && !okSrc(d.firmaImg)) d.firmaImg = ""; d.stickers = Array.isArray(d.stickers) ? d.stickers.filter(t => t && typeof t.k === "string" && ["front", "carta"].includes(t.on) && [t.x, t.y, t.s, t.r].every(Number.isFinite)).slice(0, 40) : []; return d; };
 let S; try { S = JSON.parse(localStorage.getItem("tinta-v2")) || null } catch { S = null }
 S = S && S.bloques ? norm(S) : vacia();
 let saveT;
@@ -1096,10 +1098,10 @@ function editor() {
   const pages = [
     () => { // 0 · el año
       const intro = field("intro", ML(S, "intro"), true);
-      const quien = el("div", { class: "pills l", role: "group", "aria-label": L("¿De quién es esta carta?", "Whose letter is this?") }, ...Object.entries(MODOS).map(([k, m]) => el("button", { type: "button", "aria-pressed": String(Q(S) === k), onclick: () => { if (Q(S) === k) return; const ex = JSON.stringify(S) === JSON.stringify(curSample(Q(S))), em = JSON.stringify(S) === JSON.stringify(vacia(Q(S))); if (ex) S = curSample(k); else if (em) S = vacia(k); else { S.quien = k; if (k === "yo" && S.porPersona == null) S.porPersona = false; } tt("letter_owner", { owner: k }); persist(); editor(); }, text: L(m.n[0], m.n[1]) })));
-      return [el("h2", { class: "sth", text: tr("Cuenta el año") }), el("span", { class: "sub", text: L("¿De quién es esta carta?", "Whose letter is this?") }), quien, el("p", { class: "lead", text: ML(S, "lead") }),
+      const quien = el("div", { class: "pills l", role: "group", "aria-label": L("¿Quién firma la carta?", "Who is signing the letter?") }, ...Object.entries(MODOS).map(([k, m]) => el("button", { type: "button", "aria-pressed": String(Q(S) === k), onclick: () => { if (Q(S) === k) return; const ex = JSON.stringify(S) === JSON.stringify(curSample(Q(S))), em = JSON.stringify(S) === JSON.stringify(vacia(Q(S))); if (ex) S = curSample(k); else if (em) S = vacia(k); else { S.quien = k; if (k === "yo" && S.porPersona == null) S.porPersona = false; } tt("letter_owner", { owner: k }); persist(); editor(); }, text: L(m.n[0], m.n[1]) })));
+      return [el("h2", { class: "sth", text: tr("Cuenta el año") }), el("span", { class: "sub", text: L("¿Quién firma la carta?", "Who is signing the letter?") }), quien, el("p", { class: "lead", text: ML(S, "lead") }),
         field("titulo", "Título"), field("lugar", "Lugar y fecha"),
-        (() => { const s = el("select", { id: "f-saludo" }, ...[...new Set([...(LANG === "en" ? ["Dear friends", "Dear friends and family", "Dear family", "Dear", "Hi"] : ["Queridos amigos", "Queridos amigos y familia", "Querida familia", "Querida/o", "Querido", "Querida", "Hola"]), S.saludo].filter(Boolean))].map(o => el("option", { text: o }))); s.value = S.saludo; s.addEventListener("change", () => { S.saludo = s.value; upd(); }); return el("label", { for: "f-saludo", text: tr("Saludo") }, s); })(),
+        (() => { const s = el("select", { id: "f-saludo" }, ...[...new Set([...(LANG === "en" ? ["Dear friends", "Dear friends and family", "Dear family", "Dear all", "Dear", "Hi"] : ["Queridos amigos", "Queridos amigos y familia", "Querida familia", "Queridos todos", "Querida/o", "Querido", "Querida", "Hola"]), S.saludo].filter(Boolean))].map(o => el("option", { text: o }))); s.value = S.saludo; s.addEventListener("change", () => { S.saludo = s.value; upd(); }); return el("label", { for: "f-saludo", text: tr("Saludo") }, s); })(),
         (() => { const k = el("input", { type: "checkbox", id: "f-nom" }); k.checked = S.conNombre !== false; k.addEventListener("change", () => { S.conNombre = k.checked; upd(); }); return el("label", { class: "chk", for: "f-nom" }, k, tr("Añadir el nombre de cada persona al saludo")); })(),
         intro, chips(MODOS[Q(S)].p ? MODOS[Q(S)].p.map(x => L(x[0], x[1])) : PROMPTS.intro, () => intro.querySelector("textarea"))];
     },
@@ -1655,7 +1657,7 @@ function setLang(l) {
   if (l === LANG) return;
   const wasSample = JSON.stringify(S) === JSON.stringify(curSample(Q(S))), wasEmpty = JSON.stringify(S) === JSON.stringify(vacia(Q(S)));
   LANG = l; tt("language_change", { language: l }); try { localStorage.setItem("tinta-lang", l) } catch {}
-  if (wasSample) { S = curSample(Q(S)); persist(); } else if (wasEmpty) { S = vacia(Q(S)); persist(); }
+  if (wasSample) { S = curSample(Q(S)); persist(); } else if (wasEmpty) { S = vacia(Q(S)); persist(); } else { fixSaludo(S); persist(); }
   route();
 }
 function chrome() {
